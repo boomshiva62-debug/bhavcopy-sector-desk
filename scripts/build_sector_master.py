@@ -154,6 +154,36 @@ def fetch_index_industries(session: requests.Session) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def fetch_index_memberships(session: requests.Session) -> pd.DataFrame:
+    """Return published constituents for the four market-cap cohorts used by Sector Desk."""
+    cohort_files = {
+        "Large cap": "ind_nifty100list.csv",
+        "Mid cap": "ind_niftymidcap150list.csv",
+        "Small cap": "ind_niftysmallcap250list.csv",
+        "Micro cap": "ind_niftymicrocap250_list.csv",
+    }
+    rows: list[dict[str, str]] = []
+    for cohort, filename in cohort_files.items():
+        try:
+            response = session.get(INDEX_BASE + filename, timeout=(10, 25))
+            response.raise_for_status()
+            frame = norm_columns(pd.read_csv(BytesIO(response.content), dtype=str))
+            symbol_col = next((c for c in frame.columns if c in {"SYMBOL", "TCKRSYMB"}), None)
+            series_col = next((c for c in frame.columns if c in {"SERIES", "SCTYSRS"}), None)
+            if not symbol_col:
+                print(f"Skipping {cohort}: no symbol column in {filename}", flush=True)
+                continue
+            if series_col:
+                frame = frame[frame[series_col].astype(str).str.strip().str.upper().eq("EQ")]
+            for symbol in frame[symbol_col].dropna().astype(str).str.strip().str.upper().unique():
+                if symbol:
+                    rows.append({"SYMBOL": symbol, "SEGMENT": cohort, "SOURCE_FILE": filename})
+            print(f"Loaded {cohort} membership: {len(frame):,} rows", flush=True)
+        except Exception as exc:
+            print(f"Could not load {cohort} membership: {exc}", flush=True)
+    return pd.DataFrame(rows, columns=["SYMBOL", "SEGMENT", "SOURCE_FILE"]).drop_duplicates()
+
+
 def load_existing(path: Path) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame(columns=COLUMNS)
@@ -189,6 +219,10 @@ def main() -> int:
 
     sources = fetch_index_industries(session)
     sources.to_csv(source_path, index=False)
+    memberships = fetch_index_memberships(session)
+    membership_path = Path("data/index_memberships.csv")
+    membership_path.parent.mkdir(parents=True, exist_ok=True)
+    memberships.to_csv(membership_path, index=False)
 
     old = load_existing(mapping_path)
     merged = universe.merge(old, on="SYMBOL", how="left", suffixes=("", "_OLD"))
