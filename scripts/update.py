@@ -177,6 +177,7 @@ def main():
         week_date=("date", "max"),
         close=("close", "last"),
         high=("high", "max"),
+        low=("low", "min"),
         volume=("volume", "sum"),
         SECTOR=("SECTOR", "last"),
         COMPANY=("COMPANY", "last"),
