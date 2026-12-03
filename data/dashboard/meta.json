@@ -10,26 +10,7 @@
   "classification_conflicts": 0,
   "history_start": "2025-10-09",
   "history_end": "2026-12-03",
-  "rows_added": 642313,
-  "download_errors": [
-    "2025-10-22: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251022_F_0000.csv.zip",
-    "2025-11-05: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251105_F_0000.csv.zip",
-    "2025-12-25: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251225_F_0000.csv.zip",
-    "2026-01-15: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260115_F_0000.csv.zip",
-    "2026-01-26: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260126_F_0000.csv.zip",
-    "2026-03-03: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260303_F_0000.csv.zip",
-    "2026-03-26: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260326_F_0000.csv.zip",
-    "2026-03-31: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260331_F_0000.csv.zip",
-    "2026-04-03: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260403_F_0000.csv.zip",
-    "2026-04-14: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260414_F_0000.csv.zip",
-    "2026-05-01: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260501_F_0000.csv.zip",
-    "2026-05-28: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260528_F_0000.csv.zip",
-    "2026-06-26: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260626_F_0000.csv.zip",
-    "2026-09-14: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260914_F_0000.csv.zip",
-    "2026-10-02: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261002_F_0000.csv.zip",
-    "2026-10-20: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261020_F_0000.csv.zip",
-    "2026-11-10: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261110_F_0000.csv.zip",
-    "2026-11-24: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261124_F_0000.csv.zip"
-  ],
-  "last_updated_utc": "2026-12-03T18:42:46.663052+00:00"
+  "rows_added": 0,
+  "download_errors": [],
+  "last_updated_utc": "2026-12-03T18:43:52.721473+00:00"
 }
