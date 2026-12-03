@@ -27,8 +27,6 @@ def build_rankings(daily: pd.DataFrame, weekly: pd.DataFrame, limit: int = 10) -
         # treat its still-forming weekly candle as a confirmed Dow signal.
         latest_day = pd.Timestamp(latest_date)
         last_completed_friday = latest_day - pd.Timedelta(days=(latest_day.weekday() - 4) % 7)
-        if latest_day.weekday() < 4:
-            last_completed_friday -= pd.Timedelta(days=7)
         w = w[w["date"] <= last_completed_friday]
         w = w.sort_values(["symbol", "date"])
     rows = []
