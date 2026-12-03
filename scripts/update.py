@@ -70,7 +70,18 @@ def main():
         above = round(float(p50.mean() * 100), 1) if len(p50) else None
         adv = int((movers > 0).sum())
         dec = int((movers < 0).sum())
-        net_1m = int(frame["new_high_1m"].sum() - frame["new_low_1m"].sum())
+        eligible_1m = frame["new_high_1m"].notna() & frame["new_low_1m"].notna()
+        eligible_6m = frame["new_high_6m"].notna() & frame["new_low_6m"].notna()
+        eligible_52w = frame["new_high_52w"].notna() & frame["new_low_52w"].notna()
+        high_low_counts = {}
+        for label, eligible in (("1m", eligible_1m), ("6m", eligible_6m), ("52w", eligible_52w)):
+            subset = frame.loc[eligible]
+            high_low_counts[label] = {
+                "eligible": int(len(subset)),
+                "highs": int(subset[f"new_high_{label}"].sum()) if len(subset) else None,
+                "lows": int(subset[f"new_low_{label}"].sum()) if len(subset) else None,
+            }
+        net_1m = (high_low_counts["1m"]["highs"] - high_low_counts["1m"]["lows"]) if high_low_counts["1m"]["eligible"] else None
         adv_pct = round(float(adv / (adv + dec) * 100), 1) if adv + dec else None
         # If the available history has not yet produced enough 50-DMA values,
         # use advance/decline participation for a provisional market read.
@@ -98,12 +109,15 @@ def main():
             "read_basis": "50DMA breadth" if above is not None else "advance/decline breadth",
             "above_50dma_count": int(p50.sum()) if len(p50) else 0,
             "above_50dma_eligible": int(len(p50)),
-            "new_high_1m": int(frame["new_high_1m"].sum()),
-            "new_low_1m": int(frame["new_low_1m"].sum()),
-            "new_high_6m": int(frame["new_high_6m"].sum()),
-            "new_low_6m": int(frame["new_low_6m"].sum()),
-            "new_high_52w": int(frame["new_high_52w"].sum()),
-            "new_low_52w": int(frame["new_low_52w"].sum()),
+            "new_high_1m": high_low_counts["1m"]["highs"],
+            "new_low_1m": high_low_counts["1m"]["lows"],
+            "eligible_1m": high_low_counts["1m"]["eligible"],
+            "new_high_6m": high_low_counts["6m"]["highs"],
+            "new_low_6m": high_low_counts["6m"]["lows"],
+            "eligible_6m": high_low_counts["6m"]["eligible"],
+            "new_high_52w": high_low_counts["52w"]["highs"],
+            "new_low_52w": high_low_counts["52w"]["lows"],
+            "eligible_52w": high_low_counts["52w"]["eligible"],
             "read": read,
             "avg_return_1d": round(float(movers.mean()), 3) if len(movers) else None
         })
