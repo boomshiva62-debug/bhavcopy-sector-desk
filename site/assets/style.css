@@ -32,3 +32,9 @@
 .holding-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
 .holding-chip{border:1px solid var(--rule);background:transparent;padding:5px 9px;cursor:pointer;font-size:13px}
 .holding-chip:hover{border-color:var(--teal)}
+
+.targets-wrap{margin-top:22px}
+.targets-wrap h3{font:700 19px var(--serif);margin:0}
+.calc-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.calc-actions button:disabled{opacity:.4;cursor:not-allowed}
+#calc-copy-status{font-size:12px;color:var(--sage)}
