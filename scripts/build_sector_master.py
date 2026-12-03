@@ -208,7 +208,13 @@ def main() -> int:
     if not sources.empty:
         merged = merged.merge(sources, on="SYMBOL", how="left")
         today = date.today().isoformat()
-        can_fill = merged["INDUSTRY"].fillna("").str.strip().eq("")
+        can_fill = (
+            merged["SECTOR"].fillna("").str.strip().eq("")
+            & (
+                merged["INDUSTRY"].fillna("").str.strip().eq("")
+                | merged["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL")
+            )
+        )
         has_source = merged["SOURCE_INDUSTRY"].fillna("").str.strip().ne("")
         fill = can_fill & has_source & ~merged["SOURCE_CONFLICT"].fillna(False)
         # If the published constituent label exactly matches a Sector label in
