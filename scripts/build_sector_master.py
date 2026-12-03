@@ -189,7 +189,7 @@ def main() -> int:
         merged.loc[fill, "VERIFICATION_STATUS"] = "NSE_INDEX_INDUSTRY_PARTIAL"
         merged.loc[fill, "LAST_VERIFIED"] = today
 
-        conflict = merged["SECTOR"].fillna("").str.strip().eq("") & merged["SOURCE_CONFLICT"].fillna(False)
+        conflict = can_fill & merged["SOURCE_CONFLICT"].fillna(False)
         merged.loc[conflict, "VERIFICATION_STATUS"] = "SOURCE_CONFLICT_REVIEW"
         merged.loc[conflict, "CLASSIFICATION_SOURCE"] = (
             "Conflicting NSE index constituent Industry labels: " + merged.loc[conflict, "SOURCE_FILE"].fillna("")
