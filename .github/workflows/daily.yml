@@ -34,7 +34,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
 
     steps:
       - name: Checkout
@@ -55,7 +55,7 @@ jobs:
       - name: Update market data
         env:
           HISTORY_DAYS: "420"
-          MAX_BACKFILL_DAYS_PER_RUN: "20"
+          MAX_BACKFILL_DAYS_PER_RUN: "350"
         run: |
           MODE="${{ inputs.mode || 'latest' }}"
           python scripts/update.py --mode "$MODE"
@@ -65,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/processed data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv
+          git add data/processed data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv
           git diff --cached --quiet || git commit -m "Update NSE Bhavcopy dashboard data"
           git pull --rebase origin main
           git push
