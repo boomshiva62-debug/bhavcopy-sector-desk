@@ -1,43 +1,43 @@
-SYMBOL,SECTOR,INDUSTRY
-RELIANCE,Energy,Oil Gas & Conglomerates
-ONGC,Energy,Oil & Gas
-IOC,Energy,Oil & Gas
-BPCL,Energy,Oil & Gas
-NTPC,Utilities,Power Generation
-POWERGRID,Utilities,Power Transmission
-TATAPOWER,Utilities,Power
-HDFCBANK,Financials,Banks
-ICICIBANK,Financials,Banks
-SBIN,Financials,Banks
-KOTAKBANK,Financials,Banks
-AXISBANK,Financials,Banks
-BAJFINANCE,Financials,NBFC
-BAJAJFINSV,Financials,Financial Services
-INFY,Information Technology,IT Services
-TCS,Information Technology,IT Services
-HCLTECH,Information Technology,IT Services
-WIPRO,Information Technology,IT Services
-TECHM,Information Technology,IT Services
-LT,Industrials,Engineering
-SIEMENS,Industrials,Engineering
-BEL,Industrials,Defence Electronics
-HAL,Industrials,Aerospace & Defence
-SUNPHARMA,Healthcare,Pharmaceuticals
-DRREDDY,Healthcare,Pharmaceuticals
-CIPLA,Healthcare,Pharmaceuticals
-DIVISLAB,Healthcare,Pharmaceuticals
-ITC,Consumer Staples,FMCG
-HINDUNILVR,Consumer Staples,FMCG
-NESTLEIND,Consumer Staples,FMCG
-TATACONSUM,Consumer Staples,FMCG
-MARUTI,Consumer Discretionary,Automobiles
-TATAMOTORS,Consumer Discretionary,Automobiles
-M&M,Consumer Discretionary,Automobiles
-TITAN,Consumer Discretionary,Consumer Durables
-TRENT,Consumer Discretionary,Retail
-ASIANPAINT,Materials,Paints
-ULTRACEMCO,Materials,Cement
-GRASIM,Materials,Cement & Chemicals
-JSWSTEEL,Materials,Metals
-TATASTEEL,Materials,Metals
-HINDALCO,Materials,Metals
+SYMBOL	COMPANY	MACRO_SECTOR	SECTOR	INDUSTRY	BASIC_INDUSTRY	CLASSIFICATION_SOURCE	VERIFICATION_STATUS	LAST_VERIFIED
+RELIANCE			Energy	Oil Gas & Conglomerates		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+ONGC			Energy	Oil & Gas		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+IOC			Energy	Oil & Gas		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+BPCL			Energy	Oil & Gas		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+NTPC			Utilities	Power Generation		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+POWERGRID			Utilities	Power Transmission		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TATAPOWER			Utilities	Power		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+HDFCBANK			Financials	Banks		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+ICICIBANK			Financials	Banks		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+SBIN			Financials	Banks		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+KOTAKBANK			Financials	Banks		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+AXISBANK			Financials	Banks		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+BAJFINANCE			Financials	NBFC		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+BAJAJFINSV			Financials	Financial Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+INFY			Information Technology	IT Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TCS			Information Technology	IT Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+HCLTECH			Information Technology	IT Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+WIPRO			Information Technology	IT Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TECHM			Information Technology	IT Services		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+LT			Industrials	Engineering		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+SIEMENS			Industrials	Engineering		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+BEL			Industrials	Defence Electronics		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+HAL			Industrials	Aerospace & Defence		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+SUNPHARMA			Healthcare	Pharmaceuticals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+DRREDDY			Healthcare	Pharmaceuticals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+CIPLA			Healthcare	Pharmaceuticals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+DIVISLAB			Healthcare	Pharmaceuticals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+ITC			Consumer Staples	FMCG		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+HINDUNILVR			Consumer Staples	FMCG		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+NESTLEIND			Consumer Staples	FMCG		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TATACONSUM			Consumer Staples	FMCG		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+MARUTI			Consumer Discretionary	Automobiles		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TATAMOTORS			Consumer Discretionary	Automobiles		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+M&M			Consumer Discretionary	Automobiles		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TITAN			Consumer Discretionary	Consumer Durables		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TRENT			Consumer Discretionary	Retail		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+ASIANPAINT			Materials	Paints		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+ULTRACEMCO			Materials	Cement		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+GRASIM			Materials	Cement & Chemicals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+JSWSTEEL			Materials	Metals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+TATASTEEL			Materials	Metals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
+HINDALCO			Materials	Metals		User-supplied existing mapping	RETAINED_EXISTING_MAPPING	
