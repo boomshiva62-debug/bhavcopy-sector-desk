@@ -129,7 +129,7 @@ def main():
                 def turnover_share(days):
                     part = cohort[cohort["date"].isin(days)].groupby("date")["traded_value"].sum(min_count=1)
                     totals = all_daily.reindex(days)
-                    shares = (part / totals.replace(0, pd.NA) * 100).dropna()
+                    shares = (part / totals.replace(0, float("nan")) * 100).dropna()
                     return round(float(shares.mean()), 2) if len(shares) else None
                 last5 = latest_days[-5:]
                 prev5 = latest_days[-10:-5]
