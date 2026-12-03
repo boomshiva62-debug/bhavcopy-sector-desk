@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - "scripts/build_sector_master.py"
+      - "scripts/analytics.py"
+      - "scripts/update.py"
       - ".github/workflows/daily.yml"
 
   workflow_dispatch:
