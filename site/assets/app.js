@@ -180,7 +180,7 @@ function setupHoldings(){
 }
 function setupSectionControls(){
  const hiddenKey="sd-hidden-sections-v1";let hidden=[];try{hidden=JSON.parse(localStorage.getItem(hiddenKey)||"[]");}catch(e){}
- const sections=[...document.querySelectorAll("main .section, .market-strip")];
+ const sections=[...document.querySelectorAll(".section, .market-strip")];
  sections.forEach(sec=>{const id=sec.id;if(!id)return;const head=sec.querySelector(".section-head");if(head&&!head.querySelector(".hide-section")){const b=document.createElement("button");b.type="button";b.className="outline hide-section";b.textContent="Hide ×";b.dataset.hide=id;head.appendChild(b);}sec.hidden=hidden.includes(id);});
  document.addEventListener("click",e=>{const b=e.target.closest("[data-hide]");if(!b)return;const id=b.dataset.hide;hidden=[...new Set([...hidden,id])];try{localStorage.setItem(hiddenKey,JSON.stringify(hidden));}catch(e){}const el=document.getElementById(id);if(el)el.hidden=true;});
  $("#show-all").addEventListener("click",()=>{hidden=[];try{localStorage.setItem(hiddenKey,"[]");}catch(e){}sections.forEach(x=>x.hidden=false);});
