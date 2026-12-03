@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf1f5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title>Sector Desk · India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +33,7 @@
   </nav>
 
   <div class="toolbar"><span id="market-status">NSE cash market · End-of-day</span><button class="outline" id="show-all" type="button">Show all sections</button></div>
+  <div class="install-banner" id="install-banner" hidden><span id="install-help">Install Sector Desk for quick access.</span><div><button class="outline" id="install-app" type="button">Install app</button><button class="outline" id="install-dismiss" type="button">Not now</button></div></div>
     <section class="section" id="holdings">
       <div class="section-head"><div><h2>My holdings</h2><p class="desc">A private watchlist saved only in this browser. Add NSE symbols to keep them together.</p></div><span class="count" id="holding-count">0 stocks</span></div>
       <div class="holding-add"><input id="holding-input" list="holding-symbols" placeholder="Type a stock name or NSE symbol" autocomplete="off" aria-label="Stock name or NSE symbol"><datalist id="holding-symbols"></datalist><button class="outline" id="holding-add" type="button">Add stock</button></div>
