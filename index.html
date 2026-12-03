@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhavcopy Sector Desk</title>
+  <link rel="stylesheet" href="site/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div><div class="eyebrow">NSE CASH MARKET · END OF DAY</div><h1>Bhavcopy <span>Sector Desk</span></h1><p id="status">Loading market data…</p></div>
+  <div class="top-right"><span class="live-dot"></span> DAILY DATA <button id="refresh">Refresh</button></div>
+</header>
+<main>
+  <section class="metrics" id="metrics"></section>
+  <nav class="tabs">
+    <button class="tab active" data-tab="overview">Overview</button>
+    <button class="tab" data-tab="sectors">Sector strength</button>
+    <button class="tab" data-tab="stocks">Stock scanner</button>
+    <button class="tab" data-tab="setups">Swing setups</button>
+    <button class="tab" data-tab="backtest">Backtesting</button>
+  </nav>
+  <section id="overview" class="panel active">
+    <div class="two">
+      <article class="card"><div class="card-head"><div><h2>Market breadth</h2><p>Advances versus declines · mapped + unmapped EQ stocks</p></div></div><div id="breadth" class="breadth"></div></article>
+      <article class="card"><div class="card-head"><div><h2>Strongest sectors</h2><p>Weighted 1D / 1W / 1M momentum and 50-DMA breadth</p></div></div><div id="top-sectors"></div></article>
+    </div>
+    <article class="card"><div class="card-head"><div><h2>Market leaders</h2><p>Top daily performers by percentage change</p></div><a href="#" data-go="stocks">All stocks →</a></div><div id="leaders"></div></article>
+  </section>
+  <section id="sectors" class="panel"><article class="card"><div class="card-head"><div><h2>Sector rotation</h2><p>Sector scores are calculated from constituent stocks in your mapping file</p></div></div><div id="sector-table"></div></article></section>
+  <section id="stocks" class="panel">
+    <article class="card">
+      <div class="card-head"><div><h2>Equity universe</h2><p>Search and filter the latest eligible NSE EQ securities</p></div></div>
+      <div class="filters"><input id="search" placeholder="Search symbol or company symbol…"><select id="sector-filter"><option value="">All sectors</option></select><select id="signal-filter"><option value="">All stocks</option><option value="above">Above 50 DMA</option><option value="breakout">Breakout signal</option><option value="high">Within 5% of 52-week high</option><option value="volume">Relative volume ≥ 1.5</option></select></div>
+      <div id="stock-table"></div>
+    </article>
+  </section>
+  <section id="setups" class="panel"><article class="card"><div class="card-head"><div><h2>Breakout & swing setups</h2><p>20-session high breakout + above 50-DMA + relative volume ≥ 1.5</p></div></div><div id="setup-table"></div></article></section>
+  <section id="backtest" class="panel">
+    <div id="bt-metrics" class="metrics"></div>
+    <article class="card"><div class="card-head"><div><h2>Historical signal outcomes</h2><p>Next-session open entry; close after 5, 10 and 20 sessions</p></div></div><div id="bt-table"></div><p class="disclaimer">Simulation excludes brokerage, taxes, slippage, market impact and survivorship-bias effects. Past results do not predict future returns.</p></article>
+  </section>
+  <footer>Data: NSE public EOD files · Sector coverage depends on data/sector_map.csv · For research only, not investment advice.</footer>
+</main>
+<script src="site/assets/app.js"></script>
+</body></html>

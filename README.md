@@ -1,0 +1,81 @@
+# Bhavcopy Sector Desk
+
+A GitHub Pages EOD market dashboard powered by NSE cash-market Bhavcopy files.
+
+## What it does
+- Downloads NSE CM UDiFF Bhavcopy (OHLC, volume, ISIN) and the full security Bhavcopy (delivery quantity / delivery % where published).
+- Maintains daily processed CSV history in the repository.
+- Calculates stock returns, moving averages, 52-week highs/lows, relative volume, sector strength and market breadth.
+- Runs a transparent EOD breakout/pullback scan and a simple forward-return backtest.
+- Publishes JSON files for a static GitHub Pages dashboard.
+
+> This is an analytical/research tool, not investment advice. Signals are rule-based and are not recommendations. NSE access, formats, availability and redistribution terms can change. Review NSE's current data terms before publishing.
+
+## Quick start
+1. Create a new **public** GitHub repository (or private repo if you will not use GitHub Pages publicly).
+2. Upload this project to the repository root.
+3. In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)`**.
+4. In **Settings → Actions → General**, allow workflow write permissions (the workflow commits processed data).
+5. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
+   - `HISTORY_DAYS`: backfill horizon, default `420`
+   - `MAX_BACKFILL_DAYS_PER_RUN`: maximum calendar days processed per run, default `20`
+6. Run **Actions → Daily Bhavcopy Update → Run workflow** once. The first run backfills the configured history in batches. Re-run until `data/processed/daily.csv` contains the desired period.
+7. Open the GitHub Pages URL.
+
+## Data source / file formats
+The downloader uses NSE archive paths:
+- UDiFF CM Bhavcopy: `https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_YYYYMMDD_F_0000.csv.zip`
+- Full Bhavcopy + delivery: `https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_DDMMYYYY.csv`
+
+The full file is used when available; the UDiFF archive is the price/volume fallback. Non-trading days are skipped. NSE may rate-limit or change archive access; the workflow retries and logs missing days rather than fabricating data.
+
+## Sector mapping
+Bhavcopy does not provide a dependable sector classification for every equity. Add symbols and their sector / industry to `data/sector_map.csv`. Unmapped symbols remain **Unclassified** and are excluded from sector rankings, but remain in stock scans. A starter file is included. Maintain the mapping from a properly licensed / authoritative source.
+
+## Backtesting methodology
+The included baseline strategy is deliberately simple and auditable:
+- Signal: close crosses above the prior 20-session high, close above 50-day SMA, and volume is at least 1.5× its 20-session average.
+- Entry: next trading session's open.
+- Exit: close after 5, 10 and 20 sessions.
+- No transaction costs, slippage, taxes, market impact or survivorship-bias correction are modelled.
+- Signals are generated using end-of-day information; no same-day close execution is assumed.
+- Results are descriptive historical simulations, not forecasts.
+
+## Local run
+Python 3.11+:
+```bash
+pip install -r requirements.txt
+python scripts/update.py --mode latest
+python scripts/build_dashboard.py
+```
+For a bounded backfill:
+```bash
+python scripts/update.py --mode backfill --days 420 --max-days 20
+```
+
+## Repository layout
+```text
+.
+├── .github/workflows/daily.yml
+├── data/
+│   ├── raw/                 # downloaded daily files (git-ignored)
+│   ├── processed/daily.csv  # normalized daily history
+│   ├── sector_map.csv
+│   └── dashboard/           # JSON consumed by Pages
+├── scripts/
+│   ├── nse.py
+│   ├── pipeline.py
+│   ├── analytics.py
+│   ├── update.py
+│   └── build_dashboard.py
+├── site/
+│   ├── index.html
+│   └── assets/{app.js,style.css}
+└── requirements.txt
+```
+
+## Important
+- GitHub Actions scheduled runs use UTC and may be delayed. The workflow is scheduled for weekdays after the NSE close; it also has a manual trigger.
+- GitHub repositories have storage / bandwidth limits. For longer histories or large universes, consider Git LFS or object storage instead of committing every raw file.
+- The workflow only commits normalized data and dashboard JSON; raw archives are temporary.
+- The dashboard is static. It does not provide real-time prices or broker integration.

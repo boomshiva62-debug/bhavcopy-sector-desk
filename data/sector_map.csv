@@ -1,0 +1,43 @@
+SYMBOL,SECTOR,INDUSTRY
+RELIANCE,Energy,Oil Gas & Conglomerates
+ONGC,Energy,Oil & Gas
+IOC,Energy,Oil & Gas
+BPCL,Energy,Oil & Gas
+NTPC,Utilities,Power Generation
+POWERGRID,Utilities,Power Transmission
+TATAPOWER,Utilities,Power
+HDFCBANK,Financials,Banks
+ICICIBANK,Financials,Banks
+SBIN,Financials,Banks
+KOTAKBANK,Financials,Banks
+AXISBANK,Financials,Banks
+BAJFINANCE,Financials,NBFC
+BAJAJFINSV,Financials,Financial Services
+INFY,Information Technology,IT Services
+TCS,Information Technology,IT Services
+HCLTECH,Information Technology,IT Services
+WIPRO,Information Technology,IT Services
+TECHM,Information Technology,IT Services
+LT,Industrials,Engineering
+SIEMENS,Industrials,Engineering
+BEL,Industrials,Defence Electronics
+HAL,Industrials,Aerospace & Defence
+SUNPHARMA,Healthcare,Pharmaceuticals
+DRREDDY,Healthcare,Pharmaceuticals
+CIPLA,Healthcare,Pharmaceuticals
+DIVISLAB,Healthcare,Pharmaceuticals
+ITC,Consumer Staples,FMCG
+HINDUNILVR,Consumer Staples,FMCG
+NESTLEIND,Consumer Staples,FMCG
+TATACONSUM,Consumer Staples,FMCG
+MARUTI,Consumer Discretionary,Automobiles
+TATAMOTORS,Consumer Discretionary,Automobiles
+M&M,Consumer Discretionary,Automobiles
+TITAN,Consumer Discretionary,Consumer Durables
+TRENT,Consumer Discretionary,Retail
+ASIANPAINT,Materials,Paints
+ULTRACEMCO,Materials,Cement
+GRASIM,Materials,Cement & Chemicals
+JSWSTEEL,Materials,Metals
+TATASTEEL,Materials,Metals
+HINDALCO,Materials,Metals
