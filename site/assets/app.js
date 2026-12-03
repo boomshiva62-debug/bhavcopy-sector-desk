@@ -31,6 +31,7 @@ const stockCols=[
  {label:"1D",num:true,render:r=>'<span class="'+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</span>'},
  {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_5d)+'">'+pct(r.ret_5d)+'</span>'},
  {label:"1M",num:true,render:r=>'<span class="'+cls(r.ret_20d)+'">'+pct(r.ret_20d)+'</span>'},
+ {label:"RS",num:true,render:r=>r.rs_rating==null?"—":'<span class="rs-rating">RS '+num(r.rs_rating)+'</span>'},
  {label:"Rel vol",num:true,render:r=>fmt(r.rel_volume)+'×'},
  {label:"Delivery",num:true,render:r=>pct(r.delivery_pct)},
  {label:"50 DMA",render:r=>r.sma50==null?'<span class="tag">N/A</span>':r.above_sma50?'<span class="pos">Above</span>':'<span class="neg">Below</span>'}
@@ -142,7 +143,8 @@ function renderWeekly(){
   {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_1w)+'">'+pct(r.ret_1w)+'</span>'},
   {label:"4W",num:true,render:r=>'<span class="'+cls(r.ret_4w)+'">'+pct(r.ret_4w)+'</span>'},
   {label:"Rel vol",num:true,render:r=>fmt(r.rel_volume_10w)+"×"},
-  {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)}
+  {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)},
+  {label:"RS",num:true,render:r=>r.rs_rating==null?"—":"RS "+num(r.rs_rating)}
  ],"No weekly setups match the current rules.");
 }
 function renderWeeklyOnly(){
@@ -204,13 +206,15 @@ function renderSectorTable(){
 function renderSectorStocks(){
  const top=sectors.slice(0,7).map(s=>s.SECTOR);
  $("#sector-stock-groups").innerHTML=top.map((name,i)=>{
-  const rows=stocks.filter(s=>s.SECTOR===name).sort((a,b)=>(b.ret_20d??-999)-(a.ret_20d??-999)).slice(0,5);
+  const rows=stocks.filter(s=>s.SECTOR===name).sort((a,b)=>(b.rs_rating??-999)-(a.rs_rating??-999)).slice(0,5);
   return '<div class="stock-group"><h3><span class="rank">'+(i+1)+'</span> '+esc(name)+'</h3>'+table(rows,[
    {label:"Stock",render:r=>'<span class="symbol">'+esc(r.symbol)+'</span>'},
    {label:"1D",num:true,render:r=>'<span class="'+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</span>'},
    {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_5d)+'">'+pct(r.ret_5d)+'</span>'},
    {label:"1M",num:true,render:r=>'<span class="'+cls(r.ret_20d)+'">'+pct(r.ret_20d)+'</span>'},
-   {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)}
+   {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)},
+   {label:"RS",num:true,render:r=>r.rs_rating==null?"—":"RS "+num(r.rs_rating)},
+   {label:"₹ Cr",num:true,render:r=>r.traded_value==null?"—":fmt(Number(r.traded_value)/100,1)}
   ],"No current stocks in this sector.")+'</div>';
  }).join("")||'<div class="empty">No sector leaders available.</div>';
 }
