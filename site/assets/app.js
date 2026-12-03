@@ -273,8 +273,21 @@ function updateMarketStatus(){
  const open=wd>0&&wd<6&&mins>=555&&mins<930;
  $("#market-status").textContent=(open?"Market open":"Market closed")+" · NSE weekday hours estimate · 09:15–15:30 IST (holidays not applied)";
 }
+function setupInstall(){
+ if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ const banner=$("#install-banner"),btn=$("#install-app"),help=$("#install-help");let promptEvent=null;
+ const standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+ if(standalone){banner.hidden=true;return;}
+ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;banner.hidden=false;btn.hidden=false;help.textContent="Install Sector Desk on your device for quick access.";});
+ window.addEventListener("appinstalled",()=>{banner.hidden=true;promptEvent=null;});
+ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ if(ios){banner.hidden=false;btn.hidden=true;help.textContent="On iPhone or iPad: open Share, then choose Add to Home Screen.";}
+ btn.addEventListener("click",async()=>{if(!promptEvent)return;promptEvent.prompt();try{await promptEvent.userChoice;}catch(e){}promptEvent=null;banner.hidden=true;});
+ $("#install-dismiss").addEventListener("click",()=>{banner.hidden=true;try{sessionStorage.setItem("sd-install-dismissed","1");}catch(e){}});
+ try{if(sessionStorage.getItem("sd-install-dismissed")==="1")banner.hidden=true;}catch(e){}
+}
 function setupControls(){
- setupHoldings();setupSectionControls();setupChartProviders();
+ setupHoldings();setupSectionControls();setupChartProviders();setupInstall();
  $$("[data-range]").forEach(b=>b.addEventListener("click",()=>{histRange=Number(b.dataset.range);$$("[data-range]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
  $$("[data-heat]").forEach(b=>b.addEventListener("click",()=>{heatRange=Number(b.dataset.heat);$$("[data-heat]").forEach(x=>x.classList.toggle("active",x===b));renderHeatmap();}));
  ["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
