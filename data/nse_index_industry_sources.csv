@@ -1,0 +1,746 @@
+SYMBOL,SOURCE_INDUSTRY,SOURCE_FILE,SOURCE_CONFLICT
+360ONE,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AADHARHFC,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AARTIIND,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AARTIPHARM,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+AAVAS,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ABB,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ABBOTINDIA,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ABCAPITAL,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ABDL,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ABFRL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+ABLBL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+ABREL,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ABSLAMC,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ACC,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ACE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ACI,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+ACMESOLAR,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ACUTAAS,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ADANIENSOL,Power,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ADANIENT,Metals & Mining,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+ADANIGREEN,Power,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ADANIPORTS,Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+ADANIPOWER,Power,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ADVENZYMES,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+AEGISLOG,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AEGISVOPAK,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AEQUS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+AEROFLEX,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+AETHER,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AFCONS,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AFFLE,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AIAENG,Capital Goods,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AIIL,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AJANTPHARM,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AKUMS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+ALKEM,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ALKYLAMINE,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+AMAGI,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+AMBER,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AMBUJACEM,Construction Materials,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ANANDRATHI,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ANANTRAJ,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ANGELONE,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ANTHEM,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ANURAS,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+APARINDS,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+APLAPOLLO,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+APOLLO,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+APOLLOHOSP,Healthcare,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+APOLLOTYRE,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+APTUS,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ARE&M,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ARVIND,Textiles,Nifty Microcap 250; Nifty Total Market,False
+ARVINDFASN,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+ASAHIINDIA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ASHAPURMIN,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+ASHOKA,Construction,Nifty Microcap 250; Nifty Total Market,False
+ASHOKLEY,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ASIANPAINT,Consumer Durables,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+ASTERDM,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ASTRAL,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ASTRAMICRO,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+ATGL,Oil Gas & Consumable Fuels,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ATHERENERG,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ATLANTAELE,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+ATUL,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AUBANK,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AURIONPRO,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+AUROPHARMA,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+AVALON,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+AVANTIFEED,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AVL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+AWL,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+AXISBANK,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+AXISCADES,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+AZAD,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BAJAJ-AUTO,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BAJAJCON,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+BAJAJFINSV,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BAJAJHFL,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BAJAJHLDNG,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+BAJFINANCE,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BALAMINES,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+BALKRISIND,Automobile and Auto Components,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BALRAMCHIN,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BALUFORGE,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+BANCOINDIA,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+BANDHANBNK,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BANKBARODA,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+BANKINDIA,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BATAINDIA,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BBOX,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BDL,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BECTORFOOD,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+BEL,Capital Goods,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BELRISE,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BEML,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BERGEPAINT,Consumer Durables,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BHARATCOAL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BHARATFORG,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BHARTIARTL,Telecommunication,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BHARTIHEXA,Telecommunication,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BHEL,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BIOCON,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BIRLACORPN,Construction Materials,Nifty Microcap 250; Nifty Total Market,False
+BLACKBUCK,Services,Nifty Microcap 250; Nifty Total Market,False
+BLS,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BLUEJET,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+BLUESTARCO,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+BLUESTONE,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+BORORENEW,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+BOSCHLTD,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+BPCL,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+BRIGADE,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+BRITANNIA,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+BSE,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+BSOFT,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CAMPUS,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+CAMS,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CANBK,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+CANFINHOME,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CANHLIFE,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CAPILLARY,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+CAPLIPOINT,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CARBORUNIV,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CARTRADE,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CASTROLIND,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CCL,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CDSL,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CEATLTD,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CEIGALL,Construction,Nifty Microcap 250; Nifty Total Market,False
+CELLO,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+CEMPRO,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CENTRALBK,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CENTUM,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+CERA,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+CESC,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CGCL,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CGPOWER,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+CHALET,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+CHAMBLFERT,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CHENNPETRO,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CHOICEIN,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CHOLAFIN,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+CHOLAHLDNG,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CIEINDIA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CIPLA,Healthcare,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+CLEAN,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CLEANMAX,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CMPDI,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CMRGREEN,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+CMSINFO,Services,Nifty Microcap 250; Nifty Total Market,False
+COALINDIA,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+COCHINSHIP,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+COFORGE,Information Technology,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+COHANCE,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+COLPAL,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+CONCOR,Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+CONCORDBIO,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+COROMANDEL,Chemicals,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+CPPLUS,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CRAFTSMAN,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CRAMC,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+CREDITACC,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CRISIL,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+CROMPTON,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CSBBANK,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+CUB,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CUMMINSIND,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+CUPID,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+CYIENT,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DABUR,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+DALBHARAT,Construction Materials,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+DATAMATICS,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+DATAPATTNS,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DBL,Construction,Nifty Microcap 250; Nifty Total Market,False
+DBREALTY,Realty,Nifty Microcap 250; Nifty Total Market,False
+DCBBANK,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+DEEPAKFERT,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DEEPAKNTR,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DELHIVERY,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DEVYANI,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DIACABS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+DIVISLAB,Healthcare,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+DIXON,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+DLF,Realty,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+DMART,Consumer Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+DOMS,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DRREDDY,Healthcare,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+DUMMYINXGN,Construction,Nifty Microcap 250; Nifty Total Market,False
+DYNAMATECH,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+E2E,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+EBGNG,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+ECLERX,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+EDELWEISS,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+EICHERMOT,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+EIDPARRY,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+EIEL,Utilities,Nifty Microcap 250; Nifty Total Market,False
+EIHOTEL,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ELECON,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ELECTCAST,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+ELGIEQUIP,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ELLEN,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+EMAMILTD,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+EMBDL,Realty,Nifty Microcap 250; Nifty Total Market,False
+EMCURE,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+EMIL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+EMMVEE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ENDURANCE,Automobile and Auto Components,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ENGINERSIN,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ENRIN,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ENTERO,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+EPL,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+EQUITASBNK,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+ERIS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+ESCORTS,Capital Goods,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ETERNAL,Consumer Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+EXIDEIND,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+FACT,Chemicals,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+FEDERALBNK,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+FEDFINA,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+FIEMIND,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+FINCABLES,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+FINPIPE,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+FIRSTCRY,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+FIVESTAR,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+FLUOROCHEM,Chemicals,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+FORCEMOT,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+FORTIS,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+FRACTAL,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+FSL,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GABRIEL,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GAEL,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+GAIL,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+GALLANTT,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GENUSPOWER,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+GESHIP,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GICRE,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GILLETTE,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GLAND,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GLAXO,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GLENMARK,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GMDCLTD,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GMRAIRPORT,Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GMRP&UI,Power,Nifty Microcap 250; Nifty Total Market,False
+GNFC,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+GODFRYPHLP,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GODREJAGRO,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+GODREJCP,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+GODREJIND,Diversified,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GODREJPROP,Realty,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GOKEX,Textiles,Nifty Microcap 250; Nifty Total Market,False
+GOKULAGRO,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+GOLDIAM,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+GPIL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GPPL,Services,Nifty Microcap 250; Nifty Total Market,False
+GRANULES,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GRAPHITE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GRASIM,Construction Materials,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+GRAVITA,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GREAVESCOT,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+GRINDWELL,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+GROWW,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+GRSE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+GRWRHITECH,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+GSFC,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+GUJALKALI,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+GVT&D,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HAL,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+HAPPSTMNDS,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+HAPPYFORGE,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+HAVELLS,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HBLENGINE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HCC,Construction,Nifty Microcap 250; Nifty Total Market,False
+HCG,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+HCLTECH,Information Technology,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+HDBFS,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HDFCAMC,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+HDFCBANK,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+HDFCLIFE,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+HEGAM,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HERITGFOOD,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+HEROMOTOCO,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HEXT,Information Technology,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HGINFRA,Construction,Nifty Microcap 250; Nifty Total Market,False
+HINDALCO,Metals & Mining,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+HINDCOPPER,Metals & Mining,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HINDPETRO,Oil Gas & Consumable Fuels,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HINDUNILVR,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+HINDZINC,Metals & Mining,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+HOMEFIRST,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HONASA,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HONAUT,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HSCL,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+HUDCO,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HYUNDAI,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ICICIAMC,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ICICIBANK,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+ICICIGI,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ICICILIFE,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ICIL,Textiles,Nifty Microcap 250; Nifty Total Market,False
+IDBI,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IDEA,Telecommunication,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+IDFCFIRSTB,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+IEX,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IFBIND,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+IFCI,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IGIL,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IGL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IIFL,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IIFLCAPS,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+IKS,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IMFA,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+INDGN,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+INDHOTEL,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+INDIACEM,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+INDIAGLYCO,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+INDIAMART,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+INDIANB,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+INDIGO,Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+INDIGOPNTS,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+INDUSINDBK,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+INDUSTOWER,Telecommunication,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+INFY,Information Technology,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+INOXINDIA,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+INOXWIND,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+INTELLECT,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IOB,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+IOC,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+IONEXCHANG,Utilities,Nifty Microcap 250; Nifty Total Market,False
+IPCALAB,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+IRB,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IRCON,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IRCTC,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+IREDA,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+IRFC,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ITC,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+ITCHOTELS,Consumer Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ITI,Telecommunication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+IXIGO,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+J&KBANK,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JAIBALAJI,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+JAINREC,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JAMNAAUTO,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+JAYNECOIND,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+JBMA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JINDALSAW,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JINDALSTEL,Metals & Mining,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+JIOFIN,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+JKCEMENT,Construction Materials,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+JKPAPER,Forest Materials,Nifty Microcap 250; Nifty Total Market,False
+JKTYRE,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JMFINANCIL,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JPPOWER,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JSFB,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+JSL,Metals & Mining,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+JSLL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+JSWCEMENT,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JSWENERGY,Power,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+JSWINFRA,Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+JSWSTEEL,Metals & Mining,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+JUBLFOOD,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+JUBLINGREA,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JUBLPHARMA,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+JUSTDIAL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+JWL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+JYOTHYLAB,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+JYOTICNC,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KAJARIACER,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KALYANKJIL,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+KANSAINER,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+KARURVYSYA,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KAYNES,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KEC,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KEI,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+KFINTECH,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KIMS,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KIRLOSBROS,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KIRLOSENG,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KIRLPNU,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+KISSHT,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+KITEX,Textiles,Nifty Microcap 250; Nifty Total Market,False
+KMEW,Services,Nifty Microcap 250; Nifty Total Market,False
+KNRCON,Construction,Nifty Microcap 250; Nifty Total Market,False
+KOTAKBANK,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+KPIGREEN,Power,Nifty Microcap 250; Nifty Total Market,False
+KPIL,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KPITTECH,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KPRMILL,Textiles,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+KRBL,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+KRN,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+KSB,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+KSCL,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+KTKBANK,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+KWIL,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+LALPATHLAB,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+LATENTVIEW,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+LAURUSLABS,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LEMONTREE,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+LENSKART,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LGEINDIA,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LICHSGFIN,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LICI,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LINDEINDIA,Chemicals,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LLOYDSENGG,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+LLOYDSENT,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+LLOYDSME,Metals & Mining,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LODHA,Realty,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LOTUSDEV,Realty,Nifty Microcap 250; Nifty Total Market,False
+LT,Construction,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+LTF,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LTFOODS,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+LTM,Information Technology,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+LTTS,Information Technology,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LUMAXIND,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+LUMAXTECH,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+LUPIN,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+LXCHEM,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+M&M,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+M&MFIN,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MAHABANK,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MANAPPURAM,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MANKIND,Healthcare,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MANORAMA,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+MANYAVAR,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+MAPMYINDIA,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+MARICO,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MARKSANS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+MARUTI,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+MASTEK,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+MAXHEALTH,Healthcare,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+MAZDOCK,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+MBAPL,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+MCX,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MEDANTA,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MEDPLUS,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+MEESHO,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+METROPOLIS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+MFSL,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MGL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MIDHANI,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+MINDACORP,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MMTC,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MOIL,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+MOTHERSON,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+MOTILALOFS,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MPHASIS,Information Technology,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MRF,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+MRPL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MSTCLTD,Services,Nifty Microcap 250; Nifty Total Market,False
+MSUMI,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MTARTECH,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+MUTHOOTFIN,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+NAM-INDIA,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NATCOPHARM,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NATIONALUM,Metals & Mining,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NAUKRI,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NAVA,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NAVINFLUOR,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NAZARA,Media Entertainment & Publication,Nifty Microcap 250; Nifty Total Market,False
+NBCC,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NCC,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NEOGEN,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+NEPHROPLUS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+NESTLEIND,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+NETWEB,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NETWORK18,Media Entertainment & Publication,Nifty Microcap 250; Nifty Total Market,False
+NEULANDLAB,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NEWGEN,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+NFL,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+NH,Healthcare,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NHPC,Power,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NIACL,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NIVABUPA,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+NLCINDIA,Power,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NMDC,Metals & Mining,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NORTHARC,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+NSLNISP,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NTPC,Power,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+NTPCGREEN,Power,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+NUVAMA,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NUVOCO,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+NYKAA,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+OBEROIRLTY,Realty,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+OFSS,Information Technology,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+OIL,Oil Gas & Consumable Fuels,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+OLAELEC,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+OLECTRA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ONESOURCE,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ONGC,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+OSWALPUMPS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+PAGEIND,Textiles,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PAISALO,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+PARADEEP,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PARAS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+PARKHOSPS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+PATANJALI,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PAYTM,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PCBL,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PCJEWELLER,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+PDSL,Textiles,Nifty Microcap 250; Nifty Total Market,False
+PERSISTENT,Information Technology,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PETRONET,Oil Gas & Consumable Fuels,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PFC,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+PFIZER,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+PFOCUS,Media Entertainment & Publication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PGEL,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PGHL,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+PGIL,Textiles,Nifty Microcap 250; Nifty Total Market,False
+PHOENIXLTD,Realty,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PICCADIL,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+PIDILITIND,Chemicals,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+PIIND,Chemicals,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PINELABS,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PIRAMALFIN,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PNB,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+PNBHOUSING,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PNCINFRA,Construction,Nifty Microcap 250; Nifty Total Market,False
+PNGJL,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+POLICYBZR,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+POLYCAB,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+POLYMED,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+POONAWALLA,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+POWERGRID,Power,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+POWERICA,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+POWERINDIA,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+POWERMECH,Construction,Nifty Microcap 250; Nifty Total Market,False
+PPLPHARMA,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PRAJIND,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+PRECWIRE,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+PREMIERENE,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PRESTIGE,Realty,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+PRICOLLTD,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+PRIVISCL,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PTC,Power,Nifty Microcap 250; Nifty Total Market,False
+PTCIL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PURVA,Realty,Nifty Microcap 250; Nifty Total Market,False
+PVRINOX,Media Entertainment & Publication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+PWL,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+QPOWER,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+QUESS,Services,Nifty Microcap 250; Nifty Total Market,False
+RADICO,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+RAILTEL,Telecommunication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RAIN,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+RAINBOW,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RALLIS,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+RAMCOCEM,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RATEGAIN,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+RATNAMANI,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+RAYMONDLSL,Textiles,Nifty Microcap 250; Nifty Total Market,False
+RBA,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+RBLBANK,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RCF,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+RECLTD,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+REDINGTON,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+REFEX,Utilities,Nifty Microcap 250; Nifty Total Market,False
+RELAXO,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+RELIANCE,Oil Gas & Consumable Fuels,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+RELIGARE,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+RENUKA,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+RESPONIND,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+RHIM,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RITES,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RKFORGE,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ROUTE,Telecommunication,Nifty Microcap 250; Nifty Total Market,False
+RPOWER,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RRKABEL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RTNPOWER,Power,Nifty Microcap 250; Nifty Total Market,False
+RUBICON,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+RVNL,Construction,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SAFARI,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SAGILITY,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SAIL,Metals & Mining,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SAILIFE,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SAMHI,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+SAMMAANCAP,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SANDUMA,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+SANSERA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SAPPHIRE,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+SARDAEN,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SAREGAMA,Media Entertainment & Publication,Nifty Microcap 250; Nifty Total Market,False
+SBFC,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+SBICARD,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SBILIFE,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+SBIN,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+SCHAEFFLER,Automobile and Auto Components,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SCHNEIDER,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SCI,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SEDEMAC,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+SENCO,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SENORES,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+SFL,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SGMART,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
+SHADOWFAX,Services,Nifty Microcap 250; Nifty Total Market,False
+SHAILY,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SHAKTIPUMP,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SHARDACROP,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+SHAREINDIA,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+SHILCTECH,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SHILPAMED,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+SHREECEM,Construction Materials,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SHREEJISPG,Services,Nifty Microcap 250; Nifty Total Market,False
+SHRIPISTON,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SHRIRAMFIN,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+SHYAMMETL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SIEMENS,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+SIGMAADV,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SIGNATURE,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SJS,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+SJVN,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SKIPPER,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SKYGOLD,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SMLMAH,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SOBHA,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SOLARINDS,Chemicals,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+SONACOMS,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SONATSOFTW,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+SOUTHBANK,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+SPARC,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+SPLPETRO,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+SRF,Chemicals,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+STAR,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+STARHEALTH,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+STYLAMIND,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+SUBROS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SUDARSCHEM,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+SUDEEPPHRM,Chemicals,Nifty Microcap 250; Nifty Total Market,False
+SUMICHEM,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SUNDARMFIN,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SUNDRMFAST,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
+SUNFLAG,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SUNPHARMA,Healthcare,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+SUNTECK,Realty,Nifty Microcap 250; Nifty Total Market,False
+SUNTV,Media Entertainment & Publication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SUPREMEIND,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SUPRIYA,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+SURYAROSNI,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+SUVEN,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+SUZLON,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SWANCORP,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SWIGGY,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+SWSOLAR,Construction,Nifty Microcap 250; Nifty Total Market,False
+SYNGENE,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+SYRMA,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TANLA,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+TARC,Realty,Nifty Microcap 250; Nifty Total Market,False
+TARIL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TATACAP,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+TATACHEM,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TATACOMM,Telecommunication,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+TATACONSUM,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TATAELXSI,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TATAINVEST,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+TATAPOWER,Power,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+TATASTEEL,Metals & Mining,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TATATECH,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TBOTEK,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TCS,Information Technology,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TDPOWERSYS,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TECHM,Information Technology,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TECHNOE,Construction,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TEGA,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TEJASNET,Telecommunication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TENNIND,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TEXRAIL,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+THANGAMAYL,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+THELEELA,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+THERMAX,Capital Goods,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+THOMASCOOK,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+THYROCARE,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+TI,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
+TIINDIA,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+TIMETECHNO,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+TIMEX,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+TIMKEN,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TIPSMUSIC,Media Entertainment & Publication,Nifty Microcap 250; Nifty Total Market,False
+TITAGARH,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TITAN,Consumer Durables,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TMB,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+TMCV,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+TMPV,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TORNTPHARM,Healthcare,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+TORNTPOWER,Power,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+TRANSRAILL,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+TRENT,Consumer Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+TRIDENT,Textiles,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TRITURBINE,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TTKPRESTIG,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+TTML,Telecommunication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+TVSMOTOR,Automobile and Auto Components,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+TVSSCS,Services,Nifty Microcap 250; Nifty Total Market,False
+UBL,Fast Moving Consumer Goods,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+UCOBANK,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+UJJIVANSFB,Financial Services,Nifty Microcap 250; Nifty Total Market,False
+ULTRACEMCO,Construction Materials,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
+UNIMECH,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+UNIONBANK,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+UNITDSPR,Fast Moving Consumer Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+UNOMINDA,Automobile and Auto Components,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+UPL,Chemicals,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+URBANCO,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+USHAMART,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+UTIAMC,Financial Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+UTLSOLAR,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+V2RETAIL,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+VAIBHAVGBL,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+VAML,Metals & Mining,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+VBL,Fast Moving Consumer Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+VEDL,Metals & Mining,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+VEDPOWER,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+VESUVIUS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+VGUARD,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+VIJAYA,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+VIKRAMSOLR,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+VIPIND,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+VISL,Metals & Mining,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+VIYASH,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+VMART,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+VMM,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+VOGL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+VOLTAMP,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+VOLTAS,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+VTL,Textiles,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+WAAREEENER,Capital Goods,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+WAAREERTL,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+WABAG,Utilities,Nifty Microcap 250; Nifty Total Market,False
+WAKEFIT,Consumer Durables,Nifty Microcap 250; Nifty Total Market,False
+WEBELSOLAR,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+WELCORP,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+WELENT,Construction,Nifty Microcap 250; Nifty Total Market,False
+WELSPUNLIV,Textiles,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+WESTLIFE,Consumer Services,Nifty Microcap 250; Nifty Total Market,False
+WEWORK,Services,Nifty Microcap 250; Nifty Total Market,False
+WHIRLPOOL,Consumer Durables,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+WIPRO,Information Technology,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+WOCKPHARMA,Healthcare,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+YATHARTH,Healthcare,Nifty Microcap 250; Nifty Total Market,False
+YESBANK,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+ZAGGLE,Information Technology,Nifty Microcap 250; Nifty Total Market,False
+ZEEL,Media Entertainment & Publication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ZENSARTECH,Information Technology,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ZENTEC,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ZFCVINDIA,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+ZYDUSLIFE,Healthcare,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
+ZYDUSWELL,Fast Moving Consumer Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False

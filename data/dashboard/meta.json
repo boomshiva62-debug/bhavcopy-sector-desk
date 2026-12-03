@@ -1,9 +1,16 @@
 {
   "as_of": "2026-12-03",
   "symbols": 2792,
+  "classified_symbols": 41,
+  "unclassified_symbols": 2388,
+  "classification_coverage_pct": 1.69,
+  "industry_coverage_pct": 30.63,
+  "industry_labelled_symbols": 744,
+  "partial_nse_index_symbols": 703,
+  "classification_conflicts": 0,
   "history_start": "2025-10-09",
   "history_end": "2026-12-03",
   "rows_added": 0,
   "download_errors": [],
-  "last_updated_utc": "2026-12-03T17:58:22.892966+00:00"
+  "last_updated_utc": "2026-12-03T18:07:16.943546+00:00"
 }
