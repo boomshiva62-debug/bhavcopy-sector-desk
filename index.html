@@ -116,14 +116,14 @@
 
     <section class="section" id="daily">
       <div class="section-head"><div><h2>Daily swing setups</h2><p class="desc">Grouped by sector, leading sectors first. Open charts using your selected provider.</p></div><span class="count" id="daily-count">—</span></div>
-      <div class="chart-providers" id="daily-providers"><span>Charts</span><button type="button" data-provider="tv" class="active">TradingView</button><button type="button" data-provider="dhan">Dhan</button><button type="button" data-provider="kite">Zerodha</button></div>
-      <div class="setup-groups" id="daily-groups"></div>
+      <div class="chart-providers" id="daily-providers"><span>Charts</span><button type="button" data-provider="tv" class="active">TradingView</button><button type="button" data-provider="dhan">Dhan</button></div>
+      <div class="setup-groups" id="daily-groups"></div><p class="fine">TradingView and Dhan chart links are available. Zerodha chart deep-links are not enabled because a verified NSE instrument-token map is not connected.</p>
       <p class="fine">Rule: close above prior 20-session high, above 50-DMA and relative volume at least 1.5×. End-of-day research scan, not a recommendation.</p>
     </section>
     <section class="section" id="weekly">
       <div class="section-head"><div><h2>Weekly setups</h2><p class="desc">Weekly close above the previous 10-week high, above 10-week average, with weekly volume above its 10-week average.</p></div><span class="count" id="weekly-count">—</span></div>
       <div class="chart-providers" id="weekly-providers"><span>Charts</span><button type="button" data-provider="tv" class="active">TradingView</button><button type="button" data-provider="dhan">Dhan</button><button type="button" data-provider="kite">Zerodha</button></div>
-      <div class="table-wrap" id="weekly-table"></div>
+      <div class="table-wrap" id="weekly-table"></div><div class="calc-actions"><button class="outline" id="copy-weekly" type="button">Copy weekly symbols</button><span id="weekly-copy-status" role="status"></span></div>
       <p class="fine">Weekly bars are formed from available daily NSE Bhavcopy sessions. The current week may be incomplete until Friday's close.</p>
     </section>
     <section class="section" id="weekly-only">
