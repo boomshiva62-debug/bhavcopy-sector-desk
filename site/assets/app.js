@@ -45,10 +45,12 @@ function render(){
  const read=last.read||"Building",pill=$("#read-pill");
  pill.textContent=read;pill.className="read-pill "+read.toLowerCase();
  const movers=adv+dec,ratio=movers?Math.round(adv/movers*100):0;
- const hi=last.new_high_1m||0,lo=last.new_low_1m||0;
+ const hi=last.new_high_1m||0,lo=last.new_low_1m||0,topNames=sectors.slice(0,3).map(x=>x.SECTOR);
  $("#read-copy").textContent=(above==null?
   ratio+"% of stocks with a daily price change advanced. The 50-day moving-average breadth is not yet available from the current history.":
-  fmt(above,1)+"% of eligible stocks are above their 50-day average.")+" "+num(adv)+" stocks advanced against "+num(dec)+" declines. The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. The market read is "+read.toLowerCase()+" ("+(last.read_basis||"breadth") +").";
+  fmt(above,1)+"% of eligible stocks are above their 50-day average.")+" "+num(adv)+" stocks advanced against "+num(dec)+" declines. The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. "+(topNames.length?"Leading sector groups are "+topNames.join(", ")+". ":"")+"The market read is "+read.toLowerCase()+" ("+(last.read_basis||"breadth") +").";
+ const bySeg={"Large cap":"strip-large","Mid cap":"strip-mid","Small cap":"strip-small","Micro cap":"strip-micro"};
+ flow.forEach(x=>{const id=bySeg[x.segment];if(id)$("#"+id).textContent=pct(x.avg_1d);});
  renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderFlow();renderSectorTable();renderSectorStocks();renderSetups();renderDailyGroups();renderWeekly();renderWeeklyOnly();renderSectorIndex();renderStocks();renderBacktest();renderHoldings();calcPosition();
 }
 function renderHistory(){
@@ -60,7 +62,27 @@ function renderHistory(){
 }
 function renderHeatmap(){
  const rows=history.slice(-heatRange),host=$("#heatmap");host.innerHTML="";
- rows.forEach(r=>{const b=document.createElement("span");b.className=(r.read||"Building").toLowerCase();b.title=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA");host.appendChild(b);});
+ const series=[
+  ["Net 1-month highs",r=>r.new_high_1m==null?null:(r.new_high_1m-r.new_low_1m),true],
+  ["Net 6-month highs",r=>history.length<120?null:(r.new_high_6m-r.new_low_6m),true],
+  ["Above 50-day average",r=>r.above_50dma_pct,false],
+  ["Advance participation",r=>r.advance_pct,false]
+ ];
+ series.forEach(([label,get,centerZero])=>{
+  const values=rows.map(get),nums=values.filter(v=>v!=null&&Number.isFinite(Number(v))),max=Math.max(1,...nums.map(v=>Math.abs(centerZero?v:Number(v)-(label==="Above 50-day average"?50:50))));
+  const row=document.createElement("div");row.className="heatmap-row";
+  const name=document.createElement("span");name.className="heatmap-name";name.textContent=label;row.appendChild(name);
+  const cells=document.createElement("div");cells.className="heatmap-cells";
+  values.forEach((v,i)=>{
+   const cell=document.createElement("i");cell.className="heat-cell";
+   const delta=v==null?null:(centerZero?Number(v):Number(v)-50);
+   if(delta!=null){const t=Math.max(-1,Math.min(1,delta/max));const base="var(--paper2)";if(Math.abs(t)<.04)cell.style.background=base;else cell.style.background="color-mix(in srgb, "+(t>0?"var(--teal)":"var(--clay)")+" "+Math.round((.2+.8*Math.abs(t))*100)+"%, "+base+")";}
+   else cell.classList.add("missing");
+   cell.title=dateLabel(rows[i].date)+" · "+label+": "+(v==null?"not available":(label.includes("average")||label.includes("participation")?fmt(v,1)+"%":(v>0?"+":"")+num(v)));
+   cells.appendChild(cell);
+  });
+  row.appendChild(cells);host.appendChild(row);
+ });
 }
 function renderTopSectors(){
  const rows=sectors.slice(0,7),max=Math.max(1,...rows.map(x=>Number(x.strength_score)||0));
@@ -68,18 +90,21 @@ function renderTopSectors(){
 }
 function renderHighLows(){
  const r=history.at(-1)||{};
- const defs=[["1 month","1m",20],["6 months","6m",120],["52 weeks","52w",252]];
- $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td></tr>';}).join("");
+ const prev=history.at(-2)||{},defs=[["1 month","1m",20],["6 months","6m",120],["52 weeks","52w",252]];
+ $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l,yh=ready?(prev["new_high_"+k]||0):null,yl=ready?(prev["new_low_"+k]||0):null,yn=yh==null?null:yh-yl;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td><td class="num '+cls(yn)+'">'+(yn==null?"—":(yn>0?"+":"")+num(yn))+'</td></tr>';}).join("");
 }
 function renderFlow(){
  const rows=flow||[];
  const ordered=["Large cap","Mid cap","Small cap","Micro cap"].map(k=>rows.find(r=>r.segment===k)).filter(Boolean);
- if(!ordered.length){$("#flow-lede").textContent="Segment data is being prepared from NSE index constituent files.";$("#flow-table").innerHTML='<div class="empty">No constituent membership data is available yet.</div>';return;}
- const lead=[...ordered].sort((a,b)=>(b.avg_20d??-999)-(a.avg_20d??-999))[0];
- $("#flow-lede").textContent=lead.segment+" currently leads the four constituent baskets on 20-day average return ("+pct(lead.avg_20d)+"). Turnover-share changes are shown separately as a trading-activity proxy.";
+ if(!ordered.length){$("#flow-lede").textContent="Segment data is being prepared from NSE index constituent files.";"#flow-table";$("#flow-table").innerHTML='<div class="empty">No constituent membership data is available yet.</div>';return;}
+ const metrics=["avg_1d","avg_5d","avg_20d","above_20dma_pct","turnover_share_5d_pct","turnover_share_20d_pct","turnover_share_change_pp","stocks"];
+ const scores={};ordered.forEach(r=>scores[r.segment]=0);
+ metrics.forEach(key=>{const ranked=[...ordered].sort((a,b)=>(Number(b[key])||-Infinity)-(Number(a[key])||-Infinity));ranked.forEach((r,i)=>scores[r.segment]+=[3,2,1,0][i]||0);});
+ const lead=[...ordered].sort((a,b)=>scores[b.segment]-scores[a.segment])[0];
+ $("#flow-lede").textContent=lead.segment+" leads the four market-cap baskets, scoring "+scores[lead.segment]+" of 24 points across eight relative measures. Turnover-share changes are trading-activity proxies, not verified net fund flows.";
  $("#flow-table").innerHTML=table(ordered,[
   {label:"Segment",render:r=>'<b>'+esc(r.segment)+'</b><div class="muted">'+esc(r.index_proxy)+'</div>'},
-  {label:"Points",num:true,render:r=>{const score=[r.avg_1d,r.avg_5d,r.avg_20d,r.above_20dma_pct].filter(v=>v!=null).reduce((a,v)=>a+(v>0?1:0),0);return score+" / 4";}},
+  {label:"Points",num:true,render:r=>scores[r.segment]+" / 24"},
   {label:"1D return",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
   {label:"1W return",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
   {label:"1M return",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
