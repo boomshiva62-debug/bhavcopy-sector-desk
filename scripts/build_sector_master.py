@@ -45,6 +45,35 @@ COLUMNS = [
     "VERIFICATION_STATUS", "LAST_VERIFIED",
 ]
 
+# Exact label-to-level crosswalk based on the NSE Indices Industry Classification
+# Structure (July 2023). The NSE constituent-file "Industry" value is not
+# consistently an Industry-level label: several values are exact Sector names.
+# Only exact, reviewed label matches are promoted; no company-name inference.
+NSE_SECTOR_CROSSWALK = {
+    "Capital Goods": ("Industrials", "Capital Goods"),
+    "Financial Services": ("Financial Services", "Financial Services"),
+    "Healthcare": ("Healthcare", "Healthcare"),
+    "Automobile and Auto Components": ("Consumer Discretionary", "Automobile and Auto Components"),
+    "Chemicals": ("Commodities", "Chemicals"),
+    "Fast Moving Consumer Goods": ("Fast Moving Consumer Goods", "Fast Moving Consumer Goods"),
+    "Consumer Services": ("Consumer Discretionary", "Consumer Services"),
+    "Information Technology": ("Information Technology", "Information Technology"),
+    "Consumer Durables": ("Consumer Discretionary", "Consumer Durables"),
+    "Metals & Mining": ("Commodities", "Metals & Mining"),
+    "Construction": ("Industrials", "Construction"),
+    "Realty": ("Consumer Discretionary", "Realty"),
+    "Construction Materials": ("Commodities", "Construction Materials"),
+    "Textiles": ("Consumer Discretionary", "Textiles"),
+    "Telecommunication": ("Telecommunication", "Telecommunication"),
+    "Media Entertainment & Publication": ("Consumer Discretionary", "Media, Entertainment & Publication"),
+    "Forest Materials": ("Commodities", "Forest Materials"),
+    "Oil Gas & Consumable Fuels": ("Energy", "Oil, Gas & Consumable Fuels"),
+    "Power": ("Utilities", "Power"),
+    "Utilities": ("Utilities", "Utilities"),
+    "Services": ("Services", "Services"),
+    "Diversified": ("Diversified", "Diversified"),
+}
+
 
 def norm_columns(df: pd.DataFrame) -> pd.DataFrame:
     df.columns = [str(c).strip().lstrip("\ufeff").upper() for c in df.columns]
@@ -182,12 +211,30 @@ def main() -> int:
         can_fill = merged["INDUSTRY"].fillna("").str.strip().eq("")
         has_source = merged["SOURCE_INDUSTRY"].fillna("").str.strip().ne("")
         fill = can_fill & has_source & ~merged["SOURCE_CONFLICT"].fillna(False)
-        merged.loc[fill, "INDUSTRY"] = merged.loc[fill, "SOURCE_INDUSTRY"]
-        merged.loc[fill, "CLASSIFICATION_SOURCE"] = (
-            "NSE index constituent Industry field: " + merged.loc[fill, "SOURCE_FILE"].fillna("")
+        # If the published constituent label exactly matches a Sector label in
+        # the NSE taxonomy, store it at Sector level (and its macro parent),
+        # rather than incorrectly displaying it as an Industry.
+        for source_label, (macro_sector, sector) in NSE_SECTOR_CROSSWALK.items():
+            matched = fill & merged["SOURCE_INDUSTRY"].fillna("").str.strip().eq(source_label)
+            merged.loc[matched, "MACRO_SECTOR"] = merged.loc[matched, "MACRO_SECTOR"].replace("", pd.NA).fillna(macro_sector)
+            merged.loc[matched, "SECTOR"] = sector
+            merged.loc[matched, "INDUSTRY"] = merged.loc[matched, "INDUSTRY"].replace(source_label, "")
+            merged.loc[matched, "CLASSIFICATION_SOURCE"] = (
+                "NSE index constituent label matched to NSE Indices Sector taxonomy: "
+                + merged.loc[matched, "SOURCE_FILE"].fillna("")
+            )
+            merged.loc[matched, "VERIFICATION_STATUS"] = "NSE_INDEX_SECTOR_MATCH"
+            merged.loc[matched, "LAST_VERIFIED"] = today
+
+        sector_match = fill & merged["VERIFICATION_STATUS"].eq("NSE_INDEX_SECTOR_MATCH")
+        industry_only = fill & ~sector_match
+        merged.loc[industry_only, "INDUSTRY"] = merged.loc[industry_only, "SOURCE_INDUSTRY"]
+        merged.loc[industry_only, "CLASSIFICATION_SOURCE"] = (
+            "NSE index constituent Industry field (partial level only): "
+            + merged.loc[industry_only, "SOURCE_FILE"].fillna("")
         )
-        merged.loc[fill, "VERIFICATION_STATUS"] = "NSE_INDEX_INDUSTRY_PARTIAL"
-        merged.loc[fill, "LAST_VERIFIED"] = today
+        merged.loc[industry_only, "VERIFICATION_STATUS"] = "NSE_INDEX_INDUSTRY_PARTIAL"
+        merged.loc[industry_only, "LAST_VERIFIED"] = today
 
         conflict = can_fill & merged["SOURCE_CONFLICT"].fillna(False)
         merged.loc[conflict, "VERIFICATION_STATUS"] = "SOURCE_CONFLICT_REVIEW"
