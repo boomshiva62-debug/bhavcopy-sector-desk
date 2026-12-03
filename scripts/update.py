@@ -183,7 +183,9 @@ def main():
     latest_week = weekly["date"].max()
     weekly_signals = weekly[weekly["date"].eq(latest_week) & weekly["weekly_signal"].fillna(False)].copy()
     weekly_signals = weekly_signals.sort_values(["SECTOR", "ret_4w"], ascending=[True, False])
-    weekly_cols = ["symbol", "COMPANY", "SECTOR", "week_date", "close", "ret_1w", "ret_4w", "rel_volume_10w", "near_52w_high_pct"]
+    latest_rs = snap.set_index("symbol")["rs_rating"] if "rs_rating" in snap.columns else pd.Series(dtype=float)
+    weekly_signals["rs_rating"] = weekly_signals["symbol"].map(latest_rs)
+    weekly_cols = ["symbol", "COMPANY", "SECTOR", "week_date", "close", "ret_1w", "ret_4w", "rs_rating", "rel_volume_10w", "near_52w_high_pct"]
     (OUT/"weekly.json").write_text(json.dumps(records(weekly_signals, weekly_cols), allow_nan=False))
     dates = sorted(enriched["date"].unique())
     sector_map = pd.read_csv(ROOT/"data/sector_map.csv", dtype=str).fillna("")
