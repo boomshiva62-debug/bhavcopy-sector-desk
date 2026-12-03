@@ -4,7 +4,8 @@ const pct=v=>v==null?"—":(Number(v)>0?"+":"")+fmt(v)+"%";
 const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
 const cls=v=>v>0?"pos":v<0?"neg":"muted";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateLabel=s=>{if(!s)return"—";const d=new Date(s.length===10?s+"T00:00:00":s);return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
+const dateLabel=s=>{if(!s)return"Not available";const d=new Date(s.length===10?s+"T00:00:00":s);return Number.isNaN(d.getTime())?"Not available":d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
+const missing=(v,reason="Insufficient history")=>v==null||!Number.isFinite(Number(v))?`<span class="missing-value" title="${esc(reason)}">${reason}</span>`:null;
 let stocks=[],sectors=[],backtest={},meta={},history=[],flow=[],weekly=[],histRange=126,heatRange=126,chartProvider="tv";
 async function load(){
  $("#status").textContent="Refreshing NSE data…";
@@ -52,7 +53,23 @@ function render(){
   fmt(above,1)+"% of eligible stocks are above their 50-day average.")+" "+num(adv)+" stocks advanced against "+num(dec)+" declines. The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. "+(topNames.length?"Leading sector groups are "+topNames.join(", ")+". ":"")+"The market read is "+read.toLowerCase()+" ("+(last.read_basis||"breadth") +").";
  const bySeg={"Large cap":"strip-large","Mid cap":"strip-mid","Small cap":"strip-small","Micro cap":"strip-micro"};
  flow.forEach(x=>{const id=bySeg[x.segment];if(id)$("#"+id).textContent=pct(x.avg_1d);});
- renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderFlow();renderSectorTable();renderSectorStocks();renderSetups();renderDailyGroups();renderWeekly();renderWeeklyOnly();renderSectorIndex();renderStocks();renderBacktest();renderHoldings();calcPosition();
+ renderExecutiveBrief(last);renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderFlow();renderSectorTable();renderSectorStocks();renderSetups();renderDailyGroups();renderWeekly();renderWeeklyOnly();renderSectorIndex();renderStocks();renderBacktest();renderHoldings();calcPosition();
+}
+function renderExecutiveBrief(last){
+ const top=sectors[0],weak=sectors.length?sectors.at(-1):null,adv=Number(last.advances)||0,dec=Number(last.declines)||0,total=adv+dec,above=last.above_50dma_pct,hi=last.new_high_1m,lo=last.new_low_1m;
+ const breadth=total?Math.round(adv/total*100):null,read=last.read||"Building";
+ const cards=[
+  ["Market condition",read,read==="Strength"?"Broad participation is strong":read==="Healthy"?"Constructive breadth":read==="Mixed"?"Leadership is selective":read==="Soft"?"Participation is weakening":"History is still building"],
+  ["Advances vs declines",total?num(adv)+" / "+num(dec):"Not available",total?fmt(breadth,0)+"% of movers advanced":"No eligible daily returns"],
+  ["Above 50-day average",above==null?"Not enough data":fmt(above,1)+"%",above==null?"Requires a full 50-session moving average":"Trend participation across eligible stocks"],
+  ["Fresh 1-month highs / lows",hi==null||lo==null?"Not enough data":num(hi)+" / "+num(lo),hi==null||lo==null?"Requires full prior 20-session ranges":"Highs versus lows in the latest session"],
+  ["Leading sector",top?top.SECTOR:"Not available",top?"1M average "+pct(top.avg_20d)+" · "+num(top.stocks)+" stocks":"Sector classification unavailable"],
+  ["Weakest mapped sector",weak?weak.SECTOR:"Not available",weak?"1M average "+pct(weak.avg_20d)+" · "+num(weak.stocks)+" stocks":"Sector classification unavailable"]
+ ];
+ $("#brief-date").textContent="Session "+dateLabel(last.date||meta.as_of);
+ $("#brief-grid").innerHTML=cards.map(([k,v,d])=>'<article class="brief-card"><span>'+esc(k)+'</span><b>'+esc(v)+'</b><p>'+esc(d)+'</p></article>').join("");
+ const gaps=[];if(above==null)gaps.push("50-DMA breadth is unavailable until sufficient history exists.");if(hi==null||lo==null)gaps.push("New-high/low counts need a complete lookback window.");if(!flow.length)gaps.push("Market-cap segment membership data is not loaded.");if(!weekly.length)gaps.push("No qualifying weekly setups in this snapshot (or weekly history is still building).");
+ $("#brief-caveat").textContent=gaps.length?"Data notes: "+gaps.join(" "):"Coverage note: breadth and high/low measures are calculated only for eligible stocks with complete lookback data.";
 }
 function renderHistory(){
  const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
@@ -169,8 +186,8 @@ function renderHoldings(){
  $("#holding-count").textContent=held.length+" stocks";
  $("#holding-symbols").innerHTML=stocks.map(s=>'<option value="'+esc(s.symbol)+'">'+esc(s.COMPANY||"")+'</option>').join("");
  $("#holding-chips").innerHTML=held.map(s=>'<button class="holding-chip" type="button" data-remove="'+esc(s)+'">'+esc(s)+' ×</button>').join("");
- const rows=held.map(sym=>stocks.find(s=>s.symbol===sym)).filter(Boolean);
- $("#holding-table").innerHTML=table(rows,stockCols.filter(c=>["Symbol","Company","Close","1D","1W","1M","Rel vol","50 DMA"].includes(c.label)),"Your holdings list is empty. Add a symbol above. Some symbols may not appear until the latest Bhavcopy refresh.");
+ const rows=held.map(sym=>stocks.find(s=>s.symbol===sym)||{symbol:sym,COMPANY:"Not in latest NSE snapshot",SECTOR:"Not available"});
+ $("#holding-table").innerHTML=table(rows,stockCols.filter(c=>["Symbol","Company","Close","1D","1W","1M","Rel vol","50 DMA"].includes(c.label)),"No symbols added yet. Add an NSE symbol above. A holding missing from the latest snapshot is shown as unavailable instead of being silently hidden.");
  try{localStorage.setItem(key,JSON.stringify(held));}catch(e){}
 }
 function setupHoldings(){
