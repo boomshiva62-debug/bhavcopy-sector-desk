@@ -152,6 +152,39 @@ def main():
     (OUT/"flow.json").write_text(json.dumps(flow_rows, allow_nan=False))
     trades_out = trades.sort_values("date",ascending=False).head(300).copy()
     (OUT/"backtest.json").write_text(json.dumps({"stats":stats,"trades":records(trades_out,["date","symbol","SECTOR","close","entry_open","rel_volume","return_5d_pct","return_10d_pct","return_20d_pct"])}, allow_nan=False))
+
+    # Weekly setup scan: weekly close above the prior 10-week high,
+    # above the 10-week average, with volume above its 10-week average.
+    weekly_source = enriched.copy()
+    weekly_source["date"] = pd.to_datetime(weekly_source["date"])
+    weekly_source = weekly_source.sort_values(["symbol", "date"])
+    weekly = weekly_source.groupby(["symbol", pd.Grouper(key="date", freq="W-FRI")]).agg(
+        week_date=("date", "max"),
+        close=("close", "last"),
+        high=("high", "max"),
+        volume=("volume", "sum"),
+        SECTOR=("SECTOR", "last"),
+        COMPANY=("COMPANY", "last"),
+        near_52w_high_pct=("near_52w_high_pct", "last")
+    ).reset_index()
+    weekly = weekly.sort_values(["symbol", "date"])
+    wg = weekly.groupby("symbol", group_keys=False)
+    weekly["prior_high_10w"] = wg["high"].transform(lambda x: x.shift(1).rolling(10, min_periods=10).max())
+    weekly["sma_10w"] = wg["close"].transform(lambda x: x.rolling(10, min_periods=10).mean())
+    weekly["avg_volume_10w"] = wg["volume"].transform(lambda x: x.shift(1).rolling(10, min_periods=8).mean())
+    weekly["ret_1w"] = wg["close"].pct_change() * 100
+    weekly["ret_4w"] = wg["close"].pct_change(4) * 100
+    weekly["rel_volume_10w"] = weekly["volume"] / weekly["avg_volume_10w"].replace(0, pd.NA)
+    weekly["weekly_signal"] = (
+        (weekly["close"] > weekly["prior_high_10w"])
+        & (weekly["close"] > weekly["sma_10w"])
+        & (weekly["rel_volume_10w"] >= 1.2)
+    )
+    latest_week = weekly["date"].max()
+    weekly_signals = weekly[weekly["date"].eq(latest_week) & weekly["weekly_signal"].fillna(False)].copy()
+    weekly_signals = weekly_signals.sort_values(["SECTOR", "ret_4w"], ascending=[True, False])
+    weekly_cols = ["symbol", "COMPANY", "SECTOR", "week_date", "close", "ret_1w", "ret_4w", "rel_volume_10w", "near_52w_high_pct"]
+    (OUT/"weekly.json").write_text(json.dumps(records(weekly_signals, weekly_cols), allow_nan=False))
     dates = sorted(enriched["date"].unique())
     sector_map = pd.read_csv(ROOT/"data/sector_map.csv", dtype=str).fillna("")
     sector_map["SECTOR"] = sector_map["SECTOR"].astype(str).str.strip()
