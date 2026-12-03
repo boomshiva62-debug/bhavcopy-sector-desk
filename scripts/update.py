@@ -206,9 +206,9 @@ def main():
     sector_map["SECTOR"] = sector_map["SECTOR"].astype(str).str.strip()
     sector_map["INDUSTRY"] = sector_map["INDUSTRY"].astype(str).str.strip()
     sector_map["VERIFICATION_STATUS"] = sector_map["VERIFICATION_STATUS"].astype(str).str.strip()
-    classified_symbols = int(sector_map["SECTOR"].ne("").sum())
-    industry_symbols = int(sector_map["INDUSTRY"].ne("").sum())
-    total_symbols = int(sector_map["SYMBOL"].nunique())
+    classified_symbols = int(snap["SECTOR"].fillna("").astype(str).str.strip().ne("").sum()) if "SECTOR" in snap else 0
+    industry_symbols = int(snap["INDUSTRY"].fillna("").astype(str).str.strip().ne("").sum()) if "INDUSTRY" in snap else 0
+    total_symbols = int(snap["symbol"].nunique()) if not snap.empty else 0
     partial_symbols = int(sector_map["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL").sum())
     conflict_symbols = int(sector_map["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW").sum())
     (OUT/"meta.json").write_text(json.dumps({
@@ -221,6 +221,8 @@ def main():
         "industry_labelled_symbols": industry_symbols,
         "partial_nse_index_symbols": partial_symbols,
         "classification_conflicts": conflict_symbols,
+        "sector_classified_latest": classified_symbols,
+        "industry_classified_latest": industry_symbols,
         "history_start": dates[0] if dates else None,
         "history_end": dates[-1] if dates else None,
         "rows_added": int(rows),
