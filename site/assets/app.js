@@ -108,8 +108,8 @@ function renderTopSectors(){
 }
 function renderHighLows(){
  const r=history.at(-1)||{};
- const prev=history.at(-2)||{},defs=[["1 month","1m",20],["6 months","6m",120],["52 weeks","52w",252]];
- $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l,yh=ready?(prev["new_high_"+k]||0):null,yl=ready?(prev["new_low_"+k]||0):null,yn=yh==null?null:yh-yl;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td><td class="num '+cls(yn)+'">'+(yn==null?"—":(yn>0?"+":"")+num(yn))+'</td></tr>';}).join("");
+ const prev=history.at(-2)||{},defs=[["1 month","1m"],["6 months","6m"],["52 weeks","52w"]];
+ $("#high-low-body").innerHTML=defs.map(([label,k])=>{const h=r["new_high_"+k],l=r["new_low_"+k],net=h==null||l==null?null:h-l,yh=prev["new_high_"+k],yl=prev["new_low_"+k],yn=yh==null||yl==null?null:yh-yl,eligible=r["eligible_"+k];const show=v=>v==null?'<span class="missing-value" title="Not enough eligible symbols with a complete lookback">N/A</span>':num(v);return '<tr><td>'+label+' <span class="muted">('+num(eligible)+' eligible)</span></td><td class="num neg">'+show(l)+'</td><td class="num '+cls(net)+'">'+(net==null?show(null):(net>0?"+":"")+num(net))+'</td><td class="num pos">'+show(h)+'</td><td class="num '+cls(yn)+'">'+(yn==null?show(null):(yn>0?"+":"")+num(yn))+'</td></tr>';}).join("");
 }
 function renderFlow(){
  const rows=flow||[],ordered=["Large cap","Mid cap","Small cap","Micro cap"].map(k=>rows.find(r=>r.segment===k)).filter(Boolean);
