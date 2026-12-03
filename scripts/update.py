@@ -53,9 +53,21 @@ def main():
     trades_out = trades.sort_values("date",ascending=False).head(300).copy()
     (OUT/"backtest.json").write_text(json.dumps({"stats":stats,"trades":records(trades_out,["date","symbol","SECTOR","close","entry_open","rel_volume","return_5d_pct","return_10d_pct","return_20d_pct"])}, allow_nan=False))
     dates = sorted(enriched["date"].unique())
+    sector_map = pd.read_csv(ROOT/"data/sector_map.csv", dtype=str).fillna("")
+    sector_map["SECTOR"] = sector_map["SECTOR"].astype(str).str.strip()
+    sector_map["VERIFICATION_STATUS"] = sector_map["VERIFICATION_STATUS"].astype(str).str.strip()
+    classified_symbols = int(sector_map["SECTOR"].ne("").sum())
+    total_symbols = int(sector_map["SYMBOL"].nunique())
+    partial_symbols = int(sector_map["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL").sum())
+    conflict_symbols = int(sector_map["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW").sum())
     (OUT/"meta.json").write_text(json.dumps({
         "as_of": str(snap["date"].iloc[0]) if not snap.empty else None,
         "symbols": int(snap["symbol"].nunique()),
+        "classified_symbols": classified_symbols,
+        "unclassified_symbols": max(0, total_symbols-classified_symbols),
+        "classification_coverage_pct": round(classified_symbols/total_symbols*100, 2) if total_symbols else 0,
+        "partial_nse_index_symbols": partial_symbols,
+        "classification_conflicts": conflict_symbols,
         "history_start": dates[0] if dates else None,
         "history_end": dates[-1] if dates else None,
         "rows_added": int(rows),
