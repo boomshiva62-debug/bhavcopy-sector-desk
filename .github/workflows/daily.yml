@@ -8,6 +8,7 @@ on:
       - "scripts/build_sector_master.py"
       - "scripts/analytics.py"
       - "scripts/ranking.py"
+      - "scripts/volume_records.py"
       - "scripts/update.py"
       - ".github/workflows/daily.yml"
 
