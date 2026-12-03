@@ -144,22 +144,30 @@
     </section>
 
     <section class="section" id="position">
-      <div class="section-head"><div><h2>Position size calculator</h2><p class="desc">Calculate quantity from account size, entry price and stop-loss risk.</p></div></div>
+      <div class="section-head"><div><h2>Position size</h2><p class="desc">Size a long or short trade by risk or by investment amount. Settings are saved in this browser.</p></div></div>
       <div class="position-grid">
         <div class="calc-fields">
-          <label>Account capital (₹)<input id="capital" type="number" min="0" step="1000" value="500000"></label>
-          <label>Risk per trade (%)<input id="risk-pct" type="number" min="0.01" max="100" step="0.05" value="1"></label>
+          <label>Account capital (₹)<input id="capital" type="number" min="0" step="1000" value="100000"></label>
+          <label>Stock symbol (optional)<input id="calc-symbol" type="text" placeholder="e.g. RELIANCE"></label>
+          <label>Trade direction<select id="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
+          <label>Sizing method<select id="sizing-mode"><option value="risk">Size by risk</option><option value="amount">Size by amount</option></select></label>
           <label>Entry price (₹)<input id="entry" type="number" min="0" step="0.05" placeholder="e.g. 1250"></label>
           <label>Stop-loss price (₹)<input id="stop" type="number" min="0" step="0.05" placeholder="e.g. 1200"></label>
-          <label>Trade direction<select id="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
+          <label>Risk per trade (%)<input id="risk-pct" type="number" min="0.01" max="100" step="0.05" value="0.3"></label>
+          <label>Investment amount (₹)<input id="amount-value" type="number" min="0" step="1000" value="10000"></label>
+          <label>Investment (% of capital)<input id="amount-pct" type="number" min="0" max="100" step="0.5" value="10"></label>
+          <label>Maximum position (% capital)<input id="max-position" type="number" min="0" max="100" step="1" value="100"></label>
         </div>
         <div class="position-result" aria-live="polite">
-          <span class="eyebrow">SUGGESTED QUANTITY BY RISK LIMIT</span>
-          <strong id="quantity">—</strong><span>shares</span>
-          <div class="result-lines"><div><span>Position value</span><b id="position-value">—</b></div><div><span>Maximum planned risk</span><b id="planned-risk">—</b></div><div><span>Capital used</span><b id="capital-used">—</b></div></div>
+          <span class="eyebrow">SUGGESTED QUANTITY</span>
+          <strong id="quantity">—</strong><span id="quantity-unit">shares</span>
+          <div class="result-lines"><div><span>Position value</span><b id="position-value">—</b></div><div><span>Maximum planned risk</span><b id="planned-risk">—</b></div><div><span>Capital used</span><b id="capital-used">—</b></div><div><span>Risk per share (1R)</span><b id="risk-per-share">—</b></div></div>
           <p id="calc-note" class="fine">Enter an entry and stop-loss price to calculate.</p>
+          <div class="calc-actions"><button class="outline" id="calc-copy" type="button" disabled>Copy trade plan</button><button class="outline" id="calc-clear" type="button">Clear trade</button><span id="calc-copy-status" role="status"></span></div>
         </div>
       </div>
+      <div class="table-wrap targets-wrap"><h3>Targets in R</h3><p class="desc">1R is the entry-to-stop distance per share. Target prices and gross profit are illustrative.</p><table><thead><tr><th>Target</th><th class="num">Price</th><th class="num">Move</th><th class="num">Gross P/L</th></tr></thead><tbody id="targets-table"><tr><td colspan="4">Enter entry and stop-loss prices.</td></tr></tbody></table></div>
+      <p class="fine">Planning tool only. Excludes brokerage, taxes, slippage, gap risk and liquidity constraints. Not investment advice.</p>
     </section>
 
     <section class="section note">
