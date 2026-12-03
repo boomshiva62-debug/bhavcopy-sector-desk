@@ -6,6 +6,7 @@ import pandas as pd
 from pipeline import update_days, calendar_days, load_history
 from analytics import enrich, latest_snapshot, sector_table, make_backtest
 from ranking import build_rankings
+from volume_records import build_volume_records
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/dashboard"
@@ -206,6 +207,7 @@ def main():
 
     # One EOD shortlist ranked on nine technical factors (0-10 each).
     top10 = build_rankings(enriched, weekly, limit=10)
+    (OUT/"volume_records.json").write_text(json.dumps(build_volume_records(enriched), allow_nan=False))
     (OUT/"top10.json").write_text(json.dumps({
         "as_of": str(snap["date"].iloc[0]) if not snap.empty else None,
         "method": "Nine-factor EOD model; each factor scored 0-10; total 0-90",
