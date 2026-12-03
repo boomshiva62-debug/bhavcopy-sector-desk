@@ -51,3 +51,15 @@
 
 .install-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;margin-top:10px;border:1px solid var(--rule);background:var(--surface);font-size:13px;color:var(--muted)}
 .install-banner>div{display:flex;gap:7px}
+
+/* Executive summary and clearer data-quality states */
+.executive{padding:24px 0 28px;background:linear-gradient(110deg,color-mix(in srgb,var(--teal) 7%,var(--paper)),var(--paper) 68%);border-bottom:1px solid var(--rule)}
+.brief-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.brief-card{min-height:126px;padding:16px 17px;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--teal);box-shadow:0 5px 18px color-mix(in srgb,var(--ink) 4%,transparent)}
+.brief-card span{display:block;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.brief-card b{display:block;margin-top:7px;font:700 22px/1.2 var(--serif);overflow-wrap:anywhere}
+.brief-card p{margin:7px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+.missing-value{color:var(--muted);font-size:12px;font-style:italic;white-space:normal}
+td .missing-value{display:inline-block;max-width:130px;text-align:right}
+@media(max-width:850px){.brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.brief-grid{grid-template-columns:1fr}.brief-card{min-height:auto}.executive{padding:18px 0}}
