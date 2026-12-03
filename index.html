@@ -1,46 +1,138 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bhavcopy Sector Desk</title>
+  <meta name="theme-color" content="#edf1f5">
+  <title>Sector Desk · India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site/assets/style.css">
 </head>
 <body>
-<header class="top">
-  <div><div class="eyebrow">NSE CASH MARKET · END OF DAY</div><h1>Bhavcopy <span>Sector Desk</span></h1><p id="status">Loading market data…</p></div>
-  <div class="top-right"><span class="live-dot"></span> DAILY DATA <button id="refresh">Refresh</button></div>
-</header>
-<main>
-  <section class="metrics" id="metrics"></section>
-  <nav class="tabs">
-    <button class="tab active" data-tab="overview">Overview</button>
-    <button class="tab" data-tab="sectors">Sector strength</button>
-    <button class="tab" data-tab="stocks">Stock scanner</button>
-    <button class="tab" data-tab="setups">Swing setups</button>
-    <button class="tab" data-tab="backtest">Backtesting</button>
-  </nav>
-  <section id="overview" class="panel active">
-    <div class="two">
-      <article class="card"><div class="card-head"><div><h2>Market breadth</h2><p>Advances versus declines · mapped + unmapped EQ stocks</p></div></div><div id="breadth" class="breadth"></div></article>
-      <article class="card"><div class="card-head"><div><h2>Strongest sectors</h2><p>Weighted 1D / 1W / 1M momentum and 50-DMA breadth</p></div></div><div id="top-sectors"></div></article>
+<div class="page">
+  <header class="mast">
+    <div>
+      <p class="eyebrow"><i class="live"></i> NSE CASH MARKET · END OF DAY INTELLIGENCE</p>
+      <h1>Sector Desk <span>·</span> India</h1>
+      <p class="subline" id="status">Loading NSE market data…</p>
     </div>
-    <article class="card"><div class="card-head"><div><h2>Market leaders</h2><p>Top daily performers by percentage change</p></div><a href="#" data-go="stocks">All stocks →</a></div><div id="leaders"></div></article>
+    <div class="mast-actions">
+      <button class="outline" id="refresh" type="button">Refresh data</button>
+      <button class="outline" id="theme" type="button" aria-label="Toggle dark mode">Dark mode</button>
+    </div>
+  </header>
+
+  <nav class="jump" aria-label="Dashboard sections">
+    <a href="#read">Market read</a><a href="#history">History</a><a href="#leaders">Top sectors</a>
+    <a href="#highs">New highs / lows</a><a href="#rotation">Sector table</a><a href="#stocks">Stock scanner</a>
+    <a href="#setups">Setups</a><a href="#backtest">Backtest</a><a href="#position">Position size</a>
+  </nav>
+
+  <section class="market-strip" id="market-strip">
+    <div><span class="muted">NSE EQ universe</span><b id="strip-symbols">—</b></div>
+    <div><span class="muted">Advances / declines</span><b id="strip-breadth">—</b></div>
+    <div><span class="muted">Above 50 DMA</span><b id="strip-trend">—</b></div>
+    <div><span class="muted">Sector coverage</span><b id="strip-coverage">—</b></div>
+    <div><span class="muted">Data date</span><b id="strip-date">—</b></div>
   </section>
-  <section id="sectors" class="panel"><article class="card"><div class="card-head"><div><h2>Sector rotation</h2><p>Sector scores are calculated from constituent stocks in your mapping file</p></div></div><div id="sector-table"></div></article></section>
-  <section id="stocks" class="panel">
-    <article class="card">
-      <div class="card-head"><div><h2>Equity universe</h2><p>Search and filter the latest eligible NSE EQ securities</p></div></div>
-      <div class="filters"><input id="search" placeholder="Search symbol or company symbol…"><select id="sector-filter"><option value="">All sectors</option></select><select id="signal-filter"><option value="">All stocks</option><option value="above">Above 50 DMA</option><option value="breakout">Breakout signal</option><option value="high">Within 5% of 52-week high</option><option value="volume">Relative volume ≥ 1.5</option></select></div>
-      <div id="stock-table"></div>
-    </article>
-  </section>
-  <section id="setups" class="panel"><article class="card"><div class="card-head"><div><h2>Breakout & swing setups</h2><p>20-session high breakout + above 50-DMA + relative volume ≥ 1.5</p></div></div><div id="setup-table"></div></article></section>
-  <section id="backtest" class="panel">
-    <div id="bt-metrics" class="metrics"></div>
-    <article class="card"><div class="card-head"><div><h2>Historical signal outcomes</h2><p>Next-session open entry; close after 5, 10 and 20 sessions</p></div></div><div id="bt-table"></div><p class="disclaimer">Simulation excludes brokerage, taxes, slippage, market impact and survivorship-bias effects. Past results do not predict future returns.</p></article>
-  </section>
-  <footer>Data: NSE public EOD files · Sector coverage depends on data/sector_map.csv · For research only, not investment advice.</footer>
-</main>
+
+  <main>
+    <section class="section read" id="read">
+      <div class="section-head"><span class="eyebrow">THE MARKET IN ONE MINUTE</span><span class="read-pill" id="read-pill">—</span></div>
+      <p class="lede" id="read-copy">Calculating the market's breadth and trend…</p>
+      <p class="fine">Market read is calculated from the share of eligible stocks above their 50-day moving average and the advance/decline balance. It is a descriptive breadth measure, not a forecast.</p>
+    </section>
+
+    <section class="section" id="history">
+      <div class="section-head"><div><h2>How the market read has changed</h2><p class="desc">One bar per trading session. Select a bar to inspect that day's breadth.</p></div>
+        <div class="segmented" role="group" aria-label="History range"><button data-range="63">3 months</button><button data-range="126" class="active">6 months</button><button data-range="252">1 year</button></div>
+      </div>
+      <div class="history-bars" id="history-bars"></div>
+      <div class="history-labels"><span id="history-start">—</span><strong id="history-selected">Select a day</strong><span id="history-end">—</span></div>
+      <div class="legend"><span><i class="strength"></i> Strength</span><span><i class="healthy"></i> Healthy</span><span><i class="mixed"></i> Mixed</span><span><i class="soft"></i> Soft</span><span><i class="weak"></i> Weak</span></div>
+    </section>
+
+    <section class="section" id="leaders">
+      <div class="section-head"><div><h2>Top 7 sectors</h2><p class="desc">Strongest mapped sectors, ranked by the dashboard's momentum and trend score.</p></div></div>
+      <ol class="sector-leaders" id="top-sectors"></ol>
+    </section>
+
+    <section class="section" id="highs">
+      <div class="section-head"><div><h2>Fresh highs against fresh lows</h2><p class="desc">Intraday highs and lows versus the previous completed 1-month, 6-month and 52-week ranges.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Window</th><th class="num">New lows</th><th class="num">Net</th><th class="num">New highs</th></tr></thead><tbody id="high-low-body"></tbody></table></div>
+      <p class="fine">A stock is counted when its day's high exceeds the prior rolling high, or its day's low falls below the prior rolling low. Requires a full lookback window.</p>
+    </section>
+
+    <section class="section" id="sessions">
+      <div class="section-head"><div><h2>The last sessions</h2><p class="desc">Daily market breadth, oldest on the left. Each square represents one trading session.</p></div>
+        <div class="segmented" role="group" aria-label="Heatmap range"><button data-heat="63">3 months</button><button data-heat="126" class="active">6 months</button><button data-heat="252">1 year</button></div>
+      </div>
+      <div class="heatmap" id="heatmap"></div>
+      <div class="legend"><span><i class="strength"></i> Strength</span><span><i class="healthy"></i> Healthy</span><span><i class="mixed"></i> Mixed</span><span><i class="soft"></i> Soft</span><span><i class="weak"></i> Weak</span><span><i class="building"></i> Building / insufficient data</span></div>
+    </section>
+
+    <section class="section" id="rotation">
+      <div class="section-head"><div><h2>Sector strength table</h2><p class="desc">Stock-level sector averages. Only symbols with a sector label enter these rankings.</p></div></div>
+      <div class="table-wrap" id="sector-table"></div>
+    </section>
+
+    <section class="section" id="leaders-stocks">
+      <div class="section-head"><div><h2>Strongest stocks in the leading sectors</h2><p class="desc">Top performers grouped within the current Top 7 sector list.</p></div></div>
+      <div class="stock-groups" id="sector-stock-groups"></div>
+    </section>
+
+    <section class="section" id="setups">
+      <div class="section-head"><div><h2>Daily breakout setups</h2><p class="desc">Close above prior 20-session high, above 50-DMA, and relative volume at least 1.5×.</p></div><span class="count" id="setup-count">—</span></div>
+      <div class="table-wrap" id="setup-table"></div>
+      <p class="fine">Signals use end-of-day information. They are research flags, not trade recommendations.</p>
+    </section>
+
+    <section class="section" id="stocks">
+      <div class="section-head"><div><h2>NSE equity scanner</h2><p class="desc">Search the latest snapshot and filter by sector or technical condition.</p></div><span class="count" id="stock-count">—</span></div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Search symbol or company…" aria-label="Search stocks">
+        <select id="sector-filter" aria-label="Filter by sector"><option value="">All sectors</option></select>
+        <select id="signal-filter" aria-label="Filter by signal"><option value="">All stocks</option><option value="above">Above 50 DMA</option><option value="breakout">Breakout setup</option><option value="high">Within 5% of 52-week high</option><option value="volume">Relative volume ≥ 1.5×</option></select>
+      </div>
+      <div class="table-wrap" id="stock-table"></div>
+    </section>
+
+    <section class="section" id="backtest">
+      <div class="section-head"><div><h2>Historical breakout outcomes</h2><p class="desc">Next-session open entry; exits at the close after 5, 10 and 20 sessions.</p></div></div>
+      <div class="stat-grid compact" id="bt-metrics"></div>
+      <div class="table-wrap" id="bt-table"></div>
+      <p class="fine">Baseline simulation excludes brokerage, taxes, slippage, market impact and survivorship-bias correction. Past results do not predict future returns.</p>
+    </section>
+
+    <section class="section" id="position">
+      <div class="section-head"><div><h2>Position size calculator</h2><p class="desc">Calculate quantity from account size, entry price and stop-loss risk.</p></div></div>
+      <div class="position-grid">
+        <div class="calc-fields">
+          <label>Account capital (₹)<input id="capital" type="number" min="0" step="1000" value="500000"></label>
+          <label>Risk per trade (%)<input id="risk-pct" type="number" min="0.01" max="100" step="0.05" value="1"></label>
+          <label>Entry price (₹)<input id="entry" type="number" min="0" step="0.05" placeholder="e.g. 1250"></label>
+          <label>Stop-loss price (₹)<input id="stop" type="number" min="0" step="0.05" placeholder="e.g. 1200"></label>
+          <label>Trade direction<select id="direction"><option value="long">Long</option><option value="short">Short</option></select></label>
+        </div>
+        <div class="position-result" aria-live="polite">
+          <span class="eyebrow">SUGGESTED QUANTITY BY RISK LIMIT</span>
+          <strong id="quantity">—</strong><span>shares</span>
+          <div class="result-lines"><div><span>Position value</span><b id="position-value">—</b></div><div><span>Maximum planned risk</span><b id="planned-risk">—</b></div><div><span>Capital used</span><b id="capital-used">—</b></div></div>
+          <p id="calc-note" class="fine">Enter an entry and stop-loss price to calculate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section note">
+      <h2>Methodology & data limits</h2>
+      <p>This dashboard is built from NSE cash-market end-of-day Bhavcopy history and the repository's sector mapping file. Sector coverage and industry coverage are reported separately. Unclassified stocks are not silently assigned to a sector.</p>
+      <p>The reference dashboard also uses index-level and market-cap segment data. Those feeds are not currently present in this repository, so this version does not fabricate large/mid/small/micro-cap money-flow rankings or NSE sector-index rankings.</p>
+      <p>For research and education only. Not investment advice.</p>
+    </section>
+  </main>
+  <footer>BHAVCOPY SECTOR DESK · INDIA <span id="footer-update"></span></footer>
+</div>
 <script src="site/assets/app.js"></script>
 </body></html>
