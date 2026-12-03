@@ -57,7 +57,7 @@ jobs:
           HISTORY_DAYS: "420"
           MAX_BACKFILL_DAYS_PER_RUN: "350"
         run: |
-          MODE="${{ inputs.mode || 'latest' }}"
+          MODE="${{ inputs.mode || 'backfill' }}"
           python scripts/update.py --mode "$MODE"
           python scripts/build_dashboard.py
 
