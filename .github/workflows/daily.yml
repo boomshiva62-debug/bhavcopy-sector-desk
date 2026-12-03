@@ -57,7 +57,7 @@ jobs:
           HISTORY_DAYS: "420"
           MAX_BACKFILL_DAYS_PER_RUN: "350"
         run: |
-          MODE="${{ inputs.mode || 'latest' }}"
+          MODE="${{ inputs.mode || 'backfill' }}"
           python scripts/update.py --mode "$MODE"
           python scripts/build_dashboard.py
 
@@ -67,5 +67,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/processed data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv
           git diff --cached --quiet || git commit -m "Update NSE Bhavcopy dashboard data"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push
