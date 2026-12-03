@@ -196,7 +196,7 @@ function setupSectionControls(){
 }
 function setupChartProviders(){
  ["daily-providers","weekly-providers"].forEach(id=>{$("#"+id).addEventListener("click",e=>{const b=e.target.closest("[data-provider]");if(!b)return;chartProvider=b.dataset.provider;try{localStorage.setItem("sd-chart-provider",chartProvider);}catch(e){}document.querySelectorAll(".chart-providers button").forEach(x=>x.classList.toggle("active",x.dataset.provider===chartProvider));renderDailyGroups();renderWeekly();});});
- try{chartProvider=localStorage.getItem("sd-chart-provider")||"tv";}catch(e){}
+ try{chartProvider=localStorage.getItem("sd-chart-provider")||"tv";}catch(e){} if(!["tv","dhan"].includes(chartProvider))chartProvider="tv";
  document.querySelectorAll(".chart-providers button").forEach(x=>x.classList.toggle("active",x.dataset.provider===chartProvider));
 }
 function renderSectorTable(){
@@ -302,6 +302,7 @@ function setupControls(){
  ["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
  setupCalculator();
  $("#refresh").addEventListener("click",load);
+ $("#copy-weekly").addEventListener("click",()=>{const symbols=weekly.map(r=>r.symbol).filter(Boolean).join(", ");if(navigator.clipboard?.writeText)navigator.clipboard.writeText(symbols).then(()=>{$("#weekly-copy-status").textContent="Copied "+weekly.length+" symbols";}).catch(()=>{$("#weekly-copy-status").textContent="Copy unavailable";});});
  $("#theme").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("sd-theme",dark?"dark":"light");}catch(e){}$("#theme").textContent=dark?"Light mode":"Dark mode";});
 }
 try{if(localStorage.getItem("sd-theme")==="dark"){document.documentElement.dataset.theme="dark";$("#theme").textContent="Light mode";}}catch(e){}
