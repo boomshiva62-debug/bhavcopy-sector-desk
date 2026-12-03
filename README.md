@@ -29,8 +29,15 @@ The downloader uses NSE archive paths:
 
 The full file is used when available; the UDiFF archive is the price/volume fallback. Non-trading days are skipped. NSE may rate-limit or change archive access; the workflow retries and logs missing days rather than fabricating data.
 
-## Sector mapping
-Bhavcopy does not provide a dependable sector classification for every equity. Add symbols and their sector / industry to `data/sector_map.csv`. Unmapped symbols remain **Unclassified** and are excluded from sector rankings, but remain in stock scans. A starter file is included. Maintain the mapping from a properly licensed / authoritative source.
+## Sector and industry classification
+Bhavcopy does not provide sector classification. `scripts/build_sector_master.py` now supplements the EQ universe with the **Industry** label published in available NSE index constituent files (including broad-market and size-segment indices). Source observations are written to `data/nse_index_industry_sources.csv`; their provenance is recorded in `data/sector_map.csv`.
+
+Important distinctions:
+- An NSE index constituent **Industry** label is not the same as the complete four-level NSE Indices hierarchy (Macro-economic Sector → Sector → Industry → Basic Industry).
+- These source labels populate the `INDUSTRY` column only. They are not silently promoted to `SECTOR`.
+- Existing manually maintained sector mappings are preserved. Symbols with no source label remain **Unclassified**; conflicting source labels are marked for review.
+- The dashboard reports sector coverage separately from industry-label coverage. Industry-only rows do not enter sector-strength rankings.
+- For full four-level coverage, maintain reviewed mappings from an authoritative, licensed NSE Indices classification source. Do not infer sectors from ticker names or company names.
 
 ## Backtesting methodology
 The included baseline strategy is deliberately simple and auditable:
