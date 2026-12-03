@@ -19,6 +19,7 @@ def enrich(history: pd.DataFrame) -> pd.DataFrame:
     df["ret_5d"] = g["close"].pct_change(5) * 100
     df["ret_20d"] = g["close"].pct_change(20) * 100
     df["ret_60d"] = g["close"].pct_change(60) * 100
+    df["rs_rating"] = (df.groupby("date")["ret_60d"].rank(pct=True) * 98 + 1).round().clip(1, 99)
     df["sma20"] = g["close"].transform(lambda s: s.rolling(20, min_periods=20).mean())
     df["sma50"] = g["close"].transform(lambda s: s.rolling(50, min_periods=50).mean())
     df["sma200"] = g["close"].transform(lambda s: s.rolling(200, min_periods=150).mean())
