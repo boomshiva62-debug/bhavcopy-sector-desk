@@ -72,7 +72,7 @@ function renderHeatmap(){
   const values=rows.map(get),nums=values.filter(v=>v!=null&&Number.isFinite(Number(v))),max=Math.max(1,...nums.map(v=>Math.abs(centerZero?v:Number(v)-(label==="Above 50-day average"?50:50))));
   const row=document.createElement("div");row.className="heatmap-row";
   const name=document.createElement("span");name.className="heatmap-name";name.textContent=label;row.appendChild(name);
-  const cells=document.createElement("div");cells.className="heatmap-cells";
+  const cells=document.createElement("div");cells.className="heatmap-cells";cells.style.gridTemplateColumns="repeat("+Math.max(1,values.length)+",minmax(2px,1fr))";
   values.forEach((v,i)=>{
    const cell=document.createElement("i");cell.className="heat-cell";
    const delta=v==null?null:(centerZero?Number(v):Number(v)-50);
