@@ -159,10 +159,7 @@ def main() -> int:
     universe.to_csv(universe_path, index=False)
 
     sources = fetch_index_industries(session)
-    if not sources.empty:
-        sources.to_csv(source_path, index=False)
-    elif source_path.exists():
-        source_path.unlink()
+    sources.to_csv(source_path, index=False)
 
     old = load_existing(mapping_path)
     merged = universe.merge(old, on="SYMBOL", how="left", suffixes=("", "_OLD"))
@@ -211,14 +208,16 @@ def main() -> int:
     merged.to_csv(mapping_path, index=False)
 
     classified = int(merged["SECTOR"].fillna("").str.strip().ne("").sum())
+    industry_classified = int(merged["INDUSTRY"].fillna("").str.strip().ne("").sum())
     partial = int(merged["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL").sum())
     conflicts = int(merged["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW").sum())
     total = len(merged)
     print(f"NSE EQ universe: {total:,} symbols", flush=True)
     print(f"Symbols with a sector label: {classified:,}", flush=True)
+    print(f"Symbols with an industry label: {industry_classified:,}", flush=True)
     print(f"Partial NSE index-industry labels added: {partial:,}", flush=True)
     print(f"Source conflicts requiring review: {conflicts:,}", flush=True)
-    print(f"Unclassified symbols: {total-classified-conflicts:,}", flush=True)
+    print(f"Symbols without an industry label: {total-industry_classified:,}", flush=True)
     print(f"Updated {universe_path}, {mapping_path}, and {source_path}", flush=True)
     return 0
 
