@@ -60,8 +60,8 @@ def main():
     for window, label in ((20, "1m"), (120, "6m"), (252, "52w")):
         prior_high = grouped["high"].transform(lambda x: x.shift(1).rolling(window, min_periods=window).max())
         prior_low = grouped["low"].transform(lambda x: x.shift(1).rolling(window, min_periods=window).min())
-        market[f"new_high_{label}"] = market["high"] >= prior_high
-        market[f"new_low_{label}"] = market["low"] <= prior_low
+        market[f"new_high_{label}"] = (market["high"] >= prior_high).where(prior_high.notna())
+        market[f"new_low_{label}"] = (market["low"] <= prior_low).where(prior_low.notna())
 
     history_rows = []
     for day, frame in market.groupby("date", sort=True):
