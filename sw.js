@@ -1,5 +1,5 @@
-const CACHE="sector-desk-shell-v2";
-const SHELL=["./","./index.html","./site/assets/style.css","./site/assets/app.js","./manifest.webmanifest","./icon.svg"];
+const CACHE="sector-desk-shell-v3";
+const SHELL=["./","./index.html","./site/assets/style.css","./site/assets/app.js","./site/assets/top10.css","./site/assets/top10.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",event=>{
