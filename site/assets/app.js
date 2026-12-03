@@ -4,7 +4,7 @@ const pct=v=>v==null?"—":(Number(v)>0?"+":"")+fmt(v)+"%";
 const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
 const cls=v=>v>0?"pos":v<0?"neg":"muted";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const dateLabel=s=>{if(!s)return"—";const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
+const dateLabel=s=>{if(!s)return"—";const d=new Date(s.length===10?s+"T00:00:00":s);return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
 let stocks=[],sectors=[],backtest={},meta={},history=[],flow=[],weekly=[],histRange=126,heatRange=126,chartProvider="tv";
 async function load(){
  $("#status").textContent="Refreshing NSE data…";
