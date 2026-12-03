@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"N/A":Number(v).toFixed(d);
 const pct=v=>v==null?"N/A":(Number(v)>0?"+":"")+fmt(v)+"%";
-const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
+const num=v=>v==null?"N/A":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
 const cls=v=>v>0?"pos":v<0?"neg":"muted";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateLabel=s=>{if(!s)return"Not available";const d=new Date(s.length===10?s+"T00:00:00":s);return Number.isNaN(d.getTime())?"Not available":d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
@@ -41,7 +41,7 @@ function render(){
  const last=history.at(-1)||{},adv=last.advances||0,dec=last.declines||0,above=last.above_50dma_pct;
  $("#strip-symbols").textContent=num(meta.symbols);
  $("#strip-breadth").textContent=num(adv)+" / "+num(dec);
- $("#strip-trend").textContent=above==null?"—":fmt(above,1)+"%";
+ $("#strip-trend").textContent=above==null?"N/A":fmt(above,1)+"%";
  $("#strip-coverage").textContent=fmt(meta.classification_coverage_pct,1)+"%";
  $("#strip-date").textContent=dateLabel(meta.as_of);
  const read=last.read||"Building",pill=$("#read-pill");
@@ -75,7 +75,7 @@ function renderHistory(){
  const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
  $("#history-note").textContent="Available history: "+num(history.length)+" trading sessions ("+dateLabel(history[0]?.date)+" to "+dateLabel(history.at(-1)?.date)+"). Longer lookbacks will populate as historical Bhavcopy backfill is completed.";
  rows.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.className=(r.read||"Building").toLowerCase();b.title=dateLabel(r.date)+" · "+(r.read||"Building")+" · Above 50 DMA "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"%");b.setAttribute("aria-label",b.title);b.addEventListener("click",()=>{$$("#history-bars button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA")});host.appendChild(b);});
- $("#history-start").textContent=rows.length?dateLabel(rows[0].date):"—";$("#history-end").textContent=rows.length?dateLabel(rows.at(-1).date):"—";
+ $("#history-start").textContent=rows.length?dateLabel(rows[0].date):"No history";$("#history-end").textContent=rows.length?dateLabel(rows.at(-1).date):"No history";
  const latest=host.lastElementChild;if(latest){latest.classList.add("selected");const r=rows.at(-1);$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA");}
 }
 function renderHeatmap(){
@@ -104,7 +104,7 @@ function renderHeatmap(){
 }
 function renderTopSectors(){
  const rows=sectors.slice(0,7),max=Math.max(1,...rows.map(x=>Number(x.strength_score)||0));
- $("#top-sectors").innerHTML=rows.length?rows.map((s,i)=>'<li><span class="rank">'+(i+1)+'</span><div><div class="sector-name">'+esc(s.SECTOR)+'</div><div class="sector-meta"><span><b>'+num(s.stocks)+'</b> stocks</span><span>1D <b class="'+cls(s.avg_1d)+'">'+pct(s.avg_1d)+'</b></span><span>1W <b class="'+cls(s.avg_5d)+'">'+pct(s.avg_5d)+'</b></span><span>1M <b class="'+cls(s.avg_20d)+'">'+pct(s.avg_20d)+'</b></span><span>Above 20 DMA <b>'+pct(s.above_20dma)+'</b></span><span>Above 50 DMA <b>'+(s.above_50dma==null?"—":pct(s.above_50dma))+'</b></span></div></div><div><div class="scorebar"><i style="width:'+Math.max(2,Math.min(100,(Number(s.strength_score)||0)/max*100))+'%"></i></div><div class="score-num">'+fmt(s.strength_score)+'</div></div></li>').join(""):'<li class="empty">No sector classifications are available yet.</li>';
+ $("#top-sectors").innerHTML=rows.length?rows.map((s,i)=>'<li><span class="rank">'+(i+1)+'</span><div><div class="sector-name">'+esc(s.SECTOR)+'</div><div class="sector-meta"><span><b>'+num(s.stocks)+'</b> stocks</span><span>1D <b class="'+cls(s.avg_1d)+'">'+pct(s.avg_1d)+'</b></span><span>1W <b class="'+cls(s.avg_5d)+'">'+pct(s.avg_5d)+'</b></span><span>1M <b class="'+cls(s.avg_20d)+'">'+pct(s.avg_20d)+'</b></span><span>Above 20 DMA <b>'+pct(s.above_20dma)+'</b></span><span>Above 50 DMA <b>'+(s.above_50dma==null?"N/A":pct(s.above_50dma))+'</b></span></div></div><div><div class="scorebar"><i style="width:'+Math.max(2,Math.min(100,(Number(s.strength_score)||0)/max*100))+'%"></i></div><div class="score-num">'+fmt(s.strength_score)+'</div></div></li>').join(""):'<li class="empty">No sector classifications are available yet.</li>';
 }
 function renderHighLows(){
  const r=history.at(-1)||{};
@@ -207,7 +207,7 @@ function renderSectorTable(){
   {label:"1W avg",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
   {label:"1M avg",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
   {label:"Above 20 DMA",num:true,render:r=>pct(r.above_20dma)},
-  {label:"Above 50 DMA",num:true,render:r=>r.above_50dma==null?"—":pct(r.above_50dma)},
+  {label:"Above 50 DMA",num:true,render:r=>r.above_50dma==null?"N/A":pct(r.above_50dma)},
   {label:"Advancing",num:true,render:r=>pct(r.advancing)}
  ]);
 }
@@ -242,7 +242,7 @@ function renderStocks(){
 }
 function renderBacktest(){
  const st=backtest.stats||{};
- $("#bt-metrics").innerHTML=[["Signals",num(st.signals)],["5D win rate",st.win_rate_5d==null?"—":pct(st.win_rate_5d)],["Average 5D",pct(st.avg_return_5d)],["Average 20D",pct(st.avg_return_20d)]].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join("");
+ $("#bt-metrics").innerHTML=[["Signals",num(st.signals)],["5D win rate",st.win_rate_5d==null?"N/A":pct(st.win_rate_5d)],["Average 5D",pct(st.avg_return_5d)],["Average 20D",pct(st.avg_return_20d)]].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join("");
  $("#bt-table").innerHTML=table(backtest.trades||[],[
   {label:"Signal date",key:"date"},{label:"Symbol",render:r=>'<span class="symbol">'+esc(r.symbol)+'</span>'},{label:"Sector",key:"SECTOR"},
   {label:"Entry open",num:true,render:r=>fmt(r.entry_open)},{label:"Rel vol",num:true,render:r=>fmt(r.rel_volume)+"×"},
