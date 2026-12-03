@@ -5,13 +5,13 @@ const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigi
 const cls=v=>v>0?"pos":v<0?"neg":"muted";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateLabel=s=>{if(!s)return"—";const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
-let stocks=[],sectors=[],backtest={},meta={},history=[],histRange=126,heatRange=126;
+let stocks=[],sectors=[],backtest={},meta={},history=[],flow=[],weekly=[],histRange=126,heatRange=126,chartProvider="tv";
 async function load(){
  $("#status").textContent="Refreshing NSE data…";
  try{
-  const names=["stocks","sectors","backtest","meta","history"];
-  const data=await Promise.all(names.map(n=>fetch("data/dashboard/"+n+".json?ts="+Date.now()).then(r=>{if(!r.ok)throw Error(n+" unavailable");return r.json()})));
-  [stocks,sectors,backtest,meta,history]=data;
+  const names=["stocks","sectors","backtest","meta","history","flow","weekly"];
+  const data=await Promise.all(names.map(n=>fetch("data/dashboard/"+n+".json?ts="+Date.now()).then(r=>{if(!r.ok){if(n==="flow"||n==="weekly")return n==="flow"?[]:[];throw Error(n+" unavailable");}return r.json()})));
+  [stocks,sectors,backtest,meta,history,flow,weekly]=data;
   render();
   $("#status").textContent="NSE cash-market data through "+dateLabel(meta.as_of)+" · "+num(meta.symbols)+" symbols in the latest snapshot · "+dateLabel(meta.history_start)+" to "+dateLabel(meta.history_end);
   $("#footer-update").textContent="Last generated "+(meta.last_updated_utc?new Date(meta.last_updated_utc).toLocaleString("en-IN"):"");
@@ -48,7 +48,7 @@ function render(){
  $("#read-copy").textContent=(above==null?
   ratio+"% of stocks with a daily price change advanced. The 50-day moving-average breadth is not yet available from the current history.":
   fmt(above,1)+"% of eligible stocks are above their 50-day average.")+" "+num(adv)+" stocks advanced against "+num(dec)+" declines. The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. The market read is "+read.toLowerCase()+" ("+(last.read_basis||"breadth") +").";
- renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderSectorTable();renderSectorStocks();renderSetups();renderStocks();renderBacktest();calcPosition();
+ renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderFlow();renderSectorTable();renderSectorStocks();renderSetups();renderDailyGroups();renderWeekly();renderWeeklyOnly();renderSectorIndex();renderStocks();renderBacktest();renderHoldings();calcPosition();
 }
 function renderHistory(){
  const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
@@ -69,6 +69,99 @@ function renderHighLows(){
  const r=history.at(-1)||{};
  const defs=[["1 month","1m",20],["6 months","6m",120],["52 weeks","52w",252]];
  $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td></tr>';}).join("");
+}
+function renderFlow(){
+ const rows=flow||[];
+ const ordered=["Large cap","Mid cap","Small cap","Micro cap"].map(k=>rows.find(r=>r.segment===k)).filter(Boolean);
+ if(!ordered.length){$("#flow-lede").textContent="Segment data is being prepared from NSE index constituent files.";$("#flow-table").innerHTML='<div class="empty">No constituent membership data is available yet.</div>';return;}
+ const lead=[...ordered].sort((a,b)=>(b.avg_20d??-999)-(a.avg_20d??-999))[0];
+ $("#flow-lede").textContent=lead.segment+" currently leads the four constituent baskets on 20-day average return ("+pct(lead.avg_20d)+"). Turnover-share changes are shown separately as a trading-activity proxy.";
+ $("#flow-table").innerHTML=table(ordered,[
+  {label:"Segment",render:r=>'<b>'+esc(r.segment)+'</b><div class="muted">'+esc(r.index_proxy)+'</div>'},
+  {label:"Points",num:true,render:r=>{const score=[r.avg_1d,r.avg_5d,r.avg_20d,r.above_20dma_pct].filter(v=>v!=null).reduce((a,v)=>a+(v>0?1:0),0);return score+" / 4";}},
+  {label:"1D return",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
+  {label:"1W return",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
+  {label:"1M return",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
+  {label:"Above 20-DMA",num:true,render:r=>pct(r.above_20dma_pct)},
+  {label:"Turnover share, 5D",num:true,render:r=>pct(r.turnover_share_5d_pct)},
+  {label:"Turnover share change",num:true,render:r=>'<span class="'+cls(r.turnover_share_change_pp)+'">'+(r.turnover_share_change_pp==null?"—":(r.turnover_share_change_pp>0?"+":"")+fmt(r.turnover_share_change_pp)+" pp")+'</span>'},
+  {label:"Stocks",num:true,render:r=>num(r.stocks)}
+ ]);
+}
+function chartUrl(symbol){
+ const sym=encodeURIComponent(symbol);
+ if(chartProvider==="dhan")return "https://charts.dhan.co/?symbol="+encodeURIComponent("NSE:"+symbol);
+ if(chartProvider==="kite")return "https://kite.zerodha.com/"; 
+ return "https://www.tradingview.com/chart/?symbol=NSE%3A"+sym;
+}
+function renderDailyGroups(){
+ const rows=stocks.filter(s=>s.breakout_signal).sort((a,b)=>(b.rel_volume||0)-(a.rel_volume||0));
+ const groups={};rows.forEach(r=>{const k=r.SECTOR||"Unclassified";(groups[k]||(groups[k]=[])).push(r);});
+ const top=sectors.slice(0,7).map(x=>x.SECTOR);
+ const names=Object.keys(groups).sort((a,b)=>{const ai=top.indexOf(a),bi=top.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||groups[b].length-groups[a].length;});
+ $("#daily-count").textContent=num(rows.length)+" setups";
+ $("#daily-groups").innerHTML=names.length?names.map(name=>{
+  const list=groups[name],symbols=list.map(x=>x.symbol);
+  return '<div class="setup-group"><div class="setup-group-head"><h3>'+esc(name)+' <span class="count">'+list.length+'</span>'+(top.includes(name)?'<span class="tag">Top 7</span>':'')+'</h3><button class="outline copy-symbols" type="button" data-symbols="'+esc(symbols.join(", "))+'">Copy</button></div><ul>'+list.map(r=>'<li><a target="_blank" rel="noopener" href="'+chartUrl(r.symbol)+'"><b>'+esc(r.symbol)+'</b></a><span>'+pct(r.ret_1d)+' · '+pct(r.ret_5d)+' · '+fmt(r.rel_volume)+'× vol</span></li>').join("")+'</ul></div>';
+ }).join(""):'<div class="empty">No daily swing setups match the current rules.</div>';
+}
+function renderWeekly(){
+ $("#weekly-count").textContent=num(weekly.length)+" setups";
+ $("#weekly-table").innerHTML=table(weekly,[
+  {label:"Symbol",render:r=>'<a class="symbol" target="_blank" rel="noopener" href="'+chartUrl(r.symbol)+'">'+esc(r.symbol)+'</a>'},
+  {label:"Company",render:r=>esc(r.COMPANY||"—")},
+  {label:"Sector",render:r=>esc(r.SECTOR||"Unclassified")},
+  {label:"Week ending",render:r=>dateLabel(r.week_date)},
+  {label:"Close",num:true,render:r=>fmt(r.close)},
+  {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_1w)+'">'+pct(r.ret_1w)+'</span>'},
+  {label:"4W",num:true,render:r=>'<span class="'+cls(r.ret_4w)+'">'+pct(r.ret_4w)+'</span>'},
+  {label:"Rel vol",num:true,render:r=>fmt(r.rel_volume_10w)+"×"},
+  {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)}
+ ],"No weekly setups match the current rules.");
+}
+function renderWeeklyOnly(){
+ const dailySectors=new Set(stocks.filter(s=>s.breakout_signal).map(s=>s.SECTOR));
+ const grouped={};weekly.filter(r=>!dailySectors.has(r.SECTOR)).forEach(r=>{const k=r.SECTOR||"Unclassified";grouped[k]=(grouped[k]||0)+1;});
+ const rows=Object.entries(grouped).map(([SECTOR,stocks])=>({SECTOR,stocks})).sort((a,b)=>b.stocks-a.stocks);
+ $("#weekly-only-table").innerHTML=table(rows,[{label:"Sector",key:"SECTOR"},{label:"Weekly setups",key:"stocks",num:true,render:r=>num(r.stocks)}],"Every weekly setup sector also has a daily setup, or no weekly setups are available.");
+}
+function renderSectorIndex(){
+ $("#sector-index-table").innerHTML=table(sectors,[
+  {label:"Rank",render:(r,i)=>""},
+  {label:"Sector proxy",render:r=>'<b>'+esc(r.SECTOR)+'</b>'},
+  {label:"Constituents",num:true,render:r=>num(r.stocks)},
+  {label:"1D",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
+  {label:"1W",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
+  {label:"1M",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
+  {label:"Strength score",num:true,render:r=>fmt(r.strength_score)}
+ ]);
+}
+function renderHoldings(){
+ const key="sd-holdings-v1";let held=[];try{held=JSON.parse(localStorage.getItem(key)||"[]");}catch(e){}
+ held=[...new Set(held.map(x=>String(x).toUpperCase()))].filter(Boolean);
+ $("#holding-count").textContent=held.length+" stocks";
+ $("#holding-symbols").innerHTML=stocks.map(s=>'<option value="'+esc(s.symbol)+'">'+esc(s.COMPANY||"")+'</option>').join("");
+ $("#holding-chips").innerHTML=held.map(s=>'<button class="holding-chip" type="button" data-remove="'+esc(s)+'">'+esc(s)+' ×</button>').join("");
+ const rows=held.map(sym=>stocks.find(s=>s.symbol===sym)).filter(Boolean);
+ $("#holding-table").innerHTML=table(rows,stockCols.filter(c=>["Symbol","Company","Close","1D","1W","1M","Rel vol","50 DMA"].includes(c.label)),"Your holdings list is empty. Add a symbol above. Some symbols may not appear until the latest Bhavcopy refresh.");
+ try{localStorage.setItem(key,JSON.stringify(held));}catch(e){}
+}
+function setupHoldings(){
+ $("#holding-add").addEventListener("click",()=>{const sym=$("#holding-input").value.trim().toUpperCase();if(!sym)return;let held=[];try{held=JSON.parse(localStorage.getItem("sd-holdings-v1")||"[]");}catch(e){}if(!held.includes(sym))held.push(sym);try{localStorage.setItem("sd-holdings-v1",JSON.stringify(held));}catch(e){}$("#holding-input").value="";renderHoldings();});
+ $("#holding-input").addEventListener("keydown",e=>{if(e.key==="Enter")$("#holding-add").click();});
+ $("#holding-chips").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;let held=[];try{held=JSON.parse(localStorage.getItem("sd-holdings-v1")||"[]");}catch(e){}held=held.filter(x=>x!==b.dataset.remove);try{localStorage.setItem("sd-holdings-v1",JSON.stringify(held));}catch(e){}renderHoldings();});
+}
+function setupSectionControls(){
+ const hiddenKey="sd-hidden-sections-v1";let hidden=[];try{hidden=JSON.parse(localStorage.getItem(hiddenKey)||"[]");}catch(e){}
+ const sections=[...document.querySelectorAll("main .section, .market-strip")];
+ sections.forEach(sec=>{const id=sec.id;if(!id)return;const head=sec.querySelector(".section-head");if(head&&!head.querySelector(".hide-section")){const b=document.createElement("button");b.type="button";b.className="outline hide-section";b.textContent="Hide ×";b.dataset.hide=id;head.appendChild(b);}sec.hidden=hidden.includes(id);});
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-hide]");if(!b)return;const id=b.dataset.hide;hidden=[...new Set([...hidden,id])];try{localStorage.setItem(hiddenKey,JSON.stringify(hidden));}catch(e){}const el=document.getElementById(id);if(el)el.hidden=true;});
+ $("#show-all").addEventListener("click",()=>{hidden=[];try{localStorage.setItem(hiddenKey,"[]");}catch(e){}sections.forEach(x=>x.hidden=false);});
+}
+function setupChartProviders(){
+ ["daily-providers","weekly-providers"].forEach(id=>{$("#"+id).addEventListener("click",e=>{const b=e.target.closest("[data-provider]");if(!b)return;chartProvider=b.dataset.provider;try{localStorage.setItem("sd-chart-provider",chartProvider);}catch(e){}document.querySelectorAll(".chart-providers button").forEach(x=>x.classList.toggle("active",x.dataset.provider===chartProvider));renderDailyGroups();renderWeekly();});});
+ try{chartProvider=localStorage.getItem("sd-chart-provider")||"tv";}catch(e){}
+ document.querySelectorAll(".chart-providers button").forEach(x=>x.classList.toggle("active",x.dataset.provider===chartProvider));
 }
 function renderSectorTable(){
  $("#sector-table").innerHTML=table(sectors,[
@@ -130,6 +223,7 @@ function calcPosition(){
  $("#calc-note").textContent=qty<1?"Risk budget is too small for one share at this stop distance.": "Risk budget ₹"+num(riskAmount)+" · "+fmt(perShare,2)+" risk per share. Excludes charges, slippage and gap risk.";
 }
 function setupControls(){
+ setupHoldings();setupSectionControls();setupChartProviders();
  $$("[data-range]").forEach(b=>b.addEventListener("click",()=>{histRange=Number(b.dataset.range);$$("[data-range]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
  $$("[data-heat]").forEach(b=>b.addEventListener("click",()=>{heatRange=Number(b.dataset.heat);$$("[data-heat]").forEach(x=>x.classList.toggle("active",x===b));renderHeatmap();}));
  ["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
@@ -139,4 +233,5 @@ function setupControls(){
 }
 try{if(localStorage.getItem("sd-theme")==="dark"){document.documentElement.dataset.theme="dark";$("#theme").textContent="Light mode";}}catch(e){}
 setupControls();
+document.addEventListener("click",e=>{const b=e.target.closest(".copy-symbols");if(!b)return;const text=b.dataset.symbols||"";if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400);}).catch(()=>{});});
 load();
