@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 from pipeline import update_days, calendar_days, load_history
 from analytics import enrich, latest_snapshot, sector_table, make_backtest
+from ranking import build_rankings
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/dashboard"
@@ -201,6 +202,15 @@ def main():
     weekly_signals["rs_rating"] = weekly_signals["symbol"].map(latest_rs)
     weekly_cols = ["symbol", "COMPANY", "SECTOR", "week_date", "close", "ret_1w", "ret_4w", "rs_rating", "rel_volume_10w", "near_52w_high_pct"]
     (OUT/"weekly.json").write_text(json.dumps(records(weekly_signals, weekly_cols), allow_nan=False))
+
+    # One EOD shortlist ranked on nine technical factors (0-10 each).
+    top10 = build_rankings(enriched, weekly, limit=10)
+    (OUT/"top10.json").write_text(json.dumps({
+        "as_of": str(snap["date"].iloc[0]) if not snap.empty else None,
+        "method": "Nine-factor EOD model; each factor scored 0-10; total 0-90",
+        "universe": "NSE cash EQ/BE/BZ with at least Rs 1 crore traded value and available 60-session relative strength",
+        "stocks": top10
+    }, allow_nan=False))
     dates = sorted(enriched["date"].unique())
     sector_map = pd.read_csv(ROOT/"data/sector_map.csv", dtype=str).fillna("")
     sector_map["SECTOR"] = sector_map["SECTOR"].astype(str).str.strip()
