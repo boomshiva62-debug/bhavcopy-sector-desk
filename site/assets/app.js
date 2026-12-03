@@ -45,9 +45,9 @@ function render(){
  pill.textContent=read;pill.className="read-pill "+read.toLowerCase();
  const movers=adv+dec,ratio=movers?Math.round(adv/movers*100):0;
  const hi=last.new_high_1m||0,lo=last.new_low_1m||0;
- $("#read-copy").textContent=above==null?
-  "The market read is still building because there is not enough moving-average history for a reliable breadth reading.":
-  fmt(above,1)+"% of eligible stocks are above their 50-day average. "+num(adv)+" stocks advanced against "+num(dec)+" declines ("+ratio+"% of movers advanced). The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. The breadth reading is "+read.toLowerCase()+".";
+ $("#read-copy").textContent=(above==null?
+  ratio+"% of stocks with a daily price change advanced. The 50-day moving-average breadth is not yet available from the current history.":
+  fmt(above,1)+"% of eligible stocks are above their 50-day average.")+" "+num(adv)+" stocks advanced against "+num(dec)+" declines. The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. The market read is "+read.toLowerCase()+" ("+(last.read_basis||"breadth") +").";
  renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderSectorTable();renderSectorStocks();renderSetups();renderStocks();renderBacktest();calcPosition();
 }
 function renderHistory(){
