@@ -45,7 +45,7 @@ def main():
         if frame.empty: return []
         y = frame if cols is None else frame[cols]
         return json.loads(y.replace({float("nan"):None}).to_json(orient="records", date_format="iso"))
-    stock_cols = ["date","symbol","series","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY","VERIFICATION_STATUS","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal"]
+    stock_cols = ["date","symbol","series","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY","VERIFICATION_STATUS","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","rs_rating","traded_value","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal"]
     stock = snap.copy()
     stock = stock.replace({float("nan"):None})
     (OUT/"stocks.json").write_text(json.dumps(records(stock,stock_cols), allow_nan=False))
