@@ -52,6 +52,7 @@ function render(){
 }
 function renderHistory(){
  const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
+ $("#history-note").textContent="Available history: "+num(history.length)+" trading sessions ("+dateLabel(history[0]?.date)+" to "+dateLabel(history.at(-1)?.date)+"). Longer lookbacks will populate as historical Bhavcopy backfill is completed.";
  rows.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.className=(r.read||"Building").toLowerCase();b.title=dateLabel(r.date)+" · "+(r.read||"Building")+" · Above 50 DMA "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"%");b.setAttribute("aria-label",b.title);b.addEventListener("click",()=>{$$("#history-bars button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA")});host.appendChild(b);});
  $("#history-start").textContent=rows.length?dateLabel(rows[0].date):"—";$("#history-end").textContent=rows.length?dateLabel(rows.at(-1).date):"—";
  const latest=host.lastElementChild;if(latest){latest.classList.add("selected");const r=rows.at(-1);$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA");}
@@ -66,8 +67,8 @@ function renderTopSectors(){
 }
 function renderHighLows(){
  const r=history.at(-1)||{};
- const defs=[["1 month","1m"],["6 months","6m"],["52 weeks","52w"]];
- $("#high-low-body").innerHTML=defs.map(([label,k])=>{const h=r["new_high_"+k]||0,l=r["new_low_"+k]||0,net=h-l;return '<tr><td>'+label+'</td><td class="num neg">'+num(l)+'</td><td class="num '+cls(net)+'">'+(net>0?"+":"")+num(net)+'</td><td class="num pos">'+num(h)+'</td></tr>';}).join("");
+ const defs=[["1 month","1m",20],["6 months","6m",120],["52 weeks","52w",252]];
+ $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td></tr>';}).join("");
 }
 function renderSectorTable(){
  $("#sector-table").innerHTML=table(sectors,[
