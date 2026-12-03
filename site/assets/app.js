@@ -42,7 +42,7 @@ function render(){
  $("#strip-symbols").textContent=num(meta.symbols);
  $("#strip-breadth").textContent=num(adv)+" / "+num(dec);
  $("#strip-trend").textContent=above==null?"N/A":fmt(above,1)+"%";
- $("#strip-coverage").textContent=fmt(meta.classification_coverage_pct,1)+"%";
+ $("#strip-coverage").textContent=num(meta.sector_classified_latest)+" / "+num(meta.symbols)+" · "+fmt(meta.classification_coverage_pct,1)+"%";
  $("#strip-date").textContent=dateLabel(meta.as_of);
  const read=last.read||"Building",pill=$("#read-pill");
  pill.textContent=read;pill.className="read-pill "+read.toLowerCase();
@@ -69,7 +69,8 @@ function renderExecutiveBrief(last){
  $("#brief-date").textContent="Session "+dateLabel(last.date||meta.as_of);
  $("#brief-grid").innerHTML=cards.map(([k,v,d])=>'<article class="brief-card"><span>'+esc(k)+'</span><b>'+esc(v)+'</b><p>'+esc(d)+'</p></article>').join("");
  const gaps=[];if(above==null)gaps.push("50-DMA breadth is unavailable until sufficient history exists.");if(hi==null||lo==null)gaps.push("New-high/low counts need a complete lookback window.");if(!flow.length)gaps.push("Market-cap segment membership data is not loaded.");if(!weekly.length)gaps.push("No qualifying weekly setups in this snapshot (or weekly history is still building).");
- $("#brief-caveat").textContent=gaps.length?"Data notes: "+gaps.join(" "):"Coverage note: breadth and high/low measures are calculated only for eligible stocks with complete lookback data.";
+ const coverage="Sector labels: "+num(meta.sector_classified_latest)+" of "+num(meta.symbols)+" NSE symbols ("+fmt(meta.classification_coverage_pct,1)+"%); detailed industry labels: "+num(meta.industry_classified_latest)+". Unmapped stocks are intentionally kept unclassified rather than guessed.";
+ $("#brief-caveat").textContent=coverage+(gaps.length?" Data notes: "+gaps.join(" "):" Breadth and high/low measures use eligible stocks with complete lookback data.");
 }
 function renderHistory(){
  const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
