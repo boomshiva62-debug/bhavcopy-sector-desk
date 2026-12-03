@@ -1,18 +1,141 @@
-const $=s=>document.querySelector(s), fmt=(v,d=2)=>v==null||!Number.isFinite(+v)?"—":(+v).toFixed(d), pct=(v)=>v==null?"—":`${fmt(v)}%`, cls=v=>(+v>0?"pos":+v<0?"neg":"muted"), num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
-let stocks=[],sectors=[],backtest={},meta={};
-async function load(){try{const [s,sec,b,m]=await Promise.all(["stocks","sectors","backtest","meta"].map(n=>fetch(`data/dashboard/${n}.json?ts=${Date.now()}`).then(r=>{if(!r.ok)throw Error(n+" unavailable");return r.json()})));stocks=s;sectors=sec;backtest=b;meta=m;render();$("#status").textContent=`As of ${meta.as_of||"—"} · ${num(meta.symbols)} symbols · History ${meta.history_start||"—"} to ${meta.history_end||"—"}`}catch(e){$("#status").textContent="Market data not generated yet. Run the Daily Bhavcopy Update workflow in GitHub Actions.";console.error(e)}}
-function table(rows,cols){if(!rows.length)return '<div class="empty">No data available for this view.</div>';return `<div class="table-wrap"><table><thead><tr>${cols.map(c=>`<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c.classFn?c.classFn(r):""}">${c.render?c.render(r):r[c.key]??"—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
-const stockCols=[{label:"Symbol",key:"symbol",classFn:()=>"symbol"},{label:"Sector",key:"SECTOR"},{label:"Industry",key:"INDUSTRY"},{label:"Close",render:r=>fmt(r.close)},{label:"1D",render:r=>pct(r.ret_1d),classFn:r=>cls(r.ret_1d)},{label:"1W",render:r=>pct(r.ret_5d),classFn:r=>cls(r.ret_5d)},{label:"1M",render:r=>pct(r.ret_20d),classFn:r=>cls(r.ret_20d)},{label:"Rel Vol",render:r=>fmt(r.rel_volume)+"×"},{label:"Delivery %",render:r=>pct(r.delivery_pct)},{label:"50 DMA",render:r=>r.above_sma50?'<span class="pill">Above</span>':'<span class="pill off">Below</span>'}];
-function render(){const adv=stocks.filter(s=>s.ret_1d>0).length,dec=stocks.filter(s=>s.ret_1d<0).length,total=adv+dec;$("#metrics").innerHTML=[["NSE EQ stocks",num(stocks.length),"Eligible symbols"],["Sector coverage",pct(meta.classification_coverage_pct||0),num(meta.classified_symbols)+" sector-mapped"],["Industry labels",pct(meta.industry_coverage_pct||0),num(meta.industry_labelled_symbols)+" with NSE index labels"],["Advances",num(adv),pct(total?adv/total*100:0)+" of movers"],["Declines",num(dec),pct(total?dec/total*100:0)+" of movers"],["Breakout setups",num(stocks.filter(s=>s.breakout_signal).length),"Rule-based EOD signals"]].map(x=>`<div class="metric"><label>${x[0]}</label><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join("");
-$("#breadth").innerHTML=`<div class="breadth"><div class="adv" style="width:${total?adv/total*100:0}%"></div><div class="dec" style="width:${total?dec/total*100:0}%"></div></div><div class="breadth-legend"><span class="pos">▲ ${num(adv)} Advances</span><span class="neg">${num(dec)} Declines ▼</span></div>`;
-const top=sectors.slice(0,7);$("#top-sectors").innerHTML=top.length?top.map(s=>`<div style="display:flex;gap:12px;align-items:center;margin:12px 0"><b style="width:145px;font-size:12px">${s.SECTOR}</b><div class="mini-bar" style="flex:1"><i style="width:${Math.max(2,Math.min(100,50+(+s.strength_score||0)*2))}%"></i></div><span class="${cls(s.avg_20d)}">${pct(s.avg_20d)}</span></div>`).join(""):'<div class="empty">Add sector mappings to data/sector_map.csv.</div>';
-$("#leaders").innerHTML=table([...stocks].sort((a,b)=>(b.ret_1d||-999)-(a.ret_1d||-999)).slice(0,10),stockCols.slice(0,7));
-$("#sector-table").innerHTML=table(sectors,[{label:"Sector",key:"SECTOR",classFn:()=>"symbol"},{label:"Stocks",render:r=>num(r.stocks)},{label:"Score",render:r=>fmt(r.strength_score)},{label:"1D avg",render:r=>pct(r.avg_1d),classFn:r=>cls(r.avg_1d)},{label:"1W avg",render:r=>pct(r.avg_5d),classFn:r=>cls(r.avg_5d)},{label:"1M avg",render:r=>pct(r.avg_20d),classFn:r=>cls(r.avg_20d)},{label:"Above 20 DMA",render:r=>pct(r.above_20dma)},{label:"Above 50 DMA",render:r=>pct(r.above_50dma)},{label:"Advancing",render:r=>pct(r.advancing)}]);
-const sectorNames=[...new Set(stocks.map(s=>s.SECTOR).filter(Boolean))].sort();$("#sector-filter").innerHTML='<option value="">All sectors</option>'+sectorNames.map(s=>`<option>${s}</option>`).join("");
-renderStocks();const setups=stocks.filter(s=>s.breakout_signal).sort((a,b)=>(b.rel_volume||0)-(a.rel_volume||0));$("#setup-table").innerHTML=table(setups,stockCols);
-const st=backtest.stats||{};$("#bt-metrics").innerHTML=[["Signals",num(st.signals),"All generated signals"],["5D win rate",pct(st.win_rate_5d),"Completed 5-session trades"],["Average 5D",pct(st.avg_return_5d),"Entry next session open"],["Average 20D",pct(st.avg_return_20d),"Entry next session open"]].map(x=>`<div class="metric"><label>${x[0]}</label><strong>${x[1]}</strong><small>${x[2]}</small></div>`).join("");
-$("#bt-table").innerHTML=table(backtest.trades||[],[{label:"Signal date",key:"date"},{label:"Symbol",key:"symbol",classFn:()=>"symbol"},{label:"Sector",key:"SECTOR"},{label:"Signal close",render:r=>fmt(r.close)},{label:"Entry open",render:r=>fmt(r.entry_open)},{label:"Rel vol",render:r=>fmt(r.rel_volume)+"×"},{label:"5D return",render:r=>pct(r.return_5d_pct),classFn:r=>cls(r.return_5d_pct)},{label:"10D return",render:r=>pct(r.return_10d_pct),classFn:r=>cls(r.return_10d_pct)},{label:"20D return",render:r=>pct(r.return_20d_pct),classFn:r=>cls(r.return_20d_pct)}]);}
-function renderStocks(){let q=$("#search").value.toUpperCase(),sec=$("#sector-filter").value,filter=$("#signal-filter").value;let rows=stocks.filter(s=>(!q||s.symbol.includes(q))&&(!sec||s.SECTOR===sec)&&(!filter||(filter==="above"?s.above_sma50:filter==="breakout"?s.breakout_signal:filter==="high"?s.near_52w_high_pct>=-5:filter==="volume"?s.rel_volume>=1.5:false)));$("#stock-table").innerHTML=table(rows,stockCols)}
-["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("#"+b.dataset.tab).classList.add("active")}));
-document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector(`[data-tab="${a.dataset.go}"]`).click()}));$("#refresh").addEventListener("click",load);load();
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(d);
+const pct=v=>v==null?"—":(Number(v)>0?"+":"")+fmt(v)+"%";
+const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
+const cls=v=>v>0?"pos":v<0?"neg":"muted";
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateLabel=s=>{if(!s)return"—";const d=new Date(s+"T00:00:00");return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"2-digit"});};
+let stocks=[],sectors=[],backtest={},meta={},history=[],histRange=126,heatRange=126;
+async function load(){
+ $("#status").textContent="Refreshing NSE data…";
+ try{
+  const names=["stocks","sectors","backtest","meta","history"];
+  const data=await Promise.all(names.map(n=>fetch("data/dashboard/"+n+".json?ts="+Date.now()).then(r=>{if(!r.ok)throw Error(n+" unavailable");return r.json()})));
+  [stocks,sectors,backtest,meta,history]=data;
+  render();
+  $("#status").textContent="NSE cash-market data through "+dateLabel(meta.as_of)+" · "+num(meta.symbols)+" symbols in the latest snapshot · "+dateLabel(meta.history_start)+" to "+dateLabel(meta.history_end);
+  $("#footer-update").textContent="Last generated "+(meta.last_updated_utc?new Date(meta.last_updated_utc).toLocaleString("en-IN"):"");
+ }catch(e){$("#status").textContent="Market data could not be loaded. Check that the Daily Bhavcopy Update workflow has completed.";console.error(e);}
+}
+function table(rows,cols,empty="No data available for this view."){
+ if(!rows.length)return '<div class="empty">'+esc(empty)+'</div>';
+ return '<table><thead><tr>'+cols.map(c=>'<th class="'+(c.num?"num":"")+'">'+esc(c.label)+'</th>').join("")+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+cols.map(c=>'<td class="'+(c.num?"num ":"")+(c.className?c.className(r):"")+'">'+(c.render?c.render(r):esc(r[c.key]))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+}
+const stockCols=[
+ {label:"Symbol",render:r=>'<span class="symbol">'+esc(r.symbol)+'</span>'},
+ {label:"Company",render:r=>'<span class="company">'+esc(r.COMPANY||"—")+'</span>'},
+ {label:"Sector",render:r=>esc(r.SECTOR||"Unclassified")},
+ {label:"Close",num:true,render:r=>fmt(r.close)},
+ {label:"1D",num:true,render:r=>'<span class="'+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</span>'},
+ {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_5d)+'">'+pct(r.ret_5d)+'</span>'},
+ {label:"1M",num:true,render:r=>'<span class="'+cls(r.ret_20d)+'">'+pct(r.ret_20d)+'</span>'},
+ {label:"Rel vol",num:true,render:r=>fmt(r.rel_volume)+'×'},
+ {label:"Delivery",num:true,render:r=>pct(r.delivery_pct)},
+ {label:"50 DMA",render:r=>r.sma50==null?'<span class="tag">N/A</span>':r.above_sma50?'<span class="pos">Above</span>':'<span class="neg">Below</span>'}
+];
+function render(){
+ const last=history.at(-1)||{},adv=last.advances||0,dec=last.declines||0,above=last.above_50dma_pct;
+ $("#strip-symbols").textContent=num(meta.symbols);
+ $("#strip-breadth").textContent=num(adv)+" / "+num(dec);
+ $("#strip-trend").textContent=above==null?"—":fmt(above,1)+"%";
+ $("#strip-coverage").textContent=fmt(meta.classification_coverage_pct,1)+"%";
+ $("#strip-date").textContent=dateLabel(meta.as_of);
+ const read=last.read||"Building",pill=$("#read-pill");
+ pill.textContent=read;pill.className="read-pill "+read.toLowerCase();
+ const movers=adv+dec,ratio=movers?Math.round(adv/movers*100):0;
+ const hi=last.new_high_1m||0,lo=last.new_low_1m||0;
+ $("#read-copy").textContent=above==null?
+  "The market read is still building because there is not enough moving-average history for a reliable breadth reading.":
+  fmt(above,1)+"% of eligible stocks are above their 50-day average. "+num(adv)+" stocks advanced against "+num(dec)+" declines ("+ratio+"% of movers advanced). The latest session recorded "+num(hi)+" fresh one-month highs against "+num(lo)+" lows. The breadth reading is "+read.toLowerCase()+".";
+ renderHistory();renderHeatmap();renderTopSectors();renderHighLows();renderSectorTable();renderSectorStocks();renderSetups();renderStocks();renderBacktest();calcPosition();
+}
+function renderHistory(){
+ const rows=history.slice(-histRange),host=$("#history-bars");host.innerHTML="";
+ rows.forEach((r,i)=>{const b=document.createElement("button");b.type="button";b.className=(r.read||"Building").toLowerCase();b.title=dateLabel(r.date)+" · "+(r.read||"Building")+" · Above 50 DMA "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"%");b.setAttribute("aria-label",b.title);b.addEventListener("click",()=>{$$("#history-bars button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA")});host.appendChild(b);});
+ $("#history-start").textContent=rows.length?dateLabel(rows[0].date):"—";$("#history-end").textContent=rows.length?dateLabel(rows.at(-1).date):"—";
+ const latest=host.lastElementChild;if(latest){latest.classList.add("selected");const r=rows.at(-1);$("#history-selected").textContent=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA");}
+}
+function renderHeatmap(){
+ const rows=history.slice(-heatRange),host=$("#heatmap");host.innerHTML="";
+ rows.forEach(r=>{const b=document.createElement("span");b.className=(r.read||"Building").toLowerCase();b.title=dateLabel(r.date)+" · "+r.read+" · "+(r.above_50dma_pct==null?"N/A":fmt(r.above_50dma_pct,1)+"% above 50 DMA");host.appendChild(b);});
+}
+function renderTopSectors(){
+ const rows=sectors.slice(0,7),max=Math.max(1,...rows.map(x=>Number(x.strength_score)||0));
+ $("#top-sectors").innerHTML=rows.length?rows.map((s,i)=>'<li><span class="rank">'+(i+1)+'</span><div><div class="sector-name">'+esc(s.SECTOR)+'</div><div class="sector-meta"><span><b>'+num(s.stocks)+'</b> stocks</span><span>1D <b class="'+cls(s.avg_1d)+'">'+pct(s.avg_1d)+'</b></span><span>1W <b class="'+cls(s.avg_5d)+'">'+pct(s.avg_5d)+'</b></span><span>1M <b class="'+cls(s.avg_20d)+'">'+pct(s.avg_20d)+'</b></span><span>Above 20 DMA <b>'+pct(s.above_20dma)+'</b></span><span>Above 50 DMA <b>'+(s.above_50dma==null?"—":pct(s.above_50dma))+'</b></span></div></div><div><div class="scorebar"><i style="width:'+Math.max(2,Math.min(100,(Number(s.strength_score)||0)/max*100))+'%"></i></div><div class="score-num">'+fmt(s.strength_score)+'</div></div></li>').join(""):'<li class="empty">No sector classifications are available yet.</li>';
+}
+function renderHighLows(){
+ const r=history.at(-1)||{};
+ const defs=[["1 month","1m"],["6 months","6m"],["52 weeks","52w"]];
+ $("#high-low-body").innerHTML=defs.map(([label,k])=>{const h=r["new_high_"+k]||0,l=r["new_low_"+k]||0,net=h-l;return '<tr><td>'+label+'</td><td class="num neg">'+num(l)+'</td><td class="num '+cls(net)+'">'+(net>0?"+":"")+num(net)+'</td><td class="num pos">'+num(h)+'</td></tr>';}).join("");
+}
+function renderSectorTable(){
+ $("#sector-table").innerHTML=table(sectors,[
+  {label:"Sector",key:"SECTOR",className:()=>"company"},
+  {label:"Stocks",key:"stocks",num:true,render:r=>num(r.stocks)},
+  {label:"Score",num:true,render:r=>fmt(r.strength_score)},
+  {label:"1D avg",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
+  {label:"1W avg",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
+  {label:"1M avg",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
+  {label:"Above 20 DMA",num:true,render:r=>pct(r.above_20dma)},
+  {label:"Above 50 DMA",num:true,render:r=>r.above_50dma==null?"—":pct(r.above_50dma)},
+  {label:"Advancing",num:true,render:r=>pct(r.advancing)}
+ ]);
+}
+function renderSectorStocks(){
+ const top=sectors.slice(0,7).map(s=>s.SECTOR);
+ $("#sector-stock-groups").innerHTML=top.map((name,i)=>{
+  const rows=stocks.filter(s=>s.SECTOR===name).sort((a,b)=>(b.ret_20d??-999)-(a.ret_20d??-999)).slice(0,5);
+  return '<div class="stock-group"><h3><span class="rank">'+(i+1)+'</span> '+esc(name)+'</h3>'+table(rows,[
+   {label:"Stock",render:r=>'<span class="symbol">'+esc(r.symbol)+'</span>'},
+   {label:"1D",num:true,render:r=>'<span class="'+cls(r.ret_1d)+'">'+pct(r.ret_1d)+'</span>'},
+   {label:"1W",num:true,render:r=>'<span class="'+cls(r.ret_5d)+'">'+pct(r.ret_5d)+'</span>'},
+   {label:"1M",num:true,render:r=>'<span class="'+cls(r.ret_20d)+'">'+pct(r.ret_20d)+'</span>'},
+   {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)}
+  ],"No current stocks in this sector.")+'</div>';
+ }).join("")||'<div class="empty">No sector leaders available.</div>';
+}
+function renderSetups(){
+ const rows=stocks.filter(s=>s.breakout_signal).sort((a,b)=>(b.rel_volume||0)-(a.rel_volume||0));
+ $("#setup-count").textContent=num(rows.length)+" setups";
+ $("#setup-table").innerHTML=table(rows,stockCols.filter(c=>["Symbol","Company","Sector","Close","1D","1W","1M","Rel vol","Delivery"].includes(c.label)),"No breakout setups match the current rules.");
+}
+function filteredStocks(){
+ const q=$("#search").value.trim().toUpperCase(),sec=$("#sector-filter").value,filter=$("#signal-filter").value;
+ return stocks.filter(s=>(!q||String(s.symbol||"").includes(q)||String(s.COMPANY||"").toUpperCase().includes(q))&&(!sec||s.SECTOR===sec)&&(!filter||(filter==="above"?s.above_sma50===true:filter==="breakout"?s.breakout_signal:filter==="high"?s.near_52w_high_pct!=null&&s.near_52w_high_pct>=-5:filter==="volume"?s.rel_volume>=1.5:false)));
+}
+function renderStocks(){
+ const rows=filteredStocks();$("#stock-count").textContent=num(rows.length)+" stocks";
+ $("#stock-table").innerHTML=table(rows.slice(0,500),stockCols,"No stocks match these filters.");
+ if(rows.length>500)$("#stock-table").insertAdjacentHTML("beforeend",'<p class="fine">Showing first 500 of '+num(rows.length)+' matching stocks. Narrow your search to see more.</p>');
+}
+function renderBacktest(){
+ const st=backtest.stats||{};
+ $("#bt-metrics").innerHTML=[["Signals",num(st.signals)],["5D win rate",st.win_rate_5d==null?"—":pct(st.win_rate_5d)],["Average 5D",pct(st.avg_return_5d)],["Average 20D",pct(st.avg_return_20d)]].map(([k,v])=>'<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>').join("");
+ $("#bt-table").innerHTML=table(backtest.trades||[],[
+  {label:"Signal date",key:"date"},{label:"Symbol",render:r=>'<span class="symbol">'+esc(r.symbol)+'</span>'},{label:"Sector",key:"SECTOR"},
+  {label:"Entry open",num:true,render:r=>fmt(r.entry_open)},{label:"Rel vol",num:true,render:r=>fmt(r.rel_volume)+"×"},
+  {label:"5D return",num:true,render:r=>'<span class="'+cls(r.return_5d_pct)+'">'+pct(r.return_5d_pct)+'</span>'},
+  {label:"10D return",num:true,render:r=>'<span class="'+cls(r.return_10d_pct)+'">'+pct(r.return_10d_pct)+'</span>'},
+  {label:"20D return",num:true,render:r=>'<span class="'+cls(r.return_20d_pct)+'">'+pct(r.return_20d_pct)+'</span>'}
+ ],"No completed breakout signals in the current history.");
+}
+function calcPosition(){
+ const capital=Number($("#capital").value),riskPct=Number($("#risk-pct").value),entry=Number($("#entry").value),stop=Number($("#stop").value),dir=$("#direction").value;
+ const valid=capital>0&&riskPct>0&&riskPct<=100&&entry>0&&stop>0&&((dir==="long"&&stop<entry)||(dir==="short"&&stop>entry));
+ if(!valid){$("#quantity").textContent="—";$("#position-value").textContent="—";$("#planned-risk").textContent="—";$("#capital-used").textContent="—";$("#calc-note").textContent="Enter valid prices. Long trades need a stop below entry; short trades need a stop above entry.";return;}
+ const riskAmount=capital*riskPct/100,perShare=Math.abs(entry-stop),qty=Math.floor(riskAmount/perShare),value=qty*entry,risk=qty*perShare;
+ $("#quantity").textContent=num(qty);$("#position-value").textContent="₹"+num(value);$("#planned-risk").textContent="₹"+num(risk);$("#capital-used").textContent=pct(value/capital*100);
+ $("#calc-note").textContent=qty<1?"Risk budget is too small for one share at this stop distance.": "Risk budget ₹"+num(riskAmount)+" · "+fmt(perShare,2)+" risk per share. Excludes charges, slippage and gap risk.";
+}
+function setupControls(){
+ $$("[data-range]").forEach(b=>b.addEventListener("click",()=>{histRange=Number(b.dataset.range);$$("[data-range]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
+ $$("[data-heat]").forEach(b=>b.addEventListener("click",()=>{heatRange=Number(b.dataset.heat);$$("[data-heat]").forEach(x=>x.classList.toggle("active",x===b));renderHeatmap();}));
+ ["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
+ ["capital","risk-pct","entry","stop","direction"].forEach(id=>$("#"+id).addEventListener("input",calcPosition));
+ $("#refresh").addEventListener("click",load);
+ $("#theme").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("sd-theme",dark?"dark":"light");}catch(e){}$("#theme").textContent=dark?"Light mode":"Dark mode";});
+}
+try{if(localStorage.getItem("sd-theme")==="dark"){document.documentElement.dataset.theme="dark";$("#theme").textContent="Light mode";}}catch(e){}
+setupControls();
+load();
