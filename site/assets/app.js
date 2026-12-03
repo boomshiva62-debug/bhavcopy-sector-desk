@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"—":Number(v).toFixed(d);
-const pct=v=>v==null?"—":(Number(v)>0?"+":"")+fmt(v)+"%";
+const fmt=(v,d=2)=>v==null||!Number.isFinite(Number(v))?"N/A":Number(v).toFixed(d);
+const pct=v=>v==null?"N/A":(Number(v)>0?"+":"")+fmt(v)+"%";
 const num=v=>v==null?"—":Number(v).toLocaleString("en-IN",{maximumFractionDigits:0});
 const cls=v=>v>0?"pos":v<0?"neg":"muted";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -161,7 +161,7 @@ function renderWeekly(){
   {label:"4W",num:true,render:r=>'<span class="'+cls(r.ret_4w)+'">'+pct(r.ret_4w)+'</span>'},
   {label:"Rel vol",num:true,render:r=>fmt(r.rel_volume_10w)+"×"},
   {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)},
-  {label:"RS",num:true,render:r=>r.rs_rating==null?"—":"RS "+num(r.rs_rating)}
+  {label:"RS",num:true,render:r=>r.rs_rating==null?"Insufficient history":"RS "+num(r.rs_rating)}
  ],"No weekly setups match the current rules.");
 }
 function renderWeeklyOnly(){
@@ -231,7 +231,7 @@ function renderSectorStocks(){
    {label:"1M",num:true,render:r=>'<span class="'+cls(r.ret_20d)+'">'+pct(r.ret_20d)+'</span>'},
    {label:"From 52W high",num:true,render:r=>pct(r.near_52w_high_pct)},
    {label:"RS",num:true,render:r=>r.rs_rating==null?"—":"RS "+num(r.rs_rating)},
-   {label:"₹ Cr",num:true,render:r=>r.traded_value==null?"—":fmt(Number(r.traded_value)/100,1)}
+   {label:"₹ Cr",num:true,render:r=>r.traded_value==null?"N/A":fmt(Number(r.traded_value)/100,1)}
   ],"No current stocks in this sector.")+'</div>';
  }).join("")||'<div class="empty">No sector leaders available.</div>';
 }
