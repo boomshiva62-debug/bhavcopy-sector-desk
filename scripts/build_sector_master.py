@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """
-Build a complete NSE main-board EQ symbol master and merge sector mappings.
+Build the NSE EQ universe and enrich it with NSE index constituent industry labels.
 
-Source of eligible symbols:
-https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv
+The NSE security master is only a tradable-universe file; it does not contain
+company sector classifications. This script therefore uses the Industry field
+published in NSE index constituent CSVs as a PARTIAL broad classification.
+It does not pretend that this is the full four-level NSE Indices taxonomy.
 
-Important:
-- The NSE security list identifies the tradable universe, not each company's
-  sector classification.
-- Existing sector classifications are preserved.
-- New symbols are added as UNCLASSIFIED until independently verified.
-- Do not infer sectors from ticker names.
+Existing manual mappings are preserved. Conflicting source labels are left for
+review, and symbols outside the index files remain UNCLASSIFIED.
 """
 from __future__ import annotations
 
@@ -24,6 +22,18 @@ import pandas as pd
 import requests
 
 NSE_EQUITY_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
+INDEX_FILES = {
+    "Nifty Total Market": "ind_niftytotalmarket_list.csv",
+    "Nifty 500": "ind_nifty500list.csv",
+    "Nifty 200": "ind_nifty200list.csv",
+    "Nifty 100": "ind_nifty100list.csv",
+    "Nifty 50": "ind_nifty50list.csv",
+    "Nifty Next 50": "ind_niftynext50list.csv",
+    "Nifty Midcap 150": "ind_niftymidcap150list.csv",
+    "Nifty Smallcap 250": "ind_niftysmallcap250list.csv",
+    "Nifty Microcap 250": "ind_niftymicrocap250_list.csv",
+}
+INDEX_BASE = "https://nsearchives.nseindia.com/content/indices/"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
     "Accept": "text/csv,application/csv,*/*",
@@ -35,40 +45,85 @@ COLUMNS = [
     "VERIFICATION_STATUS", "LAST_VERIFIED",
 ]
 
+
 def norm_columns(df: pd.DataFrame) -> pd.DataFrame:
-    df.columns = [str(c).strip().upper().replace("\\ufeff", "") for c in df.columns]
+    df.columns = [str(c).strip().lstrip("\ufeff").upper() for c in df.columns]
     return df
 
-def fetch_universe() -> pd.DataFrame:
-    session = requests.Session()
-    session.headers.update(HEADERS)
+
+def fetch_universe(session: requests.Session) -> pd.DataFrame:
     response = session.get(NSE_EQUITY_URL, timeout=(15, 45))
     response.raise_for_status()
-    raw = pd.read_csv(BytesIO(response.content), dtype=str)
-    raw = norm_columns(raw)
+    raw = norm_columns(pd.read_csv(BytesIO(response.content), dtype=str))
 
     symbol_col = next((c for c in raw.columns if c in {"SYMBOL", "TCKRSYMB"}), None)
     series_col = next((c for c in raw.columns if c in {"SERIES", "SCTYSRS"}), None)
     company_col = next((c for c in raw.columns if c in {
         "NAME OF COMPANY", "COMPANY NAME", "NAME", "ISSUER NAME"
     }), None)
-
     if not symbol_col or not series_col:
-        raise RuntimeError(
-            "NSE equity CSV schema changed. Columns received: "
-            + ", ".join(raw.columns)
-        )
+        raise RuntimeError("NSE equity CSV schema changed. Columns received: " + ", ".join(raw.columns))
 
     raw[symbol_col] = raw[symbol_col].astype(str).str.strip().str.upper()
     raw[series_col] = raw[series_col].astype(str).str.strip().str.upper()
     eq = raw.loc[raw[series_col].eq("EQ")].copy()
-
     result = pd.DataFrame({
         "SYMBOL": eq[symbol_col],
         "COMPANY": eq[company_col].astype(str).str.strip() if company_col else "",
     })
     result = result[result["SYMBOL"].ne("")].drop_duplicates("SYMBOL")
     return result.sort_values("SYMBOL").reset_index(drop=True)
+
+
+def fetch_index_industries(session: requests.Session) -> pd.DataFrame:
+    """Collect NSE's published Industry label from available index constituent files."""
+    observations: list[dict[str, str]] = []
+    for index_name, filename in INDEX_FILES.items():
+        url = INDEX_BASE + filename
+        try:
+            response = session.get(url, timeout=(10, 25))
+            if response.status_code == 404:
+                print(f"Index constituent file not published: {index_name}", flush=True)
+                continue
+            response.raise_for_status()
+            frame = norm_columns(pd.read_csv(BytesIO(response.content), dtype=str))
+            symbol_col = next((c for c in frame.columns if c in {"SYMBOL", "TCKRSYMB"}), None)
+            industry_col = next((c for c in frame.columns if c in {"INDUSTRY", "INDUSTRY NAME"}), None)
+            series_col = next((c for c in frame.columns if c in {"SERIES", "SCTYSRS"}), None)
+            if not symbol_col or not industry_col:
+                print(f"Skipping {index_name}: expected Symbol and Industry columns not found", flush=True)
+                continue
+            if series_col:
+                frame = frame[frame[series_col].astype(str).str.strip().str.upper().eq("EQ")]
+            for _, row in frame.iterrows():
+                symbol = str(row.get(symbol_col, "")).strip().upper()
+                industry = str(row.get(industry_col, "")).strip()
+                if symbol and industry and industry.lower() not in {"nan", "none"}:
+                    observations.append({
+                        "SYMBOL": symbol,
+                        "SOURCE_INDUSTRY": industry,
+                        "SOURCE_FILE": index_name,
+                    })
+            print(f"Loaded {index_name}: {len(frame):,} constituent rows", flush=True)
+        except Exception as exc:
+            print(f"Could not load {index_name}: {exc}", flush=True)
+
+    if not observations:
+        return pd.DataFrame(columns=["SYMBOL", "SOURCE_INDUSTRY", "SOURCE_FILE", "SOURCE_CONFLICT"])
+
+    raw = pd.DataFrame(observations).drop_duplicates()
+    rows = []
+    for symbol, group in raw.groupby("SYMBOL"):
+        labels = sorted(group["SOURCE_INDUSTRY"].unique())
+        sources = sorted(group["SOURCE_FILE"].unique())
+        rows.append({
+            "SYMBOL": symbol,
+            "SOURCE_INDUSTRY": labels[0] if len(labels) == 1 else "",
+            "SOURCE_FILE": "; ".join(sources),
+            "SOURCE_CONFLICT": len(labels) > 1,
+        })
+    return pd.DataFrame(rows)
+
 
 def load_existing(path: Path) -> pd.DataFrame:
     if not path.exists():
@@ -79,28 +134,38 @@ def load_existing(path: Path) -> pd.DataFrame:
             df[col] = ""
     return df[COLUMNS].drop_duplicates("SYMBOL", keep="last")
 
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--universe", default="data/nse_eq_universe.csv")
     parser.add_argument("--mapping", default="data/sector_map.csv")
+    parser.add_argument("--source-output", default="data/nse_index_industry_sources.csv")
     args = parser.parse_args()
 
     universe_path = Path(args.universe)
     mapping_path = Path(args.mapping)
+    source_path = Path(args.source_output)
     universe_path.parent.mkdir(parents=True, exist_ok=True)
     mapping_path.parent.mkdir(parents=True, exist_ok=True)
 
+    session = requests.Session()
+    session.headers.update(HEADERS)
+
     print("Fetching NSE main-board EQ securities...", flush=True)
-    universe = fetch_universe()
+    universe = fetch_universe(session)
     universe["SERIES"] = "EQ"
     universe["EXCHANGE"] = "NSE"
     universe["UNIVERSE_AS_OF"] = date.today().isoformat()
     universe.to_csv(universe_path, index=False)
 
+    sources = fetch_index_industries(session)
+    if not sources.empty:
+        sources.to_csv(source_path, index=False)
+    elif source_path.exists():
+        source_path.unlink()
+
     old = load_existing(mapping_path)
     merged = universe.merge(old, on="SYMBOL", how="left", suffixes=("", "_OLD"))
-
-    # Prefer current company name from the exchange master; preserve old mapping fields.
     for col in COLUMNS:
         if col == "SYMBOL":
             continue
@@ -114,21 +179,46 @@ def main() -> int:
         elif col not in merged.columns:
             merged[col] = ""
 
-    # Any new symbol without a sector is deliberately left unclassified.
+    if not sources.empty:
+        merged = merged.merge(sources, on="SYMBOL", how="left")
+        today = date.today().isoformat()
+        can_fill = merged["SECTOR"].fillna("").str.strip().eq("")
+        has_source = merged["SOURCE_INDUSTRY"].fillna("").str.strip().ne("")
+        fill = can_fill & has_source & ~merged["SOURCE_CONFLICT"].fillna(False)
+        merged.loc[fill, "SECTOR"] = merged.loc[fill, "SOURCE_INDUSTRY"]
+        merged.loc[fill, "CLASSIFICATION_SOURCE"] = (
+            "NSE index constituent Industry field: " + merged.loc[fill, "SOURCE_FILE"].fillna("")
+        )
+        merged.loc[fill, "VERIFICATION_STATUS"] = "NSE_INDEX_INDUSTRY_PARTIAL"
+        merged.loc[fill, "LAST_VERIFIED"] = today
+
+        conflict = can_fill & merged["SOURCE_CONFLICT"].fillna(False)
+        merged.loc[conflict, "VERIFICATION_STATUS"] = "SOURCE_CONFLICT_REVIEW"
+        merged.loc[conflict, "CLASSIFICATION_SOURCE"] = (
+            "Conflicting NSE index constituent Industry labels: " + merged.loc[conflict, "SOURCE_FILE"].fillna("")
+        )
+        merged.drop(columns=["SOURCE_INDUSTRY", "SOURCE_FILE", "SOURCE_CONFLICT"], inplace=True)
+
     no_sector = merged["SECTOR"].fillna("").str.strip().eq("")
-    merged.loc[no_sector, "VERIFICATION_STATUS"] = "UNCLASSIFIED"
-    merged.loc[no_sector, "CLASSIFICATION_SOURCE"] = ""
+    still_unlabelled = no_sector & ~merged["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW")
+    merged.loc[still_unlabelled, "VERIFICATION_STATUS"] = "UNCLASSIFIED"
+    merged.loc[still_unlabelled, "CLASSIFICATION_SOURCE"] = ""
     merged["LAST_VERIFIED"] = merged["LAST_VERIFIED"].fillna("")
     merged = merged[COLUMNS].sort_values("SYMBOL")
     merged.to_csv(mapping_path, index=False)
 
     classified = int(merged["SECTOR"].fillna("").str.strip().ne("").sum())
+    partial = int(merged["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL").sum())
+    conflicts = int(merged["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW").sum())
     total = len(merged)
     print(f"NSE EQ universe: {total:,} symbols", flush=True)
-    print(f"Mapped symbols: {classified:,}", flush=True)
-    print(f"Unclassified symbols: {total-classified:,}", flush=True)
-    print(f"Updated {universe_path} and {mapping_path}", flush=True)
+    print(f"Symbols with a sector label: {classified:,}", flush=True)
+    print(f"Partial NSE index-industry labels added: {partial:,}", flush=True)
+    print(f"Source conflicts requiring review: {conflicts:,}", flush=True)
+    print(f"Unclassified symbols: {total-classified-conflicts:,}", flush=True)
+    print(f"Updated {universe_path}, {mapping_path}, and {source_path}", flush=True)
     return 0
+
 
 if __name__ == "__main__":
     try:
