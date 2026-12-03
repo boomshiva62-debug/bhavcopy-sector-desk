@@ -1,9 +1,12 @@
 {
   "as_of": "2026-12-03",
   "symbols": 2792,
-  "history_start": "2026-11-26",
+  "history_start": "2025-10-09",
   "history_end": "2026-12-03",
-  "rows_added": 16733,
-  "download_errors": [],
-  "last_updated_utc": "2026-12-03T17:21:27.157725+00:00"
+  "rows_added": 41205,
+  "download_errors": [
+    "2025-10-22: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251022_F_0000.csv.zip",
+    "2025-11-05: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20251105_F_0000.csv.zip"
+  ],
+  "last_updated_utc": "2026-12-03T17:24:36.407226+00:00"
 }
