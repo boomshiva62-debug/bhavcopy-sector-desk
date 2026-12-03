@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6fb">
+<title>HVE · HVY · HVQ · LVQ | NSE Volume Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/assets/volume.css"><link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><div class="shell">
+<header class="topbar"><a class="brand" href="./"><span class="brand-mark">S</span><span>SECTOR DESK <small>INDIA · EOD RESEARCH</small></span></a>
+<div class="actions"><span class="live">NSE · END OF DAY</span><button id="refresh" class="btn">Refresh</button><button id="theme" class="btn">Dark mode</button></div></header>
+<main><section class="intro"><div><div class="eyebrow">VOLUME RECORD SCANNER · NSE CASH MARKET</div><h1>Volume <span>Records</span></h1><p>Stocks setting their highest or lowest traded volume records on the latest available session.</p></div>
+<div class="date"><small>DATA THROUGH</small><strong id="asof">Loading…</strong><span id="period">Reading Bhavcopy history</span></div></section>
+<nav class="tabs" aria-label="Volume record lists"><button class="tab active" data-list="hve">HVE <small>All-time high</small></button><button class="tab" data-list="hvy">HVY <small>365-day high</small></button><button class="tab" data-list="hvq">HVQ <small>Quarter high</small></button><button class="tab" data-list="lvq">LVQ <small>Quarter low</small></button></nav>
+<section class="summary"><div><small>ACTIVE LIST</small><strong id="listTitle">HVE Stocks</strong></div><div><small>QUALIFYING STOCKS</small><strong id="count">—</strong></div><div><small>LOOKBACK</small><strong id="lookback">—</strong></div></section>
+<div id="status" class="status">Loading latest volume records…</div>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Stock</th><th>Symbol</th><th>Sector</th><th>Latest volume</th><th>Record volume</th><th>Close</th><th>Delivery %</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note">A stock appears only when the latest available session ties or sets the relevant volume extreme. HVE uses the full history currently available in this dataset; HVY uses a rolling 365-calendar-day window; HVQ and LVQ use the current calendar quarter. Only NSE EQ/BE/BZ series are included. Volume is shares traded, not turnover. These are historical volume observations, not buy/sell signals.</p>
+</main><footer><span>SECTOR DESK · INDIA</span><a href="./">Back to Top 10</a></footer></div>
+<script src="site/assets/volume.js" defer></script></body></html>
