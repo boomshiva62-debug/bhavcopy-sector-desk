@@ -112,25 +112,16 @@ function renderHighLows(){
  $("#high-low-body").innerHTML=defs.map(([label,k,need])=>{const ready=history.length>=need,h=ready?(r["new_high_"+k]||0):null,l=ready?(r["new_low_"+k]||0):null,net=h==null?null:h-l,yh=ready?(prev["new_high_"+k]||0):null,yl=ready?(prev["new_low_"+k]||0):null,yn=yh==null?null:yh-yl;return '<tr><td>'+label+'</td><td class="num neg">'+(l==null?"—":num(l))+'</td><td class="num '+cls(net)+'">'+(net==null?"—":(net>0?"+":"")+num(net))+'</td><td class="num pos">'+(h==null?"—":num(h))+'</td><td class="num '+cls(yn)+'">'+(yn==null?"—":(yn>0?"+":"")+num(yn))+'</td></tr>';}).join("");
 }
 function renderFlow(){
- const rows=flow||[];
- const ordered=["Large cap","Mid cap","Small cap","Micro cap"].map(k=>rows.find(r=>r.segment===k)).filter(Boolean);
- if(!ordered.length){$("#flow-lede").textContent="Segment data is being prepared from NSE index constituent files.";"#flow-table";$("#flow-table").innerHTML='<div class="empty">No constituent membership data is available yet.</div>';return;}
+ const rows=flow||[],ordered=["Large cap","Mid cap","Small cap","Micro cap"].map(k=>rows.find(r=>r.segment===k)).filter(Boolean);
+ if(!ordered.length){$("#flow-lede").textContent="Segment comparison is not available yet.";$("#flow-table").innerHTML='<div class="empty">NSE constituent membership data is missing. The dashboard will not estimate segment membership.</div>';return;}
  const metrics=["avg_1d","avg_5d","avg_20d","above_20dma_pct","turnover_share_5d_pct","turnover_share_20d_pct","turnover_share_change_pp","stocks"];
  const scores={};ordered.forEach(r=>scores[r.segment]=0);
- metrics.forEach(key=>{const ranked=[...ordered].sort((a,b)=>(Number(b[key])||-Infinity)-(Number(a[key])||-Infinity));ranked.forEach((r,i)=>scores[r.segment]+=[3,2,1,0][i]||0);});
+ metrics.forEach(key=>{const ranked=[...ordered].filter(r=>r[key]!=null&&Number.isFinite(Number(r[key]))).sort((a,b)=>Number(b[key])-Number(a[key]));ranked.forEach((r,i)=>scores[r.segment]+=(ordered.length-i));});
  const lead=[...ordered].sort((a,b)=>scores[b.segment]-scores[a.segment])[0];
- $("#flow-lede").textContent=lead.segment+" leads the four market-cap baskets, scoring "+scores[lead.segment]+" of 24 points across eight relative measures. Turnover-share changes are trading-activity proxies, not verified net fund flows.";
- $("#flow-table").innerHTML=table(ordered,[
-  {label:"Segment",render:r=>'<b>'+esc(r.segment)+'</b><div class="muted">'+esc(r.index_proxy)+'</div>'},
-  {label:"Points",num:true,render:r=>scores[r.segment]+" / 24"},
-  {label:"1D return",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
-  {label:"1W return",num:true,render:r=>'<span class="'+cls(r.avg_5d)+'">'+pct(r.avg_5d)+'</span>'},
-  {label:"1M return",num:true,render:r=>'<span class="'+cls(r.avg_20d)+'">'+pct(r.avg_20d)+'</span>'},
-  {label:"Above 20-DMA",num:true,render:r=>pct(r.above_20dma_pct)},
-  {label:"Turnover share, 5D",num:true,render:r=>pct(r.turnover_share_5d_pct)},
-  {label:"Turnover share change",num:true,render:r=>'<span class="'+cls(r.turnover_share_change_pp)+'">'+(r.turnover_share_change_pp==null?"—":(r.turnover_share_change_pp>0?"+":"")+fmt(r.turnover_share_change_pp)+" pp")+'</span>'},
-  {label:"Stocks",num:true,render:r=>num(r.stocks)}
- ]);
+ $("#flow-lede").textContent=lead.segment+" leads this snapshot with "+scores[lead.segment]+" relative points. Compare the four baskets below; turnover share describes traded activity, not verified net fund flows.";
+ const cell=(r,key)=>{const v=r[key];if(v==null)return '<span class="missing-value" title="Insufficient eligible data">N/A</span>';if(key==="stocks")return num(v);if(key==="turnover_share_change_pp")return '<span class="'+cls(v)+'">'+(v>0?"+":"")+fmt(v)+" pp</span>";return '<span class="'+cls(v)+'">'+(key.includes("share")?fmt(v)+"%":pct(v))+'</span>';};
+ const defs=[["Relative score",null],["1D average return","avg_1d"],["1W average return","avg_5d"],["1M average return","avg_20d"],["Above 20-DMA","above_20dma_pct"],["Turnover share · 5D","turnover_share_5d_pct"],["Turnover share · 20D","turnover_share_20d_pct"],["Change in 5D share","turnover_share_change_pp"],["Eligible constituents","stocks"]];
+ $("#flow-table").innerHTML='<table class="flow-matrix"><thead><tr><th>Measure</th>'+ordered.map(r=>'<th class="num">'+esc(r.segment)+'<div class="muted">'+esc(r.index_proxy)+'</div></th>').join("")+'</tr></thead><tbody>'+defs.map(([label,key])=>'<tr><td><b>'+label+'</b></td>'+ordered.map(r=>'<td class="num">'+(key?cell(r,key):scores[r.segment]+" pts")+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
 }
 function chartUrl(symbol){
  const sym=encodeURIComponent(symbol);
