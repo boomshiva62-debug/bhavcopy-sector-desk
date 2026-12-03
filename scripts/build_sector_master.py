@@ -182,25 +182,28 @@ def main() -> int:
     if not sources.empty:
         merged = merged.merge(sources, on="SYMBOL", how="left")
         today = date.today().isoformat()
-        can_fill = merged["SECTOR"].fillna("").str.strip().eq("")
+        can_fill = merged["INDUSTRY"].fillna("").str.strip().eq("")
         has_source = merged["SOURCE_INDUSTRY"].fillna("").str.strip().ne("")
         fill = can_fill & has_source & ~merged["SOURCE_CONFLICT"].fillna(False)
-        merged.loc[fill, "SECTOR"] = merged.loc[fill, "SOURCE_INDUSTRY"]
+        merged.loc[fill, "INDUSTRY"] = merged.loc[fill, "SOURCE_INDUSTRY"]
         merged.loc[fill, "CLASSIFICATION_SOURCE"] = (
             "NSE index constituent Industry field: " + merged.loc[fill, "SOURCE_FILE"].fillna("")
         )
         merged.loc[fill, "VERIFICATION_STATUS"] = "NSE_INDEX_INDUSTRY_PARTIAL"
         merged.loc[fill, "LAST_VERIFIED"] = today
 
-        conflict = can_fill & merged["SOURCE_CONFLICT"].fillna(False)
+        conflict = merged["SECTOR"].fillna("").str.strip().eq("") & merged["SOURCE_CONFLICT"].fillna(False)
         merged.loc[conflict, "VERIFICATION_STATUS"] = "SOURCE_CONFLICT_REVIEW"
         merged.loc[conflict, "CLASSIFICATION_SOURCE"] = (
             "Conflicting NSE index constituent Industry labels: " + merged.loc[conflict, "SOURCE_FILE"].fillna("")
         )
         merged.drop(columns=["SOURCE_INDUSTRY", "SOURCE_FILE", "SOURCE_CONFLICT"], inplace=True)
 
-    no_sector = merged["SECTOR"].fillna("").str.strip().eq("")
-    still_unlabelled = no_sector & ~merged["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW")
+    no_classification = (
+        merged["SECTOR"].fillna("").str.strip().eq("")
+        & merged["INDUSTRY"].fillna("").str.strip().eq("")
+    )
+    still_unlabelled = no_classification & ~merged["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW")
     merged.loc[still_unlabelled, "VERIFICATION_STATUS"] = "UNCLASSIFIED"
     merged.loc[still_unlabelled, "CLASSIFICATION_SOURCE"] = ""
     merged["LAST_VERIFIED"] = merged["LAST_VERIFIED"].fillna("")
