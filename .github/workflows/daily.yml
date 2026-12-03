@@ -2,6 +2,12 @@
 name: Daily Bhavcopy Update
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_sector_master.py"
+      - ".github/workflows/daily.yml"
+
   workflow_dispatch:
     inputs:
       mode:
