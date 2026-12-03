@@ -25,10 +25,18 @@
   </header>
 
   <nav class="jump" aria-label="Dashboard sections">
-    <a href="#read">Market read</a><a href="#history">History</a><a href="#leaders">Top sectors</a>
+    <a href="#read">Market read</a><a href="#history">History</a><a href="#leaders">Top sectors</a><a href="#flow">Money flow</a><a href="#daily">Daily setups</a><a href="#weekly">Weekly setups</a><a href="#holdings">Holdings</a>
     <a href="#highs">New highs / lows</a><a href="#rotation">Sector table</a><a href="#stocks">Stock scanner</a>
-    <a href="#setups">Setups</a><a href="#backtest">Backtest</a><a href="#position">Position size</a>
+    <a href="#setups">Setups</a><a href="#sector-index">Sector index</a><a href="#backtest">Backtest</a><a href="#position">Position size</a>
   </nav>
+
+  <div class="toolbar"><span id="market-status">NSE cash market · End-of-day</span><button class="outline" id="show-all" type="button">Show all sections</button></div>\n    <section class="section" id="holdings">
+      <div class="section-head"><div><h2>My holdings</h2><p class="desc">A private watchlist saved only in this browser. Add NSE symbols to keep them together.</p></div><span class="count" id="holding-count">0 stocks</span></div>
+      <div class="holding-add"><input id="holding-input" list="holding-symbols" placeholder="Type a stock name or NSE symbol" autocomplete="off" aria-label="Stock name or NSE symbol"><datalist id="holding-symbols"></datalist><button class="outline" id="holding-add" type="button">Add stock</button></div>
+      <div class="holding-chips" id="holding-chips"></div>
+      <div class="table-wrap" id="holding-table"></div>
+      <p class="fine">The reference also displays company news and announcements. A verified company-news feed has not yet been connected to this NSE Bhavcopy project.</p>
+    </section>
 
   <section class="market-strip" id="market-strip">
     <div><span class="muted">NSE EQ universe</span><b id="strip-symbols">—</b></div>
@@ -73,6 +81,13 @@
       <div class="legend"><span><i class="strength"></i> Strength</span><span><i class="healthy"></i> Healthy</span><span><i class="mixed"></i> Mixed</span><span><i class="soft"></i> Soft</span><span><i class="weak"></i> Weak</span><span><i class="building"></i> Building / insufficient data</span></div>
     </section>
 
+    <section class="section" id="flow">
+      <div class="section-head"><div><h2>Where the money is flowing</h2><p class="desc">Large, mid, small and micro-cap constituent baskets. Trading-activity comparison based on NSE traded value.</p></div></div>
+      <p class="lede small" id="flow-lede">Calculating segment leadership…</p>
+      <div class="table-wrap" id="flow-table"></div>
+      <p class="fine">Large = Nifty 100; Mid = Nifty Midcap 150; Small = Nifty Smallcap 250; Micro = Nifty Microcap 250. Turnover-share change is an activity proxy, not verified net institutional money flow.</p>
+    </section>
+
     <section class="section" id="rotation">
       <div class="section-head"><div><h2>Sector strength table</h2><p class="desc">Stock-level sector averages. Only symbols with a sector label enter these rankings.</p></div></div>
       <div class="table-wrap" id="sector-table"></div>
@@ -89,6 +104,22 @@
       <p class="fine">Signals use end-of-day information. They are research flags, not trade recommendations.</p>
     </section>
 
+    <section class="section" id="daily">
+      <div class="section-head"><div><h2>Daily swing setups</h2><p class="desc">Grouped by sector, leading sectors first. Open charts using your selected provider.</p></div><span class="count" id="daily-count">—</span></div>
+      <div class="chart-providers" id="daily-providers"><span>Charts</span><button type="button" data-provider="tv" class="active">TradingView</button><button type="button" data-provider="dhan">Dhan</button><button type="button" data-provider="kite">Zerodha</button></div>
+      <div class="setup-groups" id="daily-groups"></div>
+      <p class="fine">Rule: close above prior 20-session high, above 50-DMA and relative volume at least 1.5×. End-of-day research scan, not a recommendation.</p>
+    </section>
+    <section class="section" id="weekly">
+      <div class="section-head"><div><h2>Weekly setups</h2><p class="desc">Weekly close above the previous 10-week high, above 10-week average, with weekly volume above its 10-week average.</p></div><span class="count" id="weekly-count">—</span></div>
+      <div class="chart-providers" id="weekly-providers"><span>Charts</span><button type="button" data-provider="tv" class="active">TradingView</button><button type="button" data-provider="dhan">Dhan</button><button type="button" data-provider="kite">Zerodha</button></div>
+      <div class="table-wrap" id="weekly-table"></div>
+      <p class="fine">Weekly bars are formed from available daily NSE Bhavcopy sessions. The current week may be incomplete until Friday's close.</p>
+    </section>
+    <section class="section" id="weekly-only">
+      <div class="section-head"><div><h2>Weekly-only sectors</h2><p class="desc">Sectors with weekly setups but no daily breakout setup in the same snapshot.</p></div></div>
+      <div class="table-wrap" id="weekly-only-table"></div>
+    </section>
     <section class="section" id="stocks">
       <div class="section-head"><div><h2>NSE equity scanner</h2><p class="desc">Search the latest snapshot and filter by sector or technical condition.</p></div><span class="count" id="stock-count">—</span></div>
       <div class="filters">
@@ -97,6 +128,12 @@
         <select id="signal-filter" aria-label="Filter by signal"><option value="">All stocks</option><option value="above">Above 50 DMA</option><option value="breakout">Breakout setup</option><option value="high">Within 5% of 52-week high</option><option value="volume">Relative volume ≥ 1.5×</option></select>
       </div>
       <div class="table-wrap" id="stock-table"></div>
+    </section>
+
+    <section class="section" id="sector-index">
+      <div class="section-head"><div><h2>NSE sector index ranking (for reference)</h2><p class="desc">Ranked stock-basket proxies using classified NSE constituents, not official NSE sector-index prices.</p></div></div>
+      <div class="table-wrap" id="sector-index-table"></div>
+      <p class="fine">Official sector-index OHLC/return data is not currently connected. These rankings use the mapped constituent universe and must not be interpreted as official NSE index performance.</p>
     </section>
 
     <section class="section" id="backtest">
