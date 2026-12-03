@@ -34,8 +34,9 @@ Bhavcopy does not provide sector classification. `scripts/build_sector_master.py
 
 Important distinctions:
 - An NSE index constituent **Industry** label is not the same as the complete four-level NSE Indices hierarchy (Macro-economic Sector → Sector → Industry → Basic Industry).
-- These source labels populate the `INDUSTRY` column only. They are not silently promoted to `SECTOR`.
-- Existing manually maintained sector mappings are preserved. Symbols with no source label remain **Unclassified**; conflicting source labels are marked for review.
+- The constituent-file `Industry` field is not guaranteed to represent the same level for every label. Exact matches to reviewed NSE Indices taxonomy **Sector** names are stored at Sector level (with the corresponding macro-economic parent); other labels remain partial industry observations.
+- This is a transparent level-matching crosswalk, not a company-by-company NSE Indices classification feed. It does not infer missing Industry or Basic Industry values.
+- Existing manually maintained sector mappings are preserved. Symbols with no usable source label remain **Unclassified**; conflicting source labels are marked for review.
 - The dashboard reports sector coverage separately from industry-label coverage. Industry-only rows do not enter sector-strength rankings.
 - For full four-level coverage, maintain reviewed mappings from an authoritative, licensed NSE Indices classification source. Do not infer sectors from ticker names or company names.
 
