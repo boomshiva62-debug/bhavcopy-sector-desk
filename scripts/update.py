@@ -45,11 +45,63 @@ def main():
         if frame.empty: return []
         y = frame if cols is None else frame[cols]
         return json.loads(y.replace({float("nan"):None}).to_json(orient="records", date_format="iso"))
-    stock_cols = ["symbol","series","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal","SECTOR","INDUSTRY"]
+    stock_cols = ["date","symbol","series","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY","VERIFICATION_STATUS","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal"]
     stock = snap.copy()
     stock = stock.replace({float("nan"):None})
     (OUT/"stocks.json").write_text(json.dumps(records(stock,stock_cols), allow_nan=False))
     (OUT/"sectors.json").write_text(json.dumps(records(sectors), allow_nan=False))
+
+    # Daily market breadth history. High/low counts use today's intraday high/low
+    # against the previous completed 20/120/252-session ranges.
+    market = enriched.copy()
+    market["date"] = pd.to_datetime(market["date"])
+    market = market.sort_values(["symbol", "date"])
+    grouped = market.groupby("symbol", group_keys=False)
+    for window, label in ((20, "1m"), (120, "6m"), (252, "52w")):
+        prior_high = grouped["high"].transform(lambda x: x.shift(1).rolling(window, min_periods=window).max())
+        prior_low = grouped["low"].transform(lambda x: x.shift(1).rolling(window, min_periods=window).min())
+        market[f"new_high_{label}"] = market["high"] >= prior_high
+        market[f"new_low_{label}"] = market["low"] <= prior_low
+
+    history_rows = []
+    for day, frame in market.groupby("date", sort=True):
+        movers = frame["ret_1d"].dropna()
+        p50 = frame["above_sma50"].dropna()
+        above = round(float(p50.mean() * 100), 1) if len(p50) else None
+        adv = int((movers > 0).sum())
+        dec = int((movers < 0).sum())
+        net_1m = int(frame["new_high_1m"].sum() - frame["new_low_1m"].sum())
+        if above is None:
+            read = "Building"
+        elif above >= 65 and adv > dec:
+            read = "Strength"
+        elif above >= 55:
+            read = "Healthy"
+        elif above >= 45:
+            read = "Mixed"
+        elif above >= 35:
+            read = "Soft"
+        else:
+            read = "Weak"
+        history_rows.append({
+            "date": day.strftime("%Y-%m-%d"),
+            "symbols": int(frame["symbol"].nunique()),
+            "advances": adv,
+            "declines": dec,
+            "unchanged": int(len(movers) - adv - dec),
+            "above_50dma_pct": above,
+            "above_50dma_count": int(p50.sum()) if len(p50) else 0,
+            "above_50dma_eligible": int(len(p50)),
+            "new_high_1m": int(frame["new_high_1m"].sum()),
+            "new_low_1m": int(frame["new_low_1m"].sum()),
+            "new_high_6m": int(frame["new_high_6m"].sum()),
+            "new_low_6m": int(frame["new_low_6m"].sum()),
+            "new_high_52w": int(frame["new_high_52w"].sum()),
+            "new_low_52w": int(frame["new_low_52w"].sum()),
+            "read": read,
+            "avg_return_1d": round(float(movers.mean()), 3) if len(movers) else None
+        })
+    (OUT/"history.json").write_text(json.dumps(history_rows, allow_nan=False))
     trades_out = trades.sort_values("date",ascending=False).head(300).copy()
     (OUT/"backtest.json").write_text(json.dumps({"stats":stats,"trades":records(trades_out,["date","symbol","SECTOR","close","entry_open","rel_volume","return_5d_pct","return_10d_pct","return_20d_pct"])}, allow_nan=False))
     dates = sorted(enriched["date"].unique())
