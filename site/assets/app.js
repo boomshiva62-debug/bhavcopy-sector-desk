@@ -215,19 +215,36 @@ function renderBacktest(){
  ],"No completed breakout signals in the current history.");
 }
 function calcPosition(){
- const capital=Number($("#capital").value),riskPct=Number($("#risk-pct").value),entry=Number($("#entry").value),stop=Number($("#stop").value),dir=$("#direction").value;
- const valid=capital>0&&riskPct>0&&riskPct<=100&&entry>0&&stop>0&&((dir==="long"&&stop<entry)||(dir==="short"&&stop>entry));
- if(!valid){$("#quantity").textContent="—";$("#position-value").textContent="—";$("#planned-risk").textContent="—";$("#capital-used").textContent="—";$("#calc-note").textContent="Enter valid prices. Long trades need a stop below entry; short trades need a stop above entry.";return;}
- const riskAmount=capital*riskPct/100,perShare=Math.abs(entry-stop),qty=Math.floor(riskAmount/perShare),value=qty*entry,risk=qty*perShare;
- $("#quantity").textContent=num(qty);$("#position-value").textContent="₹"+num(value);$("#planned-risk").textContent="₹"+num(risk);$("#capital-used").textContent=pct(value/capital*100);
- $("#calc-note").textContent=qty<1?"Risk budget is too small for one share at this stop distance.": "Risk budget ₹"+num(riskAmount)+" · "+fmt(perShare,2)+" risk per share. Excludes charges, slippage and gap risk.";
+ const capital=Number($("#capital").value),riskPct=Number($("#risk-pct").value),entry=Number($("#entry").value),stop=Number($("#stop").value),dir=$("#direction").value,mode=$("#sizing-mode").value;
+ const amount=Number($("#amount-value").value),amountPct=Number($("#amount-pct").value),maxPct=Number($("#max-position").value);
+ const valid=capital>0&&entry>0&&stop>0&&((dir==="long"&&stop<entry)||(dir==="short"&&stop>entry));
+ const money=n=>n==null||!Number.isFinite(n)?"—":"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+ if(!valid){$("#quantity").textContent="—";$("#position-value").textContent="—";$("#planned-risk").textContent="—";$("#capital-used").textContent="—";$("#risk-per-share").textContent="—";$("#calc-note").textContent="Enter valid prices. Long trades need a stop below entry; short trades need a stop above entry.";$("calc-copy").disabled=true;$("#targets-table").innerHTML='<tr><td colspan="4">Enter entry and stop-loss prices.</td></tr>';return;}
+ const per=Math.abs(entry-stop),riskBudget=capital*riskPct/100,investBudget=amount>0?amount:capital*amountPct/100;
+ let qty=mode==="risk"?Math.floor(riskBudget/per):Math.floor(investBudget/entry),capped=false;
+ if(mode==="risk"&&maxPct>0){const maxQty=Math.floor(capital*maxPct/100/entry);if(maxQty<qty){qty=maxQty;capped=true;}}
+ const value=qty*entry,risk=qty*per,used=value/capital*100;
+ $("#quantity").textContent=num(qty);$("#quantity-unit").textContent=qty===1?"share":"shares";$("#position-value").textContent=money(value);$("#planned-risk").textContent=money(risk);$("#capital-used").textContent=fmt(used,2)+"%";$("#risk-per-share").textContent=money(per);
+ $("#calc-note").textContent=qty<1?"Your budget is too small for one share at this stop distance.":(capped?"Position capped at "+fmt(maxPct,1)+"% of capital. Actual risk is below the selected risk budget.":"1R = "+money(per)+" per share · "+(mode==="risk"?"Risk-budget sizing":"Investment-amount sizing")+".");
+ $("calc-copy").disabled=qty<1;
+ const sign=dir==="long"?1:-1;
+ $("#targets-table").innerHTML=[1,2,3,4,5].map(r=>{const price=entry+sign*r*per,profit=qty*r*per;return '<tr><td>'+r+'R</td><td class="num">'+money(price)+'</td><td class="num">'+(sign>0?"+":"−")+fmt(r*per/entry*100,2)+'%</td><td class="num pos">'+money(profit)+'</td></tr>';}).join("");
+}
+function setupCalculator(){
+ const ids=["capital","risk-pct","entry","stop","direction","sizing-mode","amount-value","amount-pct","max-position","calc-symbol"];
+ const key="sd-position-v2";
+ try{const saved=JSON.parse(localStorage.getItem(key)||"{}");ids.forEach(id=>{if(saved[id]!=null)$("#"+id).value=saved[id];});}catch(e){}
+ const save=()=>{const data={};ids.forEach(id=>data[id]=$("#"+id).value);try{localStorage.setItem(key,JSON.stringify(data));}catch(e){}};
+ ids.forEach(id=>$("#"+id).addEventListener("input",()=>{save();calcPosition();}));
+ $("#calc-clear").addEventListener("click",()=>{$("#calc-symbol").value="";$("#entry").value="";$("#stop").value="";save();calcPosition();});
+ $("#calc-copy").addEventListener("click",()=>{const text=$("#calc-symbol").value.trim().toUpperCase()+" "+$("#direction").value.toUpperCase()+" "+$("#quantity").textContent+" shares @ ₹"+$("#entry").value+" · SL ₹"+$("#stop").value+" · Risk "+$("#planned-risk").textContent+" · Position "+$("#position-value").textContent; if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>{$("#calc-copy-status").textContent="Copied";}).catch(()=>{$("#calc-copy-status").textContent="Copy unavailable";});});
 }
 function setupControls(){
  setupHoldings();setupSectionControls();setupChartProviders();
  $$("[data-range]").forEach(b=>b.addEventListener("click",()=>{histRange=Number(b.dataset.range);$$("[data-range]").forEach(x=>x.classList.toggle("active",x===b));renderHistory();}));
  $$("[data-heat]").forEach(b=>b.addEventListener("click",()=>{heatRange=Number(b.dataset.heat);$$("[data-heat]").forEach(x=>x.classList.toggle("active",x===b));renderHeatmap();}));
  ["search","sector-filter","signal-filter"].forEach(id=>$("#"+id).addEventListener(id==="search"?"input":"change",renderStocks));
- ["capital","risk-pct","entry","stop","direction"].forEach(id=>$("#"+id).addEventListener("input",calcPosition));
+ setupCalculator();
  $("#refresh").addEventListener("click",load);
  $("#theme").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("sd-theme",dark?"dark":"light");}catch(e){}$("#theme").textContent=dark?"Light mode":"Dark mode";});
 }
