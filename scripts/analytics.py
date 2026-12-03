@@ -25,6 +25,17 @@ def enrich(history: pd.DataFrame) -> pd.DataFrame:
     df["sma200"] = g["close"].transform(lambda s: s.rolling(200, min_periods=150).mean())
     df["avg_vol20"] = g["volume"].transform(lambda s: s.rolling(20, min_periods=10).mean())
     df["rel_volume"] = df["volume"] / df["avg_vol20"].replace(0, np.nan)
+    prev_close = g["close"].shift(1)
+    true_range = pd.concat([
+        (df["high"] - df["low"]).abs(),
+        (df["high"] - prev_close).abs(),
+        (df["low"] - prev_close).abs()
+    ], axis=1).max(axis=1)
+    df["atr_pct20"] = (true_range.groupby(df["symbol"]).transform(lambda s: s.rolling(20, min_periods=15).mean()) / df["close"] * 100)
+    daily_range_pct = ((df["high"] - df["low"]).abs() / df["close"] * 100)
+    range5 = daily_range_pct.groupby(df["symbol"]).transform(lambda s: s.rolling(5, min_periods=4).mean())
+    range20 = daily_range_pct.groupby(df["symbol"]).transform(lambda s: s.rolling(20, min_periods=15).mean())
+    df["contraction_ratio"] = range5 / range20.replace(0, np.nan)
     df["high_252"] = g["high"].transform(lambda s: s.rolling(252, min_periods=20).max())
     df["low_252"] = g["low"].transform(lambda s: s.rolling(252, min_periods=20).min())
     df["prior_high20"] = g["high"].transform(lambda s: s.shift(1).rolling(20, min_periods=20).max())
