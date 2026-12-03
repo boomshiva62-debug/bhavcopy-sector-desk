@@ -71,15 +71,19 @@ def main():
         adv = int((movers > 0).sum())
         dec = int((movers < 0).sum())
         net_1m = int(frame["new_high_1m"].sum() - frame["new_low_1m"].sum())
-        if above is None:
+        adv_pct = round(float(adv / (adv + dec) * 100), 1) if adv + dec else None
+        # If the available history has not yet produced enough 50-DMA values,
+        # use advance/decline participation for a provisional market read.
+        score = above if above is not None else adv_pct
+        if score is None:
             read = "Building"
-        elif above >= 65 and adv > dec:
+        elif score >= 65 and (above is None or adv > dec):
             read = "Strength"
-        elif above >= 55:
+        elif score >= 55:
             read = "Healthy"
-        elif above >= 45:
+        elif score >= 45:
             read = "Mixed"
-        elif above >= 35:
+        elif score >= 35:
             read = "Soft"
         else:
             read = "Weak"
@@ -90,6 +94,8 @@ def main():
             "declines": dec,
             "unchanged": int(len(movers) - adv - dec),
             "above_50dma_pct": above,
+            "advance_pct": adv_pct,
+            "read_basis": "50DMA breadth" if above is not None else "advance/decline breadth",
             "above_50dma_count": int(p50.sum()) if len(p50) else 0,
             "above_50dma_eligible": int(len(p50)),
             "new_high_1m": int(frame["new_high_1m"].sum()),
