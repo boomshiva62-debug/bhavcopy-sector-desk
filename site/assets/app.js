@@ -15,6 +15,7 @@ async function load(){
   render();
   $("#status").textContent="NSE cash-market data through "+dateLabel(meta.as_of)+" · "+num(meta.symbols)+" symbols in the latest snapshot · "+dateLabel(meta.history_start)+" to "+dateLabel(meta.history_end);
   $("#footer-update").textContent="Last generated "+(meta.last_updated_utc?new Date(meta.last_updated_utc).toLocaleString("en-IN"):"");
+ updateMarketStatus();
  }catch(e){$("#status").textContent="Market data could not be loaded. Check that the Daily Bhavcopy Update workflow has completed.";console.error(e);}
 }
 function table(rows,cols,empty="No data available for this view."){
@@ -91,7 +92,7 @@ function renderFlow(){
 function chartUrl(symbol){
  const sym=encodeURIComponent(symbol);
  if(chartProvider==="dhan")return "https://charts.dhan.co/?symbol="+encodeURIComponent("NSE:"+symbol);
- if(chartProvider==="kite")return "https://kite.zerodha.com/"; 
+ if(chartProvider==="kite")return "https://www.tradingview.com/chart/?symbol=NSE%3A"+sym; 
  return "https://www.tradingview.com/chart/?symbol=NSE%3A"+sym;
 }
 function renderDailyGroups(){
@@ -127,7 +128,6 @@ function renderWeeklyOnly(){
 }
 function renderSectorIndex(){
  $("#sector-index-table").innerHTML=table(sectors,[
-  {label:"Rank",render:(r,i)=>""},
   {label:"Sector proxy",render:r=>'<b>'+esc(r.SECTOR)+'</b>'},
   {label:"Constituents",num:true,render:r=>num(r.stocks)},
   {label:"1D",num:true,render:r=>'<span class="'+cls(r.avg_1d)+'">'+pct(r.avg_1d)+'</span>'},
@@ -219,7 +219,7 @@ function calcPosition(){
  const amount=Number($("#amount-value").value),amountPct=Number($("#amount-pct").value),maxPct=Number($("#max-position").value);
  const valid=capital>0&&entry>0&&stop>0&&((dir==="long"&&stop<entry)||(dir==="short"&&stop>entry));
  const money=n=>n==null||!Number.isFinite(n)?"—":"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
- if(!valid){$("#quantity").textContent="—";$("#position-value").textContent="—";$("#planned-risk").textContent="—";$("#capital-used").textContent="—";$("#risk-per-share").textContent="—";$("#calc-note").textContent="Enter valid prices. Long trades need a stop below entry; short trades need a stop above entry.";$("calc-copy").disabled=true;$("#targets-table").innerHTML='<tr><td colspan="4">Enter entry and stop-loss prices.</td></tr>';return;}
+ if(!valid){$("#quantity").textContent="—";$("#position-value").textContent="—";$("#planned-risk").textContent="—";$("#capital-used").textContent="—";$("#risk-per-share").textContent="—";$("#calc-note").textContent="Enter valid prices. Long trades need a stop below entry; short trades need a stop above entry.";$("#calc-copy").disabled=true;$("#targets-table").innerHTML='<tr><td colspan="4">Enter entry and stop-loss prices.</td></tr>';return;}
  const per=Math.abs(entry-stop),riskBudget=capital*riskPct/100,investBudget=amount>0?amount:capital*amountPct/100;
  let qty=mode==="risk"?Math.floor(riskBudget/per):Math.floor(investBudget/entry),capped=false;
  if(mode==="risk"&&maxPct>0){const maxQty=Math.floor(capital*maxPct/100/entry);if(maxQty<qty){qty=maxQty;capped=true;}}
@@ -238,6 +238,11 @@ function setupCalculator(){
  ids.forEach(id=>$("#"+id).addEventListener("input",()=>{save();calcPosition();}));
  $("#calc-clear").addEventListener("click",()=>{$("#calc-symbol").value="";$("#entry").value="";$("#stop").value="";save();calcPosition();});
  $("#calc-copy").addEventListener("click",()=>{const text=$("#calc-symbol").value.trim().toUpperCase()+" "+$("#direction").value.toUpperCase()+" "+$("#quantity").textContent+" shares @ ₹"+$("#entry").value+" · SL ₹"+$("#stop").value+" · Risk "+$("#planned-risk").textContent+" · Position "+$("#position-value").textContent; if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>{$("#calc-copy-status").textContent="Copied";}).catch(()=>{$("#calc-copy-status").textContent="Copy unavailable";});});
+}
+function updateMarketStatus(){
+ const now=new Date(),ist=new Date(now.getTime()+(now.getTimezoneOffset()+330)*60000),wd=ist.getDay(),mins=ist.getHours()*60+ist.getMinutes();
+ const open=wd>0&&wd<6&&mins>=555&&mins<930;
+ $("#market-status").textContent=(open?"Market open":"Market closed")+" · NSE weekday hours estimate · 09:15–15:30 IST (holidays not applied)";
 }
 function setupControls(){
  setupHoldings();setupSectionControls();setupChartProviders();
