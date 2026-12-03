@@ -48,3 +48,6 @@
 @media(max-width:600px){.heatmap-row{grid-template-columns:1fr;gap:4px}.heatmap-cells{gap:1px}.heat-cell{min-height:13px}}
 
 .rs-rating{display:inline-block;border:1px solid var(--teal);color:var(--teal);padding:1px 5px;font-size:11px;font-weight:800;letter-spacing:.03em}
+
+.install-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;margin-top:10px;border:1px solid var(--rule);background:var(--surface);font-size:13px;color:var(--muted)}
+.install-banner>div{display:flex;gap:7px}
