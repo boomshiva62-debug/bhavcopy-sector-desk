@@ -43,7 +43,7 @@
     <div><span class="muted">Advances / declines</span><b id="strip-breadth">—</b></div>
     <div><span class="muted">Above 50 DMA</span><b id="strip-trend">—</b></div>
     <div><span class="muted">Sector coverage</span><b id="strip-coverage">—</b></div>
-    <div><span class="muted">Data date</span><b id="strip-date">—</b></div>
+    <div><span class="muted">Data date</span><b id="strip-date">—</b></div>\n    <div><span class="muted">Large-cap proxy</span><b id="strip-large">—</b></div>\n    <div><span class="muted">Mid-cap proxy</span><b id="strip-mid">—</b></div>\n    <div><span class="muted">Small-cap proxy</span><b id="strip-small">—</b></div>\n    <div><span class="muted">Micro-cap proxy</span><b id="strip-micro">—</b></div>
   </section>
 
   <main>
@@ -55,7 +55,7 @@
 
     <section class="section" id="history">
       <div class="section-head"><div><h2>How the market read has changed</h2><p class="desc">One bar per trading session. Select a bar to inspect that day's breadth.</p></div>
-        <div class="segmented" role="group" aria-label="History range"><button data-range="63">3 months</button><button data-range="126" class="active">6 months</button><button data-range="252">1 year</button></div>
+        <div class="segmented" role="group" aria-label="History range"><button data-range="126" class="active">6 months</button><button data-range="250">1 year</button></div>
       </div>
       <p class="fine" id="history-note">Loading history coverage…</p><div class="history-bars" id="history-bars"></div>
       <div class="history-labels"><span id="history-start">—</span><strong id="history-selected">Select a day</strong><span id="history-end">—</span></div>
@@ -69,13 +69,13 @@
 
     <section class="section" id="highs">
       <div class="section-head"><div><h2>Fresh highs against fresh lows</h2><p class="desc">Intraday highs and lows versus the previous completed 1-month, 6-month and 52-week ranges.</p></div></div>
-      <div class="table-wrap"><table><thead><tr><th>Window</th><th class="num">New lows</th><th class="num">Net</th><th class="num">New highs</th></tr></thead><tbody id="high-low-body"></tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Window</th><th class="num">New lows</th><th class="num">Net</th><th class="num">New highs</th><th class="num">Yesterday net</th></tr></thead><tbody id="high-low-body"></tbody></table></div>
       <p class="fine">A stock is counted when its day's high exceeds the prior rolling high, or its day's low falls below the prior rolling low. Requires a full lookback window.</p>
     </section>
 
     <section class="section" id="sessions">
       <div class="section-head"><div><h2>The last sessions</h2><p class="desc">Daily market breadth, oldest on the left. Each square represents one trading session.</p></div>
-        <div class="segmented" role="group" aria-label="Heatmap range"><button data-heat="63">3 months</button><button data-heat="126" class="active">6 months</button><button data-heat="252">1 year</button></div>
+        <div class="segmented" role="group" aria-label="Heatmap range"><button data-heat="126" class="active">6 months</button><button data-heat="250">1 year</button></div>
       </div>
       <div class="heatmap" id="heatmap"></div>
       <div class="legend"><span><i class="strength"></i> Strength</span><span><i class="healthy"></i> Healthy</span><span><i class="mixed"></i> Mixed</span><span><i class="soft"></i> Soft</span><span><i class="weak"></i> Weak</span><span><i class="building"></i> Building / insufficient data</span></div>
