@@ -108,6 +108,48 @@ def main():
             "avg_return_1d": round(float(movers.mean()), 3) if len(movers) else None
         })
     (OUT/"history.json").write_text(json.dumps(history_rows, allow_nan=False))
+
+    # Market-cap segment dashboard: membership is sourced from NSE index constituents.
+    # Turnover-share changes are presented as trading-activity proxies, not net fund flows.
+    membership_path = ROOT / "data/index_memberships.csv"
+    flow_rows = []
+    if membership_path.exists():
+        memberships = pd.read_csv(membership_path, dtype=str).drop_duplicates(["SYMBOL", "SEGMENT"])
+        members = memberships.merge(enriched, left_on="SYMBOL", right_on="symbol", how="inner")
+        if not members.empty:
+            dates_sorted = sorted(members["date"].dropna().unique())
+            latest_days = dates_sorted[-20:]
+            all_daily = enriched.groupby("date")["traded_value"].sum(min_count=1)
+            for segment in ["Large cap", "Mid cap", "Small cap", "Micro cap"]:
+                cohort = members[members["SEGMENT"].eq(segment)].copy()
+                snap_cohort = cohort[cohort["date"].eq(dates_sorted[-1])] if dates_sorted else cohort.iloc[0:0]
+                def avg_col(frame, col):
+                    values = pd.to_numeric(frame[col], errors="coerce").dropna()
+                    return round(float(values.mean()), 2) if len(values) else None
+                def turnover_share(days):
+                    part = cohort[cohort["date"].isin(days)].groupby("date")["traded_value"].sum(min_count=1)
+                    totals = all_daily.reindex(days)
+                    shares = (part / totals.replace(0, pd.NA) * 100).dropna()
+                    return round(float(shares.mean()), 2) if len(shares) else None
+                last5 = latest_days[-5:]
+                prev5 = latest_days[-10:-5]
+                last20 = latest_days[-20:]
+                current_share = turnover_share(last5)
+                previous_share = turnover_share(prev5)
+                flow_rows.append({
+                    "segment": segment,
+                    "index_proxy": {"Large cap":"Nifty 100","Mid cap":"Nifty Midcap 150","Small cap":"Nifty Smallcap 250","Micro cap":"Nifty Microcap 250"}[segment],
+                    "stocks": int(snap_cohort["symbol"].nunique()),
+                    "avg_1d": avg_col(snap_cohort, "ret_1d"),
+                    "avg_5d": avg_col(snap_cohort, "ret_5d"),
+                    "avg_20d": avg_col(snap_cohort, "ret_20d"),
+                    "above_20dma_pct": avg_col(snap_cohort, "above_sma20") * 100 if avg_col(snap_cohort, "above_sma20") is not None else None,
+                    "turnover_share_5d_pct": current_share,
+                    "turnover_share_20d_pct": turnover_share(last20),
+                    "turnover_share_change_pp": round(current_share - previous_share, 2) if current_share is not None and previous_share is not None else None,
+                    "flow_proxy_label": "Change in traded-value share"
+                })
+    (OUT/"flow.json").write_text(json.dumps(flow_rows, allow_nan=False))
     trades_out = trades.sort_values("date",ascending=False).head(300).copy()
     (OUT/"backtest.json").write_text(json.dumps({"stats":stats,"trades":records(trades_out,["date","symbol","SECTOR","close","entry_open","rel_volume","return_5d_pct","return_10d_pct","return_20d_pct"])}, allow_nan=False))
     dates = sorted(enriched["date"].unique())
