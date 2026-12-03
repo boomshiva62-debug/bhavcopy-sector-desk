@@ -27,9 +27,10 @@ def enrich(history: pd.DataFrame) -> pd.DataFrame:
     df["high_252"] = g["high"].transform(lambda s: s.rolling(252, min_periods=20).max())
     df["low_252"] = g["low"].transform(lambda s: s.rolling(252, min_periods=20).min())
     df["prior_high20"] = g["high"].transform(lambda s: s.shift(1).rolling(20, min_periods=20).max())
-    df["above_sma20"] = df["close"] > df["sma20"]
-    df["above_sma50"] = df["close"] > df["sma50"]
-    df["above_sma200"] = df["close"] > df["sma200"]
+    # Keep unavailable moving averages missing, not falsely classified as below trend.
+    df["above_sma20"] = (df["close"] > df["sma20"]).where(df["sma20"].notna())
+    df["above_sma50"] = (df["close"] > df["sma50"]).where(df["sma50"].notna())
+    df["above_sma200"] = (df["close"] > df["sma200"]).where(df["sma200"].notna())
     df["near_52w_high_pct"] = (df["close"] / df["high_252"] - 1) * 100
     df["breakout_signal"] = (df["close"] > df["prior_high20"]) & df["above_sma50"] & (df["rel_volume"] >= 1.5)
     if MAP_FILE.exists():
