@@ -9,7 +9,7 @@
   <title>Sector Desk · India</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Source+Sans+3:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site/assets/style.css">
 </head>
 <body>
@@ -26,13 +26,13 @@
     </div>
   </header>
 
-  <nav class="jump" aria-label="Dashboard sections">
+  <nav class="jump" aria-label="Dashboard sections"><span class="nav-label">WORKSPACE</span>
     <a href="swing.html">Swing Desk ↗</a><a href="#executive">Daily brief</a><a href="#read">Market read</a><a href="#history">History</a><a href="#leaders">Top sectors</a><a href="#flow">Money flow</a><a href="#daily">Daily setups</a><a href="#weekly">Weekly setups</a><a href="#holdings">Holdings</a>
     <a href="#highs">New highs / lows</a><a href="#rotation">Sector table</a><a href="#stocks">Stock scanner</a>
     <a href="#setups">Setups</a><a href="#sector-index">Sector index</a><a href="#backtest">Backtest</a><a href="#position">Position size</a>
   </nav>
 
-  <div class="toolbar"><span id="market-status">NSE cash market · End-of-day</span><button class="outline" id="show-all" type="button">Show all sections</button></div>
+  <div class="toolbar"><span id="market-status">NSE cash market · End-of-day</span><span class="workspace-note">MARKET INTELLIGENCE WORKSPACE</span><button class="outline" id="show-all" type="button">Show all sections</button></div>
   <div class="install-banner" id="install-banner" hidden><span id="install-help">Install Sector Desk for quick access.</span><div><button class="outline" id="install-app" type="button">Install app</button><button class="outline" id="install-dismiss" type="button">Not now</button></div></div>
     <section class="section" id="holdings">
       <div class="section-head"><div><h2>My holdings</h2><p class="desc">A private watchlist saved only in this browser. Add NSE symbols to keep them together.</p></div><span class="count" id="holding-count">0 stocks</span></div>
@@ -54,6 +54,12 @@
     <div><span class="muted">Micro-cap proxy</span><b id="strip-micro">—</b></div>
   </section>
 
+  <section class="quick-launch" aria-label="Quick actions"><div class="quick-heading"><span class="eyebrow">QUICK ACCESS</span><span class="quick-sub">Jump straight into your market workflow</span></div><div class="quick-grid">
+<a href="#executive"><span class="quick-icon">✦</span><b>Daily brief</b><small>Market in a minute</small></a>
+<a href="#stocks"><span class="quick-icon">⌕</span><b>Stock scanner</b><small>Find setups & leaders</small></a>
+<a href="#rotation"><span class="quick-icon">▥</span><b>Sector rotation</b><small>Strength & breadth</small></a>
+<a href="#holdings"><span class="quick-icon">▣</span><b>My holdings</b><small>Your watchlist</small></a>
+<a href="#position"><span class="quick-icon">⌁</span><b>Position size</b><small>Plan trade risk</small></a></div></section>
   <main>
     <section class="section executive" id="executive"><div class="section-head"><div><span class="eyebrow">THE DAILY BRIEF</span><h2>What matters today</h2><p class="desc">A compact summary of breadth, leadership, participation and data quality.</p></div><span class="count" id="brief-date">—</span></div><div class="brief-grid" id="brief-grid"><div class="brief-card"><span>Market condition</span><b>Calculating…</b><p>Loading latest session</p></div></div><p class="fine" id="brief-caveat"></p></section>
 
