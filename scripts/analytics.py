@@ -91,11 +91,30 @@ THEME_SYMBOL_MAP = {
     # Defence & aerospace exposure basket. This is a thematic overlay, not a
     # replacement for each issuer's primary NSE revenue-based classification.
     "Defence & Aerospace": [
-        "HAL", "BEL", "BDL", "MAZDOCK", "COCHINSHIP", "GRSE", "MIDHANI",
-        "BEML", "PARAS", "ZENTEC", "MTARTECH", "ASTRAMICRO", "DATAPATTNS",
-        "DCXINDIA", "IDEAFORGE", "UNIMECH", "SOLARINDS", "PREMIER",
-        "BHARATFORG", "L&T", "LT", "M&M", "AVANTEL", "AXISCADES",
-        "AERO", "TANAA", "DYNAMATECH", "Sika", "TITAGARH"
+        "HAL",
+        "BEL",
+        "BDL",
+        "MAZDOCK",
+        "COCHINSHIP",
+        "GRSE",
+        "MIDHANI",
+        "BEML",
+        "PARAS",
+        "ZENTEC",
+        "MTARTECH",
+        "ASTRAMICRO",
+        "DATAPATTNS",
+        "DCXINDIA",
+        "IDEAFORGE",
+        "UNIMECH",
+        "SOLARINDS",
+        "BHARATFORG",
+        "LT",
+        "M&M",
+        "AVANTEL",
+        "AXISCADES",
+        "DYNAMATECH",
+        "TITAGARH",
     ],
 }
 
