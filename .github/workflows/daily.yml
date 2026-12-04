@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/build_sector_master.py"
+      - "scripts/apply_fallback_classification.py"
       - "scripts/analytics.py"
       - "scripts/ranking.py"
       - "scripts/volume_records.py"
@@ -54,6 +55,9 @@ jobs:
       - name: Build complete NSE sector master
         run: python scripts/build_sector_master.py
 
+      - name: Fill remaining NSE EQ sector assignments (audited fallback)
+        run: python scripts/apply_fallback_classification.py
+
       - name: Update market data
         env:
           HISTORY_DAYS: "420"
@@ -69,7 +73,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm --cached --ignore-unmatch data/processed/enriched.csv
           rm -f data/processed/enriched.csv
-          git add data/processed/daily.csv data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv
+          git add data/processed/daily.csv data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv data/sector_classification_fallback.csv
           git diff --cached --quiet || git commit -m "Update NSE Bhavcopy dashboard data"
           for attempt in 1 2 3 4 5; do
             git pull --rebase -X theirs origin main
