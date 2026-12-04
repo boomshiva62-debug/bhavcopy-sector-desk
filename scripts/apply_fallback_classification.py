@@ -83,12 +83,59 @@ def main() -> int:
         if len(labels) == 1:
             name_lookup[key] = labels[0]
 
+    # User-provided dated source: use the latest dated row per symbol.
+    # Keep source sector labels verbatim; do not claim official NSE industry levels.
+    user_lookup = {}
+    if USER_SOURCE.exists():
+        user = pd.read_csv(USER_SOURCE, dtype=str).fillna("")
+        required_user = {"Date", "Symbol", "Marketcapname", "Sector"}
+        if not required_user.issubset(set(user.columns)):
+            raise RuntimeError(f"User classification CSV must contain {sorted(required_user)}")
+        user["Symbol"] = user["Symbol"].astype(str).str.strip().str.upper()
+        user["Sector"] = user["Sector"].astype(str).str.strip()
+        user["_date"] = pd.to_datetime(user["Date"], format="%d-%m-%Y", errors="coerce")
+        if user["_date"].isna().any():
+            raise RuntimeError("User classification CSV has invalid dates; expected DD-MM-YYYY")
+        user = user[user["Symbol"].ne("") & user["Sector"].ne("")].sort_values("_date")
+        latest_user = user.drop_duplicates("Symbol", keep="last")
+        user_lookup = latest_user.set_index("Symbol").to_dict("index")
+        latest_user[["Symbol", "Date", "Marketcapname", "Sector"]].rename(columns={"Symbol":"SYMBOL", "Date":"AS_OF", "Marketcapname":"MARKET_CAP_BUCKET", "Sector":"SOURCE_SECTOR"}).to_csv(CAP_BUCKETS, index=False)
+        print(f"Loaded user source: {len(user):,} dated rows; {len(latest_user):,} latest symbols")
+    else:
+        print(f"User source not present; expected {USER_SOURCE.relative_to(ROOT)}")
+
+    USER_MACRO = {
+        "Aerospace & Defence":"Industrials", "Auto":"Consumer Discretionary", "Bank":"Financial Services",
+        "Building Materials":"Commodities", "Castings, Forgings & Fasteners":"Industrials", "Chemicals":"Commodities",
+        "Co-Working":"Services", "Consumer Discretionary":"Consumer Discretionary", "Energy":"Energy",
+        "FMCG":"Fast Moving Consumer Goods", "Financials":"Financial Services", "Healthcare":"Healthcare",
+        "I.T":"Information Technology", "Industrials":"Industrials", "Media":"Consumer Discretionary",
+        "Metals & Mining":"Commodities", "Miscellaneous":"Diversified", "Plastic products":"Commodities",
+        "Power & Utilities":"Utilities", "Readymade Garments/Apparels":"Consumer Discretionary",
+        "Realty":"Consumer Discretionary", "Services":"Services", "Telecom":"Telecommunication",
+        "Telecom-Service":"Telecommunication", "Textiles":"Consumer Discretionary", "Transportation":"Services"
+    }
+
     blank = mapping["SECTOR"].str.strip().eq("")
     rows = []
     missing_source = []
     today = date.today().isoformat()
     for idx in mapping.index[blank]:
         symbol = mapping.at[idx, "SYMBOL"]
+        user_row = user_lookup.get(symbol)
+        if user_row and str(user_row.get("Sector", "")).strip():
+            source_sector = str(user_row["Sector"]).strip()
+            macro = USER_MACRO.get(source_sector, "Diversified")
+            mapping.at[idx, "MACRO_SECTOR"] = macro
+            mapping.at[idx, "SECTOR"] = source_sector
+            mapping.at[idx, "INDUSTRY"] = ""
+            mapping.at[idx, "BASIC_INDUSTRY"] = ""
+            mapping.at[idx, "CLASSIFICATION_SOURCE"] = "User-provided dated backtest database; latest row per symbol"
+            mapping.at[idx, "VERIFICATION_STATUS"] = "USER_SOURCE_SECTOR_LABEL"
+            mapping.at[idx, "LAST_VERIFIED"] = str(user_row.get("Date", today))
+            rows.append({"SYMBOL":symbol, "COMPANY":mapping.at[idx, "COMPANY"], "MACRO_SECTOR":macro, "SECTOR":source_sector, "INDUSTRY":"", "BASIC_INDUSTRY":"", "SOURCE":"User-provided dated backtest database", "MATCH_METHOD":"Exact NSE ticker", "STATUS":"USER_SOURCE_SECTOR_LABEL", "LAST_VERIFIED":str(user_row.get("Date", today))})
+            continue
+
         source_class = ticker_lookup.get(symbol, "")
         match_method = "NSE ticker match"
         if not source_class:
