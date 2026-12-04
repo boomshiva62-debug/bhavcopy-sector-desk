@@ -87,6 +87,18 @@ def sector_table(snapshot: pd.DataFrame) -> pd.DataFrame:
 
 # Cross-sector thematic baskets are explicit, editable proxies. They are not
 # official NSE classifications; membership is inherited from the reviewed sector map.
+THEME_SYMBOL_MAP = {
+    # Defence & aerospace exposure basket. This is a thematic overlay, not a
+    # replacement for each issuer's primary NSE revenue-based classification.
+    "Defence & Aerospace": [
+        "HAL", "BEL", "BDL", "MAZDOCK", "COCHINSHIP", "GRSE", "MIDHANI",
+        "BEML", "PARAS", "ZENTEC", "MTARTECH", "ASTRAMICRO", "DATAPATTNS",
+        "DCXINDIA", "IDEAFORGE", "UNIMECH", "SOLARINDS", "PREMIER",
+        "BHARATFORG", "L&T", "LT", "M&M", "AVANTEL", "AXISCADES",
+        "AERO", "TANAA", "DYNAMATECH", "Sika", "TITAGARH"
+    ],
+}
+
 THEME_SECTOR_MAP = {
     "Power & Grid Capex": ["Power", "Utilities", "Capital Goods", "Construction", "Construction Materials"],
     "Financials & Credit": ["Financial Services", "Financials"],
@@ -159,6 +171,13 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
         if row:
             row["member_sectors"] = members
             theme_rows.append(row)
+    for theme, symbols in THEME_SYMBOL_MAP.items():
+        group = snapshot[snapshot["symbol"].astype(str).str.upper().isin(symbols)].copy()
+        row = _radar_group(group, theme, "theme")
+        if row:
+            row["member_symbols"] = symbols
+            row["membership_note"] = "Curated thematic exposure; not an official primary-sector reclassification"
+            theme_rows.append(row)
     theme_rows.sort(key=lambda r: r["score"], reverse=True)
     for i, row in enumerate(theme_rows, 1): row["rank"] = i
 
@@ -215,6 +234,10 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
         tr = []
         for theme, members in THEME_SECTOR_MAP.items():
             group = c[c["SECTOR"].isin(members)]
+            row = _radar_group(group, theme, "theme")
+            if row: tr.append(row)
+        for theme, symbols in THEME_SYMBOL_MAP.items():
+            group = frame[frame["symbol"].astype(str).str.upper().isin(symbols)].copy()
             row = _radar_group(group, theme, "theme")
             if row: tr.append(row)
         tr.sort(key=lambda r:r["score"], reverse=True)
