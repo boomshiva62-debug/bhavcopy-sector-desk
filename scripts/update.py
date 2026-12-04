@@ -54,7 +54,7 @@ def main():
     (OUT/"sectors.json").write_text(json.dumps(records(sectors), allow_nan=False))
     radar = build_radar_payload(enriched, snap, history_days=90)
     (OUT/"radar.json").write_text(json.dumps(radar, allow_nan=False))
-    setup_radar = build_setup_radar(enriched, snap, min_adr_pct=3.0)
+    # Publish the all-NSE EMA/ADR/RS/tight-base shortlist for the static dashboard.\n    setup_radar = build_setup_radar(enriched, snap, min_adr_pct=3.0)
     (OUT/"setup_radar.json").write_text(json.dumps(setup_radar, allow_nan=False))
 
     # Daily market breadth history. High/low counts use today's intraday high/low
