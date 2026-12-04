@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6fb">
+<title>NSE Top 10 · EOD Stock Rankings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site/assets/top10.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">S</span><span>SECTOR DESK <small>INDIA · EOD RESEARCH</small></span></a>
+    <div class="top-actions"><span class="live-dot">END OF DAY</span><button id="refresh" class="button secondary">Refresh</button><button id="theme" class="button secondary">Dark mode</button></div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">DAILY STOCK SELECTION · NSE CASH MARKET</div><h1>Top 10 <span>Stocks</span></h1><p class="intro-copy">A rules-based shortlist ranked by trend, weekly structure, momentum, participation and extension.</p></div>
+      <div class="date-panel"><span>DATA THROUGH</span><strong id="asof">Loading…</strong><small id="universe">Building the eligible universe</small></div>
+    </section>
+    <section class="score-strip">
+      <div><span>MODEL</span><b>9 factors</b></div><div><span>MAX SCORE</span><b>90 points</b></div><div><span>TIMEFRAME</span><b>Daily + Weekly</b></div><div><span>RUN</span><b>After market close</b></div>
+    </section>
+    <div class="section-title"><div><div class="eyebrow">THE DAILY LEADERS</div><h2>Highest-conviction technical setups</h2></div><span class="count" id="count">—</span></div>
+    <div id="status" class="status">Loading latest EOD rankings…</div>
+    <section id="leaders" class="leaders" aria-live="polite"></section>
+    <section class="method">
+      <div><div class="eyebrow">HOW THE RANKING WORKS</div><h2>Nine factors. One score.</h2><p>Each factor is scored from 0 to 10. The total is out of 90 and stocks are sorted from highest to lowest.</p></div>
+      <div class="factor-key">
+        <span>01 · Stage analysis</span><span>02 · Dow Theory (completed weekly candles)</span><span>03 · Time-frame alignment</span><span>04 · Momentum</span><span>05 · Outperformance</span><span>06 · Institutional candle proxy</span><span>07 · Price contraction</span><span>08 · Short-term extension</span><span>09 · Long-term extension</span>
+      </div>
+    </section>
+    <p class="disclaimer">Research aid, not a buy/sell recommendation. “Institutional candle” is a price/volume/delivery proxy, not proof of institutional activity. Stage analysis and Dow structure are systematic approximations. The eligible universe excludes stocks below ₹1 crore traded value on the latest session and names without relative-strength history. Scores are calculated from available NSE Bhavcopy history; no intraday data is used.</p>
+  </main>
+  <footer><span>SECTOR DESK · INDIA</span><span id="generated">EOD model</span></footer>
+</div>
+<script src="site/assets/top10.js" defer></script>
+</body></html>
