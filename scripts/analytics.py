@@ -170,16 +170,21 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
         if sector == "Unclassified": continue
         price, traded, rs = (pd.to_numeric(pd.Series([r.get(k)]), errors="coerce").iloc[0] for k in ("close", "traded_value", "rs_rating"))
         if pd.isna(price) or price <= 0 or pd.isna(traded) or traded < 10_000_000 or pd.isna(rs): continue
-        ret20, ret60 = r.get("ret_20d"), r.get("ret_60d")
-        rv, near = r.get("rel_volume"), r.get("near_52w_high_pct")
+        def val(key, default=0.0):
+            value = pd.to_numeric(pd.Series([r.get(key)]), errors="coerce").iloc[0]
+            return float(value) if pd.notna(value) and np.isfinite(value) else default
+        ret20, ret60 = val("ret_20d"), val("ret_60d")
+        rv, near = val("rel_volume"), val("near_52w_high_pct", -100.0)
+        above50 = pd.notna(r.get("above_sma50")) and bool(r.get("above_sma50"))
+        above20 = pd.notna(r.get("above_sma20")) and bool(r.get("above_sma20"))
         score = (
             float(np.clip((float(rs)-1)/98*100,0,100))*.25
-            + float(np.clip(50+(float(ret20 or 0))/20*50,0,100))*.20
-            + float(np.clip(50+(float(ret60 or 0))/35*50,0,100))*.15
-            + (100 if r.get("above_sma50") is True else 0)*.15
-            + (100 if r.get("above_sma20") is True else 0)*.10
-            + float(np.clip(float(rv or 0)/1.5*100,0,100))*.10
-            + float(np.clip(100+float(near or -100)*3,0,100))*.05
+            + float(np.clip(50+ret20/20*50,0,100))*.20
+            + float(np.clip(50+ret60/35*50,0,100))*.15
+            + (100 if above50 else 0)*.15
+            + (100 if above20 else 0)*.10
+            + float(np.clip(rv/1.5*100,0,100))*.10
+            + float(np.clip(100+near*3,0,100))*.05
         )
         stocks.append({
             "symbol": str(r["symbol"]), "company": str(r.get("COMPANY") or r["symbol"]),
@@ -189,8 +194,8 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
             "ret_20d": _round(ret20), "ret_60d": _round(ret60),
             "rs_rating": _round(rs), "rel_volume": _round(rv),
             "delivery_pct": _round(r.get("delivery_pct")),
-            "above_sma20": bool(r.get("above_sma20")) if pd.notna(r.get("above_sma20")) else None,
-            "above_sma50": bool(r.get("above_sma50")) if pd.notna(r.get("above_sma50")) else None,
+            "above_sma20": above20 if pd.notna(r.get("above_sma20")) else None,
+            "above_sma50": above50 if pd.notna(r.get("above_sma50")) else None,
             "near_52w_high_pct": _round(near), "breakout": bool(r.get("breakout_signal"))
         })
     stocks.sort(key=lambda r: (r["score"], r["rs_rating"] or 0), reverse=True)
