@@ -8,6 +8,7 @@ on:
     paths:
       - "scripts/build_sector_master.py"
       - "scripts/apply_fallback_classification.py"
+      - "data/backtest_classification_source.csv"
       - "scripts/analytics.py"
       - "scripts/ranking.py"
       - "scripts/volume_records.py"
@@ -74,7 +75,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git rm --cached --ignore-unmatch data/processed/enriched.csv
           rm -f data/processed/enriched.csv
-          git add data/processed/daily.csv data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv data/sector_classification_fallback.csv
+          git add data/processed/daily.csv data/dashboard data/nse_eq_universe.csv data/sector_map.csv data/nse_index_industry_sources.csv data/index_memberships.csv data/sector_classification_fallback.csv data/marketcap_buckets.csv
           git diff --cached --quiet || git commit -m "Update NSE Bhavcopy dashboard data"
           for attempt in 1 2 3 4 5; do
             git pull --rebase -X theirs origin main
