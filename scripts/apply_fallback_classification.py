@@ -16,6 +16,7 @@ from datetime import date
 from io import StringIO
 from pathlib import Path
 import sys
+import re
 import pandas as pd
 import requests
 
@@ -65,8 +66,22 @@ def main() -> int:
     ref["ticker"] = ref["ticker"].str.strip().str.upper()
     ref["market"] = ref["market"].str.strip().str.upper()
     ref["sector"] = ref["sector"].str.strip()
-    ref = ref[ref["market"].eq("NSE")].drop_duplicates("ticker", keep="last")
-    lookup = ref.set_index("ticker")["sector"].to_dict()
+    ref["name"] = ref["name"].str.strip()
+    nse_ref = ref[ref["market"].eq("NSE")].drop_duplicates("ticker", keep="last")
+    ticker_lookup = nse_ref.set_index("ticker")["sector"].to_dict()
+
+    def name_key(value: str) -> str:
+        value = str(value or "").lower().replace("&", " and ")
+        value = value.replace("limited", " ").replace("ltd", " ")
+        value = value.replace("company", " ").replace(" co ", " ")
+        return re.sub(r"[^a-z0-9]", "", value)
+
+    ref["name_key"] = ref["name"].map(name_key)
+    name_lookup = {}
+    for key, group in ref[ref["name_key"].ne("")].groupby("name_key"):
+        labels = sorted(set(group["sector"].dropna().astype(str)) - {""})
+        if len(labels) == 1:
+            name_lookup[key] = labels[0]
 
     blank = mapping["SECTOR"].str.strip().eq("")
     rows = []
@@ -74,7 +89,11 @@ def main() -> int:
     today = date.today().isoformat()
     for idx in mapping.index[blank]:
         symbol = mapping.at[idx, "SYMBOL"]
-        source_class = lookup.get(symbol, "")
+        source_class = ticker_lookup.get(symbol, "")
+        match_method = "NSE ticker match"
+        if not source_class:
+            source_class = name_lookup.get(name_key(mapping.at[idx, "COMPANY"]), "")
+            match_method = "company-name match across NSE/BSE reference"
         if source_class not in CROSSWALK:
             missing_source.append(symbol)
             continue
@@ -103,6 +122,7 @@ def main() -> int:
             "INDUSTRY": mapping.at[idx, "INDUSTRY"],
             "BASIC_INDUSTRY": "",
             "SOURCE": "Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata",
+            "MATCH_METHOD": match_method,
             "STATUS": "THIRD_PARTY_COARSE_REVIEW",
             "LAST_VERIFIED": today,
         })
@@ -116,7 +136,7 @@ def main() -> int:
 
     fallback = pd.DataFrame(rows, columns=[
         "SYMBOL","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY",
-        "SOURCE","STATUS","LAST_VERIFIED"
+        "SOURCE","MATCH_METHOD","STATUS","LAST_VERIFIED"
     ])
     fallback.to_csv(AUDIT, index=False)
     mapping.to_csv(MAP, index=False)
