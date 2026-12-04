@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-03",
-  "symbols": 2792,
-  "classified_symbols": 2792,
+  "as_of": "2026-12-04",
+  "symbols": 2787,
+  "classified_symbols": 2787,
   "unclassified_symbols": 0,
   "classification_coverage_pct": 100.0,
   "industry_coverage_pct": 100.0,
-  "industry_labelled_symbols": 2792,
+  "industry_labelled_symbols": 2787,
   "partial_nse_index_symbols": 0,
   "classification_conflicts": 0,
-  "sector_classified_latest": 2792,
-  "industry_classified_latest": 2792,
+  "sector_classified_latest": 2787,
+  "industry_classified_latest": 2787,
   "history_start": "2025-10-09",
-  "history_end": "2026-12-03",
-  "rows_added": 0,
+  "history_end": "2026-12-04",
+  "rows_added": 2787,
   "download_errors": [],
-  "last_updated_utc": "2026-12-03T19:13:14.822730+00:00"
+  "last_updated_utc": "2026-12-04T13:43:03.531939+00:00"
 }
