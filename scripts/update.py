@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from pathlib import Path
 import pandas as pd
 from pipeline import update_days, calendar_days, load_history
-from analytics import enrich, latest_snapshot, sector_table, make_backtest
+from analytics import enrich, latest_snapshot, sector_table, make_backtest, build_radar_payload
 from ranking import build_rankings
 from volume_records import build_volume_records
 
@@ -52,6 +52,8 @@ def main():
     stock = stock.replace({float("nan"):None})
     (OUT/"stocks.json").write_text(json.dumps(records(stock,stock_cols), allow_nan=False))
     (OUT/"sectors.json").write_text(json.dumps(records(sectors), allow_nan=False))
+    radar = build_radar_payload(enriched, snap, history_days=90)
+    (OUT/"radar.json").write_text(json.dumps(radar, allow_nan=False))
 
     # Daily market breadth history. High/low counts use today's intraday high/low
     # against the previous completed 20/120/252-session ranges.
