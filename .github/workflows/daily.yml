@@ -1,5 +1,6 @@
 
 name: Daily Bhavcopy Update
+# Re-run classification coverage validation on each classifier revision.
 
 on:
   push:
