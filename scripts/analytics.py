@@ -300,3 +300,101 @@ def make_backtest(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         "method": "20-session closing-high breakout + close above SMA50 + relative volume >= 1.5; next-session open entry; close exit after N sessions; no costs/slippage"
     }
     return trades, stats
+
+
+def build_setup_radar(history: pd.DataFrame, snapshot: pd.DataFrame, min_adr_pct: float = 3.0) -> dict:
+    """Rank liquid NSE EQ trend, tight-base, breakout and dry-pullback setups."""
+    if history.empty or snapshot.empty:
+        return {"as_of": None, "criteria": {"min_adr_pct": min_adr_pct}, "counts": {}, "stocks": []}
+    x = history.copy()
+    x["date"] = pd.to_datetime(x["date"], errors="coerce")
+    for col in ["open", "high", "low", "close", "volume", "traded_value"]:
+        x[col] = pd.to_numeric(x[col], errors="coerce")
+    x = x.dropna(subset=["date", "symbol", "high", "low", "close", "volume"])
+    x = x.sort_values(["symbol", "date"])
+    g = x.groupby("symbol", group_keys=False)
+    close = g["close"]
+    x["ema10"] = close.transform(lambda s: s.ewm(span=10, adjust=False, min_periods=10).mean())
+    x["ema20"] = close.transform(lambda s: s.ewm(span=20, adjust=False, min_periods=20).mean())
+    x["ema50"] = close.transform(lambda s: s.ewm(span=50, adjust=False, min_periods=50).mean())
+    x["ema50_20d_ago"] = g["ema50"].shift(20)
+    x["adr_pct20"] = (((x["high"] - x["low"]) / x["close"].replace(0, np.nan) * 100)
+                       .groupby(x["symbol"]).transform(lambda s: s.rolling(20, min_periods=15).mean()))
+    x["avg_vol20"] = g["volume"].transform(lambda s: s.rolling(20, min_periods=15).mean())
+    x["avg_vol5"] = g["volume"].transform(lambda s: s.rolling(5, min_periods=4).mean())
+    x["pullback_vol_ratio"] = x["avg_vol5"] / x["avg_vol20"].replace(0, np.nan)
+    x["base_high10"] = g["high"].transform(lambda s: s.shift(1).rolling(10, min_periods=8).max())
+    x["base_low10"] = g["low"].transform(lambda s: s.shift(1).rolling(10, min_periods=8).min())
+    x["base_width_pct"] = (x["base_high10"] / x["base_low10"] - 1) * 100
+    x["prior_high20"] = g["high"].transform(lambda s: s.shift(1).rolling(20, min_periods=20).max())
+    x["range_pct"] = (x["high"] - x["low"]) / x["close"].replace(0, np.nan) * 100
+    x["range5"] = x.groupby("symbol")["range_pct"].transform(lambda s: s.rolling(5, min_periods=4).mean())
+    x["range20"] = x.groupby("symbol")["range_pct"].transform(lambda s: s.rolling(20, min_periods=15).mean())
+    x["range_contraction"] = x["range5"] / x["range20"].replace(0, np.nan)
+    x["ret20"] = g["close"].pct_change(20) * 100
+    x["ret60"] = g["close"].pct_change(60) * 100
+    x["rs_rating"] = (x.groupby("date")["ret60"].rank(pct=True) * 98 + 1).round().clip(1, 99)
+    x["ema_stack"] = (x["close"] > x["ema10"]) & (x["ema10"] > x["ema20"]) & (x["ema20"] > x["ema50"])
+    x["linear_trend"] = x["ema_stack"] & (x["ema50"] > x["ema50_20d_ago"]) & (x["ret60"] > 0)
+    x["breakout"] = (x["close"] > x["prior_high20"]) & (x["volume"] >= 1.5 * x["avg_vol20"])
+    x["tight_base"] = (x["base_width_pct"] <= 8.0) & (x["range_contraction"] <= 0.80)
+    x["dry_pullback"] = (x["pullback_vol_ratio"] <= 0.80) & (x["close"] >= x["ema20"] * 0.97) & (x["close"] <= x["ema10"] * 1.03)
+    x["adr_ok"] = x["adr_pct20"] >= float(min_adr_pct)
+    # Use the latest common market date; ranking is relative across the full NSE EQ snapshot.
+    latest_date = x["date"].max()
+    latest = x[x["date"].eq(latest_date)].copy()
+    # Retain only symbols in the latest NSE EQ universe.
+    if "series" in snapshot.columns:
+        allowed = set(snapshot.loc[snapshot["series"].astype(str).str.upper().eq("EQ"), "symbol"].astype(str))
+        latest = latest[latest["symbol"].astype(str).isin(allowed)]
+    # Score component signals on a 0-100 scale; RS and ADR are percentile ranks.
+    latest["adr_score"] = latest["adr_pct20"].rank(pct=True) * 100
+    latest["tightness_score"] = (100 - latest["base_width_pct"].clip(0, 20) * 5).clip(0, 100)
+    latest["volume_score"] = (latest["avg_vol20"] / latest["avg_vol20"].quantile(0.95) * 100).clip(0, 100)
+    latest["setup_score"] = (
+        latest["rs_rating"].fillna(0) * 0.25 +
+        latest["adr_score"].fillna(0) * 0.10 +
+        latest["tightness_score"].fillna(0) * 0.15 +
+        latest["linear_trend"].astype(float) * 20 +
+        latest["breakout"].astype(float) * 15 +
+        latest["dry_pullback"].astype(float) * 15
+    ).clip(0, 100).round(1)
+    latest["setup_type"] = np.select(
+        [latest["breakout"], latest["dry_pullback"] & latest["tight_base"], latest["tight_base"] & latest["linear_trend"]],
+        ["Breakout", "Dry-volume pullback", "Tight-base near setup"],
+        default="Trend watch"
+    )
+    # Strict eligibility: minimum ADR, RS >= 80 and all three EMAs stacked.
+    eligible = latest[
+        latest["adr_ok"] & (latest["rs_rating"] >= 80) & latest["ema_stack"] &
+        (latest["ema50"] > latest["ema50_20d_ago"]) &
+        (latest["close"] > latest["ema50"])
+    ].copy()
+    eligible = eligible.sort_values(["setup_score", "rs_rating", "adr_pct20"], ascending=False)
+    cols = ["symbol", "close", "ret20", "ret60", "rs_rating", "adr_pct20",
+            "ema10", "ema20", "ema50", "avg_vol20", "pullback_vol_ratio",
+            "base_width_pct", "range_contraction", "breakout", "dry_pullback",
+            "tight_base", "linear_trend", "setup_type", "setup_score"]
+    eligible = eligible.replace({np.nan: None})
+    stocks = json.loads(eligible[cols].to_json(orient="records"))
+    counts = {
+        "nse_eq_snapshot": int(len(latest)),
+        "strict_candidates": int(len(stocks)),
+        "breakouts": int(eligible["breakout"].sum()),
+        "dry_volume_pullbacks": int(eligible["dry_pullback"].sum()),
+        "tight_bases": int(eligible["tight_base"].sum()),
+    }
+    return {
+        "as_of": latest_date.strftime("%Y-%m-%d"),
+        "criteria": {
+            "universe": "All NSE EQ stocks",
+            "minimum_adr_pct": float(min_adr_pct),
+            "minimum_rs_rating": 80,
+            "ema_condition": "Close > EMA10 > EMA20 > EMA50; EMA50 rising versus 20 sessions ago",
+            "breakout_volume": "At least 1.5x 20-session average volume through prior 20-session high",
+            "dry_pullback_volume": "5-session average volume <= 0.8x 20-session average",
+            "tight_base": "Prior 10-session high-low width <= 8%; 5-session range <= 0.8x 20-session range",
+        },
+        "counts": counts,
+        "stocks": stocks,
+    }
