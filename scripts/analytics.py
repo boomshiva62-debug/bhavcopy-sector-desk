@@ -167,7 +167,6 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
     stocks = []
     for _, r in snapshot.iterrows():
         sector = str(r.get("SECTOR") or "Unclassified")
-        if sector == "Unclassified": continue
         price, traded, rs = (pd.to_numeric(pd.Series([r.get(k)]), errors="coerce").iloc[0] for k in ("close", "traded_value", "rs_rating"))
         if pd.isna(price) or price <= 0 or pd.isna(traded) or traded < 10_000_000 or pd.isna(rs): continue
         def val(key, default=0.0):
