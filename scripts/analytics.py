@@ -368,7 +368,8 @@ def build_setup_radar(history: pd.DataFrame, snapshot: pd.DataFrame, min_adr_pct
     eligible = latest[
         latest["adr_ok"] & (latest["rs_rating"] >= 80) & latest["ema_stack"] &
         (latest["ema50"] > latest["ema50_20d_ago"]) &
-        (latest["close"] > latest["ema50"])
+        (latest["close"] > latest["ema50"]) &
+        (latest["breakout"] | latest["dry_pullback"] | latest["tight_base"])
     ].copy()
     eligible = eligible.sort_values(["setup_score", "rs_rating", "adr_pct20"], ascending=False)
     cols = ["symbol", "close", "ret20", "ret60", "rs_rating", "adr_pct20",
