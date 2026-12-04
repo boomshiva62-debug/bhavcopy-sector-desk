@@ -176,30 +176,42 @@ def main() -> int:
             "LAST_VERIFIED": today,
         })
 
-    # A symbol absent from the fallback is not silently dumped into Diversified.
-    # Fail the workflow so the remaining names can be researched and mapped.
+    # Keep uncovered names explicitly unresolved; never invent a Diversified label.
+    # This lets the EOD pipeline continue while the audit exposes remaining gaps.
+    unresolved_rows = []
+    for symbol in missing_source:
+        unresolved_rows.append({
+            "SYMBOL": symbol,
+            "COMPANY": mapping.loc[mapping["SYMBOL"].eq(symbol), "COMPANY"].iloc[0]
+                if mapping["SYMBOL"].eq(symbol).any() else "",
+            "MACRO_SECTOR": "",
+            "SECTOR": "",
+            "INDUSTRY": "",
+            "BASIC_INDUSTRY": "",
+            "SOURCE": "No supported match in available classification sources",
+            "MATCH_METHOD": "unmatched",
+            "STATUS": "UNCLASSIFIED_REQUIRES_REVIEW",
+            "LAST_VERIFIED": "",
+        })
     if missing_source:
-        print(f"Fallback reference does not cover {len(missing_source)} NSE symbols:", file=sys.stderr)
+        print(f"Unclassified symbols retained for review: {len(missing_source):,}", file=sys.stderr)
         print(", ".join(missing_source[:250]), file=sys.stderr)
-        raise RuntimeError("Classification incomplete: add reviewed mappings for missing symbols.")
 
-    fallback = pd.DataFrame(rows, columns=[
+    fallback = pd.DataFrame(rows + unresolved_rows, columns=[
         "SYMBOL","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY",
         "SOURCE","MATCH_METHOD","STATUS","LAST_VERIFIED"
     ])
     fallback.to_csv(AUDIT, index=False)
     mapping.to_csv(MAP, index=False)
 
-    # Hard invariant: every active EQ security has a broad sector assignment.
     expected = set(universe["SYMBOL"].dropna().astype(str).str.strip().str.upper()) - {""}
     actual = mapping.set_index("SYMBOL")["SECTOR"].to_dict()
     unresolved = sorted(s for s in expected if not str(actual.get(s, "")).strip())
-    if unresolved:
-        raise RuntimeError(f"{len(unresolved)} universe symbols still lack a sector: {', '.join(unresolved[:100])}")
-    print(f"Sector coverage: {len(expected):,}/{len(expected):,} NSE EQ symbols")
+    classified = len(expected) - len(unresolved)
+    print(f"Broad-sector coverage: {classified:,}/{len(expected):,} NSE EQ symbols")
+    print(f"Unclassified NSE EQ symbols: {len(unresolved):,} (listed in {AUDIT.name})")
     print(f"Official/index-source rows retained: {(mapping['VERIFICATION_STATUS'].str.startswith('NSE_')).sum():,}")
-    print(f"Broad fallback rows: {len(fallback):,} (review flagged)")
-    print("No NSE EQ symbol left without a broad sector.")
+    print(f"Fallback audit rows: {len(fallback):,}; unresolved rows are not assigned a guessed sector.")
     return 0
 
 if __name__ == "__main__":
