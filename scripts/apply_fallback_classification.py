@@ -81,20 +81,26 @@ def main() -> int:
         macro, sector = CROSSWALK[source_class]
         mapping.at[idx, "MACRO_SECTOR"] = macro
         mapping.at[idx, "SECTOR"] = sector
-        mapping.at[idx, "INDUSTRY"] = source_class
+        existing_industry = str(mapping.at[idx, "INDUSTRY"] or "").strip()
+        if not existing_industry:
+            mapping.at[idx, "INDUSTRY"] = source_class
         mapping.at[idx, "BASIC_INDUSTRY"] = ""
         mapping.at[idx, "CLASSIFICATION_SOURCE"] = (
-            "Third-party broad business class; CC0 Hugging Face "
-            "kjhq/India-Stock-Symbols-and-Metadata (not official NSE taxonomy)"
+            ("NSE constituent industry label retained; " if existing_industry else "")
+            + "broad sector crosswalk from CC0 Hugging Face "
+            "kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy)"
         )
-        mapping.at[idx, "VERIFICATION_STATUS"] = "THIRD_PARTY_COARSE_REVIEW"
+        mapping.at[idx, "VERIFICATION_STATUS"] = (
+            "NSE_INDUSTRY_PLUS_THIRD_PARTY_SECTOR_REVIEW"
+            if existing_industry else "THIRD_PARTY_COARSE_REVIEW"
+        )
         mapping.at[idx, "LAST_VERIFIED"] = today
         rows.append({
             "SYMBOL": symbol,
             "COMPANY": mapping.at[idx, "COMPANY"],
             "MACRO_SECTOR": macro,
             "SECTOR": sector,
-            "INDUSTRY": source_class,
+            "INDUSTRY": mapping.at[idx, "INDUSTRY"],
             "BASIC_INDUSTRY": "",
             "SOURCE": "Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata",
             "STATUS": "THIRD_PARTY_COARSE_REVIEW",
