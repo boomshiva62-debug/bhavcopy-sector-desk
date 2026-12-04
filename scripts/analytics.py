@@ -84,6 +84,154 @@ def sector_table(snapshot: pd.DataFrame) -> pd.DataFrame:
     result["advancing"] *= 100
     return result.sort_values("strength_score", ascending=False)
 
+
+# Cross-sector thematic baskets are explicit, editable proxies. They are not
+# official NSE classifications; membership is inherited from the reviewed sector map.
+THEME_SECTOR_MAP = {
+    "Power & Grid Capex": ["Power", "Utilities", "Capital Goods", "Construction", "Construction Materials"],
+    "Financials & Credit": ["Financial Services", "Financials"],
+    "Consumer Demand": ["Fast Moving Consumer Goods", "Consumer Staples", "Consumer Discretionary", "Consumer Durables", "Consumer Services"],
+    "Digital & Connectivity": ["Information Technology", "Telecommunication", "Media, Entertainment & Publication"],
+    "Healthcare": ["Healthcare"],
+    "Manufacturing & Industrials": ["Industrials", "Automobile and Auto Components", "Chemicals", "Metals & Mining"],
+    "Energy & Resources": ["Energy", "Oil, Gas & Consumable Fuels", "Materials", "Forest Materials"],
+    "Real Assets": ["Realty", "Construction", "Construction Materials"]
+}
+
+def _radar_group(frame: pd.DataFrame, name: str, kind: str) -> dict | None:
+    x = frame.copy()
+    if x.empty:
+        return None
+    x = x[x["ret_1d"].notna() | x["ret_5d"].notna() | x["ret_20d"].notna()]
+    if len(x) < 3:
+        return None
+    def mean(col):
+        s = pd.to_numeric(x[col], errors="coerce").replace([np.inf, -np.inf], np.nan).dropna()
+        return float(s.clip(-30, 30).mean()) if len(s) else None
+    def breadth(col):
+        s = x[col].dropna()
+        return float(s.mean() * 100) if len(s) else None
+    above20, above50 = breadth("above_sma20"), breadth("above_sma50")
+    advancing = breadth("ret_1d") if False else (float((x["ret_1d"].dropna() > 0).mean() * 100) if x["ret_1d"].notna().any() else None)
+    avg5, avg20, avg60 = mean("ret_5d"), mean("ret_20d"), mean("ret_60d")
+    # Convert returns into bounded momentum components; breadth is the anchor.
+    def momentum(v, scale):
+        return float(np.clip(50 + (v or 0) / scale * 50, 0, 100)) if v is not None else 50.0
+    rv = pd.to_numeric(x["rel_volume"], errors="coerce").replace([np.inf, -np.inf], np.nan).dropna()
+    relvol = float(rv.clip(0, 3).mean()) if len(rv) else None
+    components = [
+        (momentum(avg20, 12), .28), (momentum(avg5, 7), .12),
+        (momentum(avg60, 25), .10), (above50 if above50 is not None else 50, .20),
+        (above20 if above20 is not None else 50, .10),
+        (advancing if advancing is not None else 50, .12),
+        (min(100, relvol / 1.5 * 100) if relvol is not None else 50, .08)
+    ]
+    score = round(sum(v*w for v,w in components), 1)
+    return {
+        "name": name, "kind": kind, "stocks": int(x["symbol"].nunique()),
+        "avg_1d": round(mean("ret_1d"), 2) if mean("ret_1d") is not None else None,
+        "avg_5d": round(avg5, 2) if avg5 is not None else None,
+        "avg_20d": round(avg20, 2) if avg20 is not None else None,
+        "avg_60d": round(avg60, 2) if avg60 is not None else None,
+        "above_20dma": round(above20, 1) if above20 is not None else None,
+        "above_50dma": round(above50, 1) if above50 is not None else None,
+        "advancing": round(advancing, 1) if advancing is not None else None,
+        "rel_volume": round(relvol, 2) if relvol is not None else None,
+        "score": score
+    }
+
+def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_days: int = 90) -> dict:
+    """Build sector, sector-basket theme, stock radars and 90-session rank history."""
+    if snapshot.empty:
+        return {"sectors": [], "themes": [], "stocks": [], "history": [], "method": "Insufficient data"}
+    classified = snapshot[snapshot["SECTOR"].notna() & snapshot["SECTOR"].ne("Unclassified")].copy()
+    sector_rows = []
+    for name, group in classified.groupby("SECTOR"):
+        row = _radar_group(group, name, "sector")
+        if row: sector_rows.append(row)
+    sector_rows.sort(key=lambda r: r["score"], reverse=True)
+    for i, row in enumerate(sector_rows, 1): row["rank"] = i
+
+    theme_rows = []
+    for theme, members in THEME_SECTOR_MAP.items():
+        group = classified[classified["SECTOR"].isin(members)]
+        row = _radar_group(group, theme, "theme")
+        if row:
+            row["member_sectors"] = members
+            theme_rows.append(row)
+    theme_rows.sort(key=lambda r: r["score"], reverse=True)
+    for i, row in enumerate(theme_rows, 1): row["rank"] = i
+
+    # Stock radar is liquidity-gated and combines relative strength, momentum,
+    # trend participation, volume confirmation and proximity to the 52-week high.
+    stocks = []
+    for _, r in snapshot.iterrows():
+        sector = str(r.get("SECTOR") or "Unclassified")
+        if sector == "Unclassified": continue
+        price, traded, rs = (pd.to_numeric(pd.Series([r.get(k)]), errors="coerce").iloc[0] for k in ("close", "traded_value", "rs_rating"))
+        if pd.isna(price) or price <= 0 or pd.isna(traded) or traded < 10_000_000 or pd.isna(rs): continue
+        ret20, ret60 = r.get("ret_20d"), r.get("ret_60d")
+        rv, near = r.get("rel_volume"), r.get("near_52w_high_pct")
+        score = (
+            float(np.clip((float(rs)-1)/98*100,0,100))*.25
+            + float(np.clip(50+(float(ret20 or 0))/20*50,0,100))*.20
+            + float(np.clip(50+(float(ret60 or 0))/35*50,0,100))*.15
+            + (100 if r.get("above_sma50") is True else 0)*.15
+            + (100 if r.get("above_sma20") is True else 0)*.10
+            + float(np.clip(float(rv or 0)/1.5*100,0,100))*.10
+            + float(np.clip(100+float(near or -100)*3,0,100))*.05
+        )
+        stocks.append({
+            "symbol": str(r["symbol"]), "company": str(r.get("COMPANY") or r["symbol"]),
+            "sector": sector, "industry": str(r.get("INDUSTRY") or "Unclassified"),
+            "close": round(float(price),2), "score": round(score,1),
+            "ret_1d": _round(r.get("ret_1d")), "ret_5d": _round(r.get("ret_5d")),
+            "ret_20d": _round(ret20), "ret_60d": _round(ret60),
+            "rs_rating": _round(rs), "rel_volume": _round(rv),
+            "delivery_pct": _round(r.get("delivery_pct")),
+            "above_sma20": bool(r.get("above_sma20")) if pd.notna(r.get("above_sma20")) else None,
+            "above_sma50": bool(r.get("above_sma50")) if pd.notna(r.get("above_sma50")) else None,
+            "near_52w_high_pct": _round(near), "breakout": bool(r.get("breakout_signal"))
+        })
+    stocks.sort(key=lambda r: (r["score"], r["rs_rating"] or 0), reverse=True)
+    for i, row in enumerate(stocks, 1): row["rank"] = i
+
+    hist = enriched.copy()
+    hist["date"] = pd.to_datetime(hist["date"])
+    dates = sorted(hist["date"].dropna().unique())[-history_days:]
+    history = []
+    for day in dates:
+        frame = hist[hist["date"].eq(day)]
+        c = frame[frame["SECTOR"].notna() & frame["SECTOR"].ne("Unclassified")]
+        sr = []
+        for name, group in c.groupby("SECTOR"):
+            row = _radar_group(group, name, "sector")
+            if row: sr.append(row)
+        sr.sort(key=lambda r:r["score"], reverse=True)
+        tr = []
+        for theme, members in THEME_SECTOR_MAP.items():
+            group = c[c["SECTOR"].isin(members)]
+            row = _radar_group(group, theme, "theme")
+            if row: tr.append(row)
+        tr.sort(key=lambda r:r["score"], reverse=True)
+        history.append({
+            "date": pd.Timestamp(day).strftime("%Y-%m-%d"),
+            "sectors": [{"name":r["name"],"rank":i+1,"score":r["score"]} for i,r in enumerate(sr)],
+            "themes": [{"name":r["name"],"rank":i+1,"score":r["score"]} for i,r in enumerate(tr)]
+        })
+    return {
+        "as_of": str(pd.Timestamp(snapshot["date"].iloc[0]).date()),
+        "sectors": sector_rows, "themes": theme_rows, "stocks": stocks[:100],
+        "history": history,
+        "classification": {
+            "universe": int(snapshot["symbol"].nunique()),
+            "classified": int(classified["symbol"].nunique()),
+            "unclassified": int(snapshot["symbol"].nunique()-classified["symbol"].nunique()),
+            "coverage_pct": round(classified["symbol"].nunique()/max(1,snapshot["symbol"].nunique())*100,1)
+        },
+        "method": "Sector scores combine 5/20/60-session momentum, 20/50-DMA breadth, advance participation and relative volume. Themes are overlapping, explicitly defined baskets of mapped sectors. Stock scores combine 60-session relative strength, 20/60-session momentum, trend, relative volume and 52-week proximity. Liquidity gate: ₹1 crore traded value."
+    }
+
 def make_backtest(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     x = df.sort_values(["symbol","date"]).copy()
     # Entry is next session open, returns measured at close after N sessions.
