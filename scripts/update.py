@@ -221,8 +221,8 @@ def main():
     sector_map["SECTOR"] = sector_map["SECTOR"].astype(str).str.strip()
     sector_map["INDUSTRY"] = sector_map["INDUSTRY"].astype(str).str.strip()
     sector_map["VERIFICATION_STATUS"] = sector_map["VERIFICATION_STATUS"].astype(str).str.strip()
-    classified_symbols = int(snap["SECTOR"].fillna("").astype(str).str.strip().ne("").sum()) if "SECTOR" in snap else 0
-    industry_symbols = int(snap["INDUSTRY"].fillna("").astype(str).str.strip().ne("").sum()) if "INDUSTRY" in snap else 0
+    classified_symbols = int(snap["SECTOR"].fillna("").astype(str).str.strip().ne("").sum() - snap["SECTOR"].fillna("").astype(str).str.strip().eq("Unclassified").sum()) if "SECTOR" in snap else 0
+    industry_symbols = int(snap["INDUSTRY"].fillna("").astype(str).str.strip().ne("").sum() - snap["INDUSTRY"].fillna("").astype(str).str.strip().eq("Unclassified").sum()) if "INDUSTRY" in snap else 0
     total_symbols = int(snap["symbol"].nunique()) if not snap.empty else 0
     partial_symbols = int(sector_map["VERIFICATION_STATUS"].eq("NSE_INDEX_INDUSTRY_PARTIAL").sum())
     conflict_symbols = int(sector_map["VERIFICATION_STATUS"].eq("SOURCE_CONFLICT_REVIEW").sum())
