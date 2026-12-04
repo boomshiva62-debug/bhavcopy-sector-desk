@@ -22,6 +22,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP = ROOT / "data/sector_map.csv"
+USER_SOURCE = ROOT / "data/backtest_classification_source.csv"
+CAP_BUCKETS = ROOT / "data/marketcap_buckets.csv"
 UNIVERSE = ROOT / "data/nse_eq_universe.csv"
 AUDIT = ROOT / "data/sector_classification_fallback.csv"
 URL = "https://huggingface.co/datasets/kjhq/India-Stock-Symbols-and-Metadata/resolve/main/india.csv"
