@@ -1,6 +1,6 @@
-# Bhavcopy Sector Desk
+# Market Intelligence
 
-A GitHub Pages EOD market dashboard powered by NSE cash-market Bhavcopy files.
+An Indian equities end-of-day (EOD) market intelligence dashboard, hosted on GitHub Pages and powered by NSE cash-market Bhavcopy files.
 
 ## What it does
 - Downloads NSE CM UDiFF Bhavcopy (OHLC, volume, ISIN) and the full security Bhavcopy (delivery quantity / delivery % where published).
@@ -19,8 +19,8 @@ A GitHub Pages EOD market dashboard powered by NSE cash-market Bhavcopy files.
 5. In **Settings → Secrets and variables → Actions → Variables**, optionally set:
    - `HISTORY_DAYS`: backfill horizon, default `420`
    - `MAX_BACKFILL_DAYS_PER_RUN`: maximum calendar days processed per run, default `20`
-6. Run **Actions → Daily Bhavcopy Update → Run workflow** once. The first run backfills the configured history in batches. Re-run until `data/processed/daily.csv` contains the desired period.
-7. Open the GitHub Pages URL.
+6. Run **Actions → Market Intelligence · Daily EOD Update → Run workflow** once. The first run backfills the configured history in batches. Re-run until `data/processed/daily.csv` contains the desired period.
+7. Open the GitHub Pages URL for **Market Intelligence**.
 
 ## Data source / file formats
 The downloader uses NSE archive paths:
