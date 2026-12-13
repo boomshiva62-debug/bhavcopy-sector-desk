@@ -4,7 +4,7 @@ from datetime import date, timedelta
 from pathlib import Path
 import pandas as pd
 from pipeline import update_days, calendar_days, load_history
-from analytics import enrich, latest_snapshot, sector_table, make_backtest, build_radar_payload, build_setup_radar
+from analytics import enrich, latest_snapshot, sector_table, make_backtest, build_radar_payload, build_setup_radar, build_industry_leadership
 from ranking import build_rankings
 from volume_records import build_volume_records
 
@@ -56,6 +56,8 @@ def main():
     (OUT/"radar.json").write_text(json.dumps(radar, allow_nan=False))
     # Publish the all-NSE EMA/ADR/RS/tight-base shortlist for the static dashboard.\n    setup_radar = build_setup_radar(enriched, snap, min_adr_pct=3.0)
     (OUT/"setup_radar.json").write_text(json.dumps(setup_radar, allow_nan=False))
+    industry_leadership = build_industry_leadership(enriched, snap, comparison_sessions=21)
+    (OUT/"industry_leadership.json").write_text(json.dumps(industry_leadership, allow_nan=False))
 
     # Daily market breadth history. High/low counts use today's intraday high/low
     # against the previous completed 20/120/252-session ranges.
