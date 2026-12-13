@@ -283,6 +283,7 @@ HEGAM,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 HERITGFOOD,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
 HEROMOTOCO,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 HEXT,Information Technology,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
+HFCL,Telecommunication,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 HGINFRA,Construction,Nifty Microcap 250; Nifty Total Market,False
 HINDALCO,Metals & Mining,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
 HINDCOPPER,Metals & Mining,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
@@ -605,7 +606,6 @@ SHRIPISTON,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty T
 SHRIRAMFIN,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
 SHYAMMETL,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 SIEMENS,Capital Goods,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
-SIGMAADV,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
 SIGNATURE,Realty,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 SJS,Automobile and Auto Components,Nifty Microcap 250; Nifty Total Market,False
 SJVN,Power,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False

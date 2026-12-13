@@ -352,6 +352,7 @@ GESHIP,Small cap,ind_niftysmallcap250list.csv
 GMDCLTD,Small cap,ind_niftysmallcap250list.csv
 HBLENGINE,Small cap,ind_niftysmallcap250list.csv
 HEGAM,Small cap,ind_niftysmallcap250list.csv
+HFCL,Small cap,ind_niftysmallcap250list.csv
 HSCL,Small cap,ind_niftysmallcap250list.csv
 HOMEFIRST,Small cap,ind_niftysmallcap250list.csv
 HONASA,Small cap,ind_niftysmallcap250list.csv
@@ -671,7 +672,6 @@ SJS,Micro cap,ind_niftymicrocap250_list.csv
 SBFC,Micro cap,ind_niftymicrocap250_list.csv
 SEDEMAC,Micro cap,ind_niftymicrocap250_list.csv
 SGMART,Micro cap,ind_niftymicrocap250_list.csv
-SIGMAADV,Micro cap,ind_niftymicrocap250_list.csv
 SKYGOLD,Micro cap,ind_niftymicrocap250_list.csv
 SMLMAH,Micro cap,ind_niftymicrocap250_list.csv
 LOTUSDEV,Micro cap,ind_niftymicrocap250_list.csv

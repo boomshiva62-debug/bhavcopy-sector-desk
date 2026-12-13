@@ -7,7 +7,6 @@ SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,CLASSIFICATION_SOURCE
 3PLAND,3P Land Holdings Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 5PAISA,5Paisa Capital Limited,Financial Services,Financials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,16-07-2026
 63MOONS,63 moons technologies limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,05-11-2026
-A2ZINFRA,A2Z Infra Engineering Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 AAATECH,AAA Technologies Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 AADHARHFC,Aadhar Housing Finance Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 AAKASH,Aakash Exploration Services Limited,Energy,Energy,Energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -159,7 +158,6 @@ APOLSINHOT,Apollo Sindoori Hotels Limited,Consumer Discretionary,Consumer Servic
 APOORVA,Apoorva Leasing Finance and Investment Company Limited,,,,,,UNCLASSIFIED,
 APTECHT,Aptech Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,10-07-2026
 APTUS,Aptus Value Housing Finance India Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
-AQYLON,Aqylon Nexus Limited,,,,,,UNCLASSIFIED,
 ARCHIDPLY,Archidply Industries Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ARCHIES,Archies Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ARCIL,Asset Reconstruction Company (India) Limited,,,,,,UNCLASSIFIED,
@@ -262,6 +260,7 @@ BAJAJHFL,Bajaj Housing Finance Limited,Financial Services,Financial Services,,,N
 BAJAJHIND,Bajaj Hindusthan Sugar Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-09-2026
 BAJAJHLDNG,Bajaj Holdings & Investment Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 BAJAJINDEF,Indef Manufacturing Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+BAJAJNIV,Bajaj Nivesh Limited,,,,,,UNCLASSIFIED,
 BAJAJST,Bajaj Steel Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BAJEL,Bajel Projects Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-07-2026
 BAJFINANCE,Bajaj Finance Limited,,Financials,NBFC,,,,
@@ -355,7 +354,6 @@ BLUESTONE,BlueStone Jewellery and Lifestyle Limited,Consumer Discretionary,Consu
 BLUSPRING,Bluspring Enterprises Limited,Diversified,Miscellaneous,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,23-11-2026
 BMWVENTLTD,BMW Ventures Limited,Services,Services,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,19-10-2026
 BNAGROCHEM,BN Agrochem Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-BNALTD,B & A Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BOHRAIND,Bohra Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BOMDYEING,Bombay Dyeing & Mfg Company Limited,Consumer Discretionary,Textiles,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,24-06-2026
 BONDADA,Bondada Engineering Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -388,6 +386,7 @@ BUILDPRO,Shankara Buildpro Limited,,,,,,UNCLASSIFIED,
 BUTTERFLY,Butterfly Gandhimathi Appliances Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,17-07-2026
 BVCL,Barak Valley Cements Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BYKE,The Byke Hospitality Ltd,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+CALSOFT,California Software Company Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 CAMLINFINE,Camlin Fine Sciences Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 CAMPUS,Campus Activewear Limited,Consumer Discretionary,Consumer Durables,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 CAMS,Computer Age Management Services Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -486,7 +485,6 @@ CRAVATEX,Cravatex Limited,Consumer Discretionary,Retail,Retail trade,,broad sect
 CREATIVEYE,Creative Eye Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 CREDITACC,CREDITACCESS GRAMEEN LIMITED,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 CREST,Crest Ventures Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-CRESTO,CRESTO TECHNO LIMITED,,,,,,UNCLASSIFIED,
 CRISIL,Crisil Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 CRIZAC,Crizac Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 CROMPTON,Crompton Greaves Consumer Electricals Limited,Consumer Discretionary,Consumer Durables,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -504,6 +502,7 @@ CYBERTECH,Cybertech Systems And Software Limited,Information Technology,Informat
 CYIENT,Cyient Limited,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 CYIENTDLM,Cyient DLM Limited,Industrials,Aerospace & Defence,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,22-10-2026
 DABUR,Dabur India Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+DAICHI,Dai-Ichi Karkaria Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 DALBHARAT,Dalmia Bharat Limited,Commodities,Construction Materials,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 DALMIASUG,Dalmia Bharat Sugar and Industries Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 DAMCAPITAL,Dam Capital Advisors Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -576,7 +575,6 @@ DNAMEDIA,Diligent Media Corporation Limited,Consumer Discretionary,Consumer Serv
 DODLA,Dodla Dairy Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DOLATALGO,Dolat Algotech Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DOLLAR,Dollar Industries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-DOLLEX,Dollex Agrotech Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DOLPHIN,Dolphin Offshore Enterprises (India) Limited,Energy,Energy,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-10-2026
 DOMS,DOMS Industries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 DONEAR,Donear Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -638,6 +636,7 @@ EMPIND,Empire Industries Limited,,,,,,UNCLASSIFIED,
 EMPOWER,Empower India Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 EMSLIMITED,EMS Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-09-2026
 EMUDHRA,eMudhra Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-10-2026
+ENCUBE,Encube Ethicals Limited,,,,,,UNCLASSIFIED,
 ENDURANCE,Endurance Technologies Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 ENERGYDEV,Energy Development Company Limited,Utilities,Power & Utilities,Utilities,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ENGINERSIN,Engineers India Limited,Industrials,Construction,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -798,7 +797,6 @@ GOLDTECH,AION-TECH SOLUTIONS LIMITED,Information Technology,Information Technolo
 GOODLUCK,Goodluck India Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,29-09-2026
 GOODYEAR,Goodyear India Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 GOPAL,Gopal Snacks Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,11-05-2026
-GOYALALUM,Goyal Aluminiums Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 GPIL,Godawari Power And Ispat limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 GPPL,Gujarat Pipavav Port Limited,Services,Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 GPTHEALTH,GPT Healthcare Limited,Healthcare,Healthcare,Health services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -835,15 +833,14 @@ GUJAPOLLO,Gujarat Apollo Industries Limited,Industrials,Capital Goods & Manufact
 GUJENERGY,GUJARAT ENERGY LIMITED,Energy,Energy,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,07-05-2026
 GUJTHEM,Gujarat Themis Biosyn Limited,Healthcare,Healthcare,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-09-2026
 GULFOILLUB,Gulf Oil Lubricants India Limited,Energy,Energy,Energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+GULFPETRO,GP Petroleums Limited,Energy,Energy,Energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 GULPOLY,Gulshan Polyols Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 GVPIL,GE Power India Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-08-2026
 GVPTECH,GVP Infotech Limited,Services,Commercial Services,Commercial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 GVT&D,GE Vernova T&D India Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 GYFTR,Gyftr Limited,,,,,,UNCLASSIFIED,
 HAL,Hindustan Aeronautics Limited,,Industrials,Aerospace & Defence,,,,
-HALDER,Halder Venture Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HALDYNGL,Haldyn Glass Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-HALEOSLABS,HALEOS LABS LIMITED,,,,,,UNCLASSIFIED,
 HAPPSTMNDS,Happiest Minds Technologies Limited,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HAPPYFORGE,Happy Forgings Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HARIOMPIPE,Hariom Pipe Industries Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-07-2026
@@ -872,6 +869,7 @@ HEADSUP,Heads UP Ventures Limited,Consumer Discretionary,Retail,Retail trade,,br
 HEALTHX,Health X Platform Limited,,,,,,UNCLASSIFIED,
 HECPROJECT,HEC Infra Projects Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HEGAM,HEG Advanced Materials Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+HEGRAPHITE,HEG Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 HEIDELBERG,HeidelbergCement India Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HEMIPROP,Hemisphere Properties India Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-05-2026
 HERANBA,Heranba Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -882,6 +880,7 @@ HESTERBIO,Hester Biosciences Limited,Healthcare,Healthcare,,,User-provided dated
 HEXAGON,Hexagon Nutrition Limited,,,,,,UNCLASSIFIED,
 HEXATRADEX,Hexa Tradex Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HEXT,Hexaware Technologies Limited,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+HFCL,HFCL Limited,Telecommunication,Telecommunication,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-13
 HGINFRA,H.G. Infra Engineering Limited,Industrials,Construction,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HGM,HandsOn Global Management (HGM) Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HGS,Hinduja Global Solutions Limited,Services,Commercial Services,Commercial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -896,7 +895,6 @@ HINDCOPPER,Hindustan Copper Limited,Commodities,Metals & Mining,,,NSE index cons
 HINDOILEXP,Hindustan Oil Exploration Company Limited,Energy,Energy,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 HINDPETRO,Hindustan Petroleum Corporation Limited,Energy,"Oil, Gas & Consumable Fuels",,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HINDUNILVR,Hindustan Unilever Limited,,Consumer Staples,FMCG,,,,
-HINDWAREAP,Hindware Home Innovation Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HINDZINC,Hindustan Zinc Limited,Commodities,Metals & Mining,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HIRECT,Hirect Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,20-08-2026
 HISARMETAL,Hisar Metal Industries Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -1002,6 +1000,7 @@ INOXINDIA,INOX India Limited,Industrials,Capital Goods,,,NSE index constituent l
 INOXWIND,Inox Wind Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 INSECTICID,Insecticides (India) Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 INSPIRISYS,Inspirisys Solutions Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+INTEGRIS,Integris Medtech Limited,,,,,,UNCLASSIFIED,
 INTELLECT,Intellect Design Arena Limited,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 INTENTECH,Intense Technologies Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 INTERARCH,Interarch Building Solutions Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,07-05-2026
@@ -1108,6 +1107,7 @@ KAJARIACER,Kajaria Ceramics Limited,Consumer Discretionary,Consumer Durables,,,N
 KAKATCEM,Kakatiya Cement Sugar & Industries Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KALAMANDIR,Sai Silks (Kalamandir) Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 KALPATARU,Kalpataru Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,12-05-2026
+KALYANIFRG,Kalyani Forge Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 KALYANKJIL,Kalyan Jewellers India Limited,Consumer Discretionary,Consumer Durables,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 KAMAHOLD,Kama Holdings Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KAMANWALA,Kamanwala Housing Construction Limited,,,,,,UNCLASSIFIED,
@@ -1164,7 +1164,6 @@ KKCL,Kewal Kiran Clothing Limited,Fast Moving Consumer Goods,Fast Moving Consume
 KLBRENG-B,Kilburn Engineering Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KMCSHIL,K M C Speciality Hospitals (India) Limited,Healthcare,Healthcare,Health services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KMEW,Knowledge Marine & Engineering Works Limited,Services,Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
-KMSUGAR,K.M.Sugar Mills Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KNACK,Knack Packaging Limited,,,,,,UNCLASSIFIED,
 KNAGRI,KN Agri Resources Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 KNRCON,KNR Constructions Limited,Industrials,Construction,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1269,6 +1268,7 @@ LUMINO,Lumino Industries Limited,,,,,,UNCLASSIFIED,
 LUPIN,Lupin Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 LUXIND,Lux Industries Limited,Consumer Discretionary,Textiles,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,10-07-2026
 LXCHEM,Laxmi Organic Industries Limited,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+LYKALABS,Lyka Labs Limited,Healthcare,Healthcare,Health technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 M&M,Mahindra & Mahindra Limited,,Consumer Discretionary,Automobiles,,,,
 M&MFIN,Mahindra & Mahindra Financial Services Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 MAANALU,Maan Aluminium Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,05-05-2026
@@ -1287,7 +1287,6 @@ MAHEPC,Mahindra EPC Irrigation Limited,Industrials,Capital Goods & Manufacturing
 MAHESHWARI,Maheshwari Logistics Limited,Services,Transportation & Logistics,Transportation,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MAHLIFE,Mahindra Lifespace Developers Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MAHLOG,Mahindra Logistics Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,06-05-2026
-MAHSCOOTER,Maharashtra Scooters Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MAHSEAMLES,Maharashtra Seamless Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,10-09-2026
 MAITHANALL,Maithan Alloys Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MAJESAUT,Majestic Auto Limited,Services,Commercial Services,Commercial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -1374,7 +1373,6 @@ MITTAL,Mittal Life Style Limited,Industrials,Manufacturing & Process Industries,
 MKEXIM,M.K. Exim (India) Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MKJEWELS,M. K. Sons Fine Jewels Limited,,,,,,UNCLASSIFIED,
 MKPL,M K Proteins Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-MLKFOOD,Milkfood Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MMFL,MM Forgings Limited,Industrials,"Castings, Forgings & Fasteners",,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 MMP,MMP Industries Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,11-11-2026
 MMTC,MMTC Limited,Services,Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1458,7 +1456,6 @@ NDLVENTURE,NDL Ventures Limited,Consumer Discretionary,Consumer Services,Consume
 NDRAUTO,Ndr Auto Components Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-07-2026
 NDTV,New Delhi Television Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NEAGI,Neelamalai Agro Industries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-NECCLTD,North Eastern Carrying Corporation Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 NECLIFE,Nectar Lifesciences Limited,Healthcare,Healthcare,Health technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NELCAST,Nelcast Limited,Industrials,"Castings, Forgings & Fasteners",,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 NELCO,NELCO Limited,Telecommunication,Telecom,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-09-2026
@@ -1487,9 +1484,9 @@ NILASPACES,Nila Spaces Limited,Consumer Discretionary,Consumer Durables,Consumer
 NILE,Nile Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NILKAMAL,Nilkamal Limited,Commodities,Plastic products,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,20-11-2026
 NIMBSPROJ,Nimbus Projects Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-NINSYS,NINtec Systems Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NIPPOBATRY,Indo-National Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NIRAJ,Niraj Cement Structurals Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+NIRAJISPAT,Niraj Ispat Industries Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 NIRLON,Nirlon Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 NITCO,Nitco Limited,Commodities,Building Materials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,16-07-2026
 NITINSPIN,Nitin Spinners Limited,Consumer Discretionary,Textiles,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-09-2026
@@ -1558,7 +1555,6 @@ ORIENTTECH,Orient Technologies Limited,Information Technology,Information Techno
 ORIRAIL,Oriental Rail Infrastructure Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ORISSAMINE,The Orissa Minerals Development Company Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,27-08-2026
 ORKLAINDIA,Orkla India Limited,,,,,,UNCLASSIFIED,
-ORTINGLOBE,ORTIN GLOBAL LIMITED,Healthcare,Healthcare,Health technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 OSWALAGRO,Oswal Agro Mills Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 OSWALGREEN,Oswal Greentech Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 OSWALPUMPS,Oswal Pumps Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1575,6 +1571,7 @@ PANAMAPET,Panama Petrochem Limited,Energy,Energy,,,User-provided dated backtest 
 PANCHMAHQ,Panchmahal Steel Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PANORAMA,Panorama Studios International Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PANSARI,Pansari Developers Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+PAR,Par Drugs And Chemicals Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 PARACABLES,Paramount Communications Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,12-11-2026
 PARADEEP,Paradeep Phosphates Limited,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 PARAGMILK,Parag Milk Foods Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
@@ -1699,6 +1696,7 @@ PVRINOX,PVR INOX Limited,Consumer Discretionary,"Media, Entertainment & Publicat
 PVSL,Popular Vehicles and Services Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PWL,Physicswallah Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 PYRAMID,Pyramid Technoplast Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+QMSMEDI,QMS Medical Allied Services Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 QPOWER,Quality Power Electrical Equipments Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 QUADFUTURE,Quadrant Future Tek Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,09-10-2026
 QUESS,Quess Corp Limited,Services,Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1712,6 +1710,7 @@ RADIOCITY,Music Broadcast Limited,Consumer Discretionary,Consumer Services,Consu
 RAILTEL,Railtel Corporation Of India Limited,Telecommunication,Telecommunication,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 RAIN,Rain Industries Limited,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 RAINBOW,Rainbow Childrens Medicare Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+RAJCC,Raj Consumer Care Limited,,,,,,UNCLASSIFIED,
 RAJMET,Rajnandini Metal Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 RAJOOENG,Rajoo Engineers Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 RAJPALAYAM,Rajapalayam Mills Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -1732,7 +1731,6 @@ RANEHOLDIN,Rane Holdings Limited,Financial Services,Financials,,,User-provided d
 RATEGAIN,Rategain Travel Technologies Limited,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 RATNAMANI,Ratnamani Metals & Tubes Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 RATNAVEER,Ratnaveer Precision Engineering Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
-RAYMOND,Raymond Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 RAYMONDLSL,Raymond Lifestyle Limited,Consumer Discretionary,Textiles,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 RAYMONDREL,Raymond Realty Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,02-12-2026
 RBA,Restaurant Brands Asia Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1773,9 +1771,9 @@ RKSWAMY,R K Swamy Limited,Services,Commercial Services,Commercial services,,broa
 RMC,RMC Switchgears Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 RMDRIP,R M Drip and Sprinklers Systems Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 RML,Rane (Madras) Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,06-10-2026
+RNBDENIMS,R&B Denims Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 ROHLTD,Royal Orchid Hotels Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ROLEXRINGS,Rolex Rings Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,25-11-2026
-ROML,Raj Oil Mills Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ROSSARI,Rossari Biotech Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ROSSELLIND,Rossell India Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ROSSTECH,Rossell Techsys Limited,Industrials,Aerospace & Defence,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
@@ -1830,7 +1828,6 @@ SAKAR,Sakar Healthcare Limited,Healthcare,Healthcare,,,User-provided dated backt
 SAKHTISUG,Sakthi Sugars Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SAKSOFT,Saksoft Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,24-07-2026
 SAKUMA,Sakuma Exports Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-SALASAR,Salasar Techno Engineering Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SALONA,Salona Cotspin Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SALSTEEL,S.A.L. Steel Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,03-12-2026
 SALZERELEC,Salzer Electronics Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,13-05-2026
@@ -1904,6 +1901,7 @@ SGMART,SG Mart Limited,Commodities,Metals & Mining,,,NSE index constituent label
 SGRL,Shree Ganesh Remedies Limited,Healthcare,Healthcare,Health technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SHADOWFAX,Shadowfax Technologies Limited,Services,Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SHAH,Shah Metacorp Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+SHAHALLOYS,Shah Alloys Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 SHAHINVEST,Shah Investor's Home Limited,,,,,,UNCLASSIFIED,
 SHAILY,Shaily Engineering Plastics Limited,Consumer Discretionary,Consumer Durables,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SHAKTIPUMP,Shakti Pumps (India) Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1959,7 +1957,6 @@ SIEMENS,Siemens Limited,,Industrials,Engineering,,,,
 SIGACHI,Sigachi Industries Limited,Healthcare,Healthcare,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,26-11-2026
 SIGIND,Signet Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SIGMA,Sigma Solve Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,26-08-2026
-SIGMAADV,SIGMA ADVANCED SYSTEMS LIMITED,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SIGNATURE,Signatureglobal (India) Limited,Consumer Discretionary,Realty,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SIGNPOST,Signpost India Limited,Diversified,Miscellaneous,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,29-07-2026
 SIKA,Sika Interplant Systems Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -1978,6 +1975,7 @@ SIS,SIS LIMITED,Diversified,Miscellaneous,,,User-provided dated backtest databas
 SIYSIL,Siyaram Silk Mills Limited,Consumer Discretionary,Textiles,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,10-07-2026
 SJS,S.J.S. Enterprises Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SJVN,SJVN Limited,Utilities,Power,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+SKCIL,Shri Keshav Cements and Infra Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-13
 SKFINDIA,SKF India Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SKFINDUS,SKF India (Industrial) Limited,,,,,,UNCLASSIFIED,
 SKIPPER,Skipper Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -2106,6 +2104,7 @@ SVGLOBAL,S V Global Mill Limited,Financial Services,Financial Services,Finance,,
 SVLL,Shree Vasu Logistics Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,05-08-2026
 SVPGLOB,SVP GLOBAL TEXTILES LIMITED,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SWANCORP,SWAN CORP LIMITED,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+SWARA,Swara Baby Products Limited,,,,,,UNCLASSIFIED,
 SWARAJ,Swaraj Suiting Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SWARAJENG,Swaraj Engines Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SWASTIKAIN,Swastika Infra Limited,,,,,,UNCLASSIFIED,
@@ -2122,7 +2121,6 @@ SYSTMTXC,Systematix Corporate Services Limited,Financial Services,Financial Serv
 TAALTECH,Taal Tech Limited,,,,,,UNCLASSIFIED,
 TAINWALCHM,Tainwala Chemical and Plastic (I) Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TAJGVK,Taj GVK Hotels & Resorts Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-TAKE,TAKE Limited,Healthcare,Healthcare,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,28-04-2026
 TALBROAUTO,Talbros Automotive Components Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,22-09-2026
 TAMBOLIIN,Tamboli Industries Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TANAA,Taneja Aerospace & Aviation Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2179,7 +2177,6 @@ THELEELA,Leela Palaces Hotels & Resorts Limited,Consumer Discretionary,Consumer 
 THEMISMED,Themis Medicare Limited,Healthcare,Healthcare,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,09-09-2026
 THERMAX,Thermax Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 THOMASCOOK,Thomas Cook  (India)  Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
-THOMASCOTT,Thomas Scott (India) Limited,Consumer Discretionary,Readymade Garments/Apparels,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
 THYROCARE,Thyrocare Technologies Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TI,Tilaknagar Industries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TICL,Twamev Construction and Infrastructure Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2198,11 +2195,11 @@ TIRUPATIFL,Tirupati Forge Limited,Industrials,"Castings, Forgings & Fasteners",,
 TITAGARH,TITAGARH RAIL SYSTEMS LIMITED,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TITAN,Titan Company Limited,,Consumer Discretionary,Consumer Durables,,,,
 TMB,Tamilnad Mercantile Bank Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+TMCINDIA,TMC Transformers (India) Limited,,,,,,UNCLASSIFIED,
 TMCV,Tata Motors Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TMPV,Tata Motors Passenger Vehicles Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TNPETRO,Tamilnadu PetroProducts Limited,Energy,Energy,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-10-2026
 TNPL,Tamil Nadu Newsprint & Papers Limited,Commodities,Building Materials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-05-2026
-TOKYOPLAST,Tokyo Plast International Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TOLINS,Tolins Tyres Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TONBO,Tonbo Imaging India Limited,,,,,,UNCLASSIFIED,
 TORNTPHARM,Torrent Pharmaceuticals Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -2216,6 +2213,7 @@ TRANSCOR,Transcorp International Limited,Services,Commercial Services,Commercial
 TRANSPEK,Transpek Industry Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TRANSRAILL,Transrail Lighting Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TRAVELFOOD,Travel Food Services Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,23-06-2026
+TRAVELPLUS,Travelstack Tech Limited,,,,,,UNCLASSIFIED,
 TREEHOUSE,Tree House Education & Accessories Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TREJHARA,TREJHARA SOLUTIONS LIMITED,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TREL,Transindia Real Estate Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2227,7 +2225,6 @@ TRITONV,Triton Valves Limited,Consumer Discretionary,Consumer Durables,Consumer 
 TRITURBINE,Triveni Turbine Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TRIVENI,Triveni Engineering & Industries Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,02-09-2026
 TRIVENIPT,Triveni Power Transmission Limited,,,,,,UNCLASSIFIED,
-TRU,TruCap Finance Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TRUALT,TruAlt Bioenergy Limited,,,,,,UNCLASSIFIED,
 TSFINV,TSF INVESTMENTS LIMITED,Financial Services,Financials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-07-2026
 TTKHLTCARE,TTK Healthcare Limited,Diversified,Miscellaneous,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,09-09-2026
@@ -2246,6 +2243,7 @@ UBL,United Breweries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goo
 UCOBANK,UCO Bank,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 UDS,Updater Services Limited,Diversified,Miscellaneous,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-09-2026
 UEL,Ujaas Energy Limited,Utilities,Power & Utilities,Utilities,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+UFBL,United Foodbrands Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-09-2026
 UFLEX,UFLEX Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-10-2026
 UFO,UFO Moviez India Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 UGROCAP,Ugro Capital Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2266,6 +2264,7 @@ UNITDSPR,United Spirits Limited,Fast Moving Consumer Goods,Fast Moving Consumer 
 UNITECH,Unitech Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,30-11-2026
 UNITEDPOLY,United Polyfab Gujarat Limited,Consumer Discretionary,Textiles,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,25-11-2026
 UNITEDTEA,The United Nilgiri Tea Estates Company Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+UNIVASTU,Univastu India Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,28-08-2026
 UNIVCABLES,Universal Cables Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,14-10-2026
 UNOMINDA,UNO Minda Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 UPHOT,U P Hotels Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
