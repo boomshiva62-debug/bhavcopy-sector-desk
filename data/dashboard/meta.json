@@ -11,18 +11,18 @@
   "sector_classified_latest": 2256,
   "industry_classified_latest": 998,
   "classification_status_counts": {
-    "THIRD_PARTY_COARSE_REVIEW": 962,
+    "THIRD_PARTY_COARSE_REVIEW": 957,
     "NSE_INDEX_SECTOR_MATCH": 703,
     "USER_SOURCE_SECTOR_LABEL": 555,
-    "UNCLASSIFIED": 167,
-    "MISSING": 41
+    "MISSING": 408,
+    "UNCLASSIFIED": 167
   },
   "classification_source_counts": {
-    "broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy)": 962,
+    "broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy)": 957,
+    "MISSING": 575,
     "User-provided dated backtest database; latest row per symbol": 555,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market": 248,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market": 247,
-    "MISSING": 208,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market": 100,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Midcap 150; Nifty Total Market": 49,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market": 43,
@@ -33,5 +33,5 @@
   "history_end": "2026-12-11",
   "rows_added": 0,
   "download_errors": [],
-  "last_updated_utc": "2026-12-13T18:16:08.853275+00:00"
+  "last_updated_utc": "2026-12-13T18:18:16.045011+00:00"
 }
