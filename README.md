@@ -11,6 +11,10 @@ An Indian equities end-of-day (EOD) market intelligence dashboard, hosted on Git
 
 > This is an analytical/research tool, not investment advice. Signals are rule-based and are not recommendations. NSE access, formats, availability and redistribution terms can change. Review NSE's current data terms before publishing.
 
+## NIFTY Quant swing dashboard
+
+The `nifty-quant.html` page adds a 14-model NIFTY 50 daily swing dashboard. `scripts/build_nifty_quant.py` downloads five years of `^NSEI` daily history from Yahoo Finance via yfinance and publishes `data/dashboard/nifty_quant.json`. Nine price/statistical models are calculated when data is sufficient; VWAP, option Greeks, dealer gamma, put/call OI and Kelly sizing remain explicitly pending until the required volume, verified options-chain or out-of-sample strategy data is connected. The page is research-only, does not place orders, and distinguishes historical up-day frequency / Monte Carlo terminal probabilities from calibrated trade-win probabilities. Run `python scripts/build_nifty_quant.py` locally or use the **NIFTY Quant · Daily Update** workflow.
+
 ## Quick start
 1. Create a new **public** GitHub repository (or private repo if you will not use GitHub Pages publicly).
 2. Upload this project to the repository root.
