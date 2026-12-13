@@ -7,6 +7,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 MAP_FILE = ROOT / "data/sector_map.csv"
 
+
+def _round(value, digits: int = 2):
+    """Round finite numeric values for JSON output; preserve missing values as null."""
+    number = pd.to_numeric(pd.Series([value]), errors="coerce").iloc[0]
+    return round(float(number), digits) if pd.notna(number) and np.isfinite(number) else None
+
 def enrich(history: pd.DataFrame) -> pd.DataFrame:
     if history.empty:
         return history
