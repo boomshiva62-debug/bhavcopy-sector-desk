@@ -303,6 +303,7 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
     return {
         "as_of": str(pd.Timestamp(snapshot["date"].iloc[0]).date()),
         "sectors": sector_rows, "themes": theme_rows, "stocks": stocks[:100],
+        "stock_candidates": len(stocks),
         "history": history,
         "classification": {
             "universe": int(snapshot["symbol"].nunique()),
