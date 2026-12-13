@@ -11,6 +11,10 @@ An Indian equities end-of-day (EOD) market intelligence dashboard, hosted on Git
 
 > This is an analytical/research tool, not investment advice. Signals are rule-based and are not recommendations. NSE access, formats, availability and redistribution terms can change. Review NSE's current data terms before publishing.
 
+## NIFTY Quant swing dashboard
+
+The `nifty-quant.html` page adds a 14-model NIFTY 50 daily swing dashboard. `scripts/build_nifty_quant.py` reads the official NSE Indices Historical Data CSV export from `data/raw/nifty50_historical.csv` and publishes `data/dashboard/nifty_quant.json`. Nine price/statistical models are calculated when data is sufficient; VWAP, option Greeks, dealer gamma, put/call OI and Kelly sizing remain explicitly pending until the required volume, verified options-chain or out-of-sample strategy data is connected. The page is research-only, does not place orders, and distinguishes historical up-day frequency / Monte Carlo terminal probabilities from calibrated trade-win probabilities. Download NIFTY 50 daily OHLC CSV from https://www.niftyindices.com/reports/historical-data and add it as `data/raw/nifty50_historical.csv`; then run `python scripts/build_nifty_quant.py` or the **NIFTY Quant · Daily Update** workflow. The scheduled workflow skips calculation until that official CSV is present.
+
 ## Quick start
 1. Create a new **public** GitHub repository (or private repo if you will not use GitHub Pages publicly).
 2. Upload this project to the repository root.
@@ -105,3 +109,8 @@ Classification rules:
 - **Lagging**: composite <45.
 
 Industry scores use the INDUSTRY field in the reviewed security classification map. Constituent count and data availability are displayed so narrow or incomplete groups can be interpreted cautiously. CMF is not actual institutional cash-flow data; these are descriptive EOD breadth measures, not investment recommendations.
+
+
+## NIFTY Quant — official NSE EOD refresh
+
+The NIFTY Quant builder reads the official NSE Indices Historical Data CSV at `data/raw/nifty50_historical.csv`. To refresh: download Historical Index Data for NIFTY 50 from https://www.niftyindices.com/reports/historical-data, select the desired date range through the latest completed session, export CSV, commit the file to that path, then run **Actions → NIFTY Quant · Daily Update → Run workflow**. This is intentionally a manual download/import: the public portal's terms do not authorise automated scraping, and this project does not call undocumented endpoints. The workflow processes only the supplied CSV and commits the generated snapshot. Options Greeks, dealer gamma and option-chain OI remain pending unless supported by an authorised source.

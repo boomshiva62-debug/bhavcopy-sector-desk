@@ -1,0 +1,50 @@
+name: NIFTY Quant · Daily Update
+
+on:
+  push:
+    branches: [main, feature/nifty-quant-dashboard]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nifty-quant-eod
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Build NIFTY 50 quantitative snapshot
+        run: |
+          if [ -f data/raw/nifty50_historical.csv ]; then
+            python scripts/build_nifty_quant.py
+          else
+            echo 'Official NSE CSV not present. Add data/raw/nifty50_historical.csv from the NSE Indices Historical Data export.'
+          fi
+      - name: Commit model snapshot
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f data/dashboard/nifty_quant.json ]; then
+            git add data/dashboard/nifty_quant.json
+            git diff --cached --quiet || git commit -m "Update NIFTY Quant EOD model snapshot"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No snapshot generated; add the official NSE CSV and rerun."
+          fi
