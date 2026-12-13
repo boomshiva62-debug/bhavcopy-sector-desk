@@ -29,9 +29,79 @@
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market": 16
   },
   "industry_unlabelled_symbols": 1792,
+  "data_quality": {
+    "latest_symbols": 2790,
+    "field_coverage": {
+      "close": {
+        "available": 2790,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "volume": {
+        "available": 2790,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "delivery_qty": {
+        "available": 2790,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "delivery_pct": {
+        "available": 2790,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "ret_1d": {
+        "available": 2785,
+        "missing": 5,
+        "coverage_pct": 99.82
+      },
+      "ret_5d": {
+        "available": 2780,
+        "missing": 10,
+        "coverage_pct": 99.64
+      },
+      "ret_20d": {
+        "available": 2755,
+        "missing": 35,
+        "coverage_pct": 98.75
+      },
+      "ret_60d": {
+        "available": 2656,
+        "missing": 134,
+        "coverage_pct": 95.2
+      },
+      "rs_rating": {
+        "available": 2656,
+        "missing": 134,
+        "coverage_pct": 95.2
+      },
+      "sma20": {
+        "available": 2756,
+        "missing": 34,
+        "coverage_pct": 98.78
+      },
+      "sma50": {
+        "available": 2680,
+        "missing": 110,
+        "coverage_pct": 96.06
+      },
+      "sma200": {
+        "available": 2406,
+        "missing": 384,
+        "coverage_pct": 86.24
+      }
+    },
+    "above_sma20_eligible": 2756,
+    "above_sma50_eligible": 2680,
+    "above_sma200_eligible": 2406,
+    "history_sessions": 289,
+    "history_rows": 717016
+  },
   "history_start": "2025-10-09",
   "history_end": "2026-12-11",
   "rows_added": 0,
   "download_errors": [],
-  "last_updated_utc": "2026-12-13T18:23:01.618908+00:00"
+  "last_updated_utc": "2026-12-13T18:24:53.208252+00:00"
 }
