@@ -1,6 +1,8 @@
 name: NIFTY Quant · Daily Update
 
 on:
+  push:
+    branches: [main, feature/nifty-quant-dashboard]
   pull_request:
     branches: [main]
   workflow_dispatch:
