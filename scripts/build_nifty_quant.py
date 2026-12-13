@@ -2,9 +2,13 @@ from __future__ import annotations
 
 """Build an auditable NIFTY 50 daily swing quant snapshot.
 
-Price history is downloaded from Yahoo Finance (^NSEI) via yfinance.
-Options-chain metrics are deliberately marked unavailable: this project has
-no licensed/verified historical NSE option-chain or dealer-positioning feed.
+Price history is sourced from an official NSE Indices Historical Data CSV export.
+Download NIFTY 50 daily OHLC from https://www.niftyindices.com/reports/historical-data
+and save it as data/raw/nifty50_historical.csv. The public report page requires
+selecting the index and date range; this script intentionally does not call
+undocumented/private endpoints or bypass access controls.
+Options-chain metrics remain pending until official public reports can be
+parsed reliably or licensed data is connected.
 No trade is emitted unless the required price models agree and risk is valid.
 """
 import json
@@ -13,11 +17,11 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/dashboard/nifty_quant.json"
-SYMBOL = "^NSEI"
+SYMBOL = "NIFTY 50"
+INPUT = ROOT / "data/raw/nifty50_historical.csv"
 SEED = 42
 
 
@@ -148,16 +152,21 @@ def garch_forecast(returns, horizon=5):
 
 
 def main():
-    raw = yf.download(SYMBOL, period="5y", interval="1d", auto_adjust=True,
-                      progress=False, threads=False)
-    if raw.empty:
-        raise RuntimeError("Yahoo Finance returned no NIFTY history.")
-    if isinstance(raw.columns, pd.MultiIndex):
-        raw.columns = raw.columns.get_level_values(0)
-    raw.columns = [str(c).lower() for c in raw.columns]
-    required = {"open", "high", "low", "close"}
+    if not INPUT.exists():
+        raise RuntimeError(
+            "Official NSE Indices CSV is missing. Download NIFTY 50 Historical "
+            "Index Data from https://www.niftyindices.com/reports/historical-data "
+            "and save the CSV as data/raw/nifty50_historical.csv."
+        )
+    raw = pd.read_csv(INPUT)
+    raw.columns = [str(c).strip().lower().replace(" ", "").replace("_", "") for c in raw.columns]
+    aliases = {"date":"date", "open":"open", "high":"high", "low":"low", "close":"close"}
+    raw = raw.rename(columns={c: aliases[c] for c in raw.columns if c in aliases})
+    required = {"date", "open", "high", "low", "close"}
     if not required.issubset(raw.columns):
-        raise RuntimeError(f"Unexpected NIFTY data columns: {list(raw.columns)}")
+        raise RuntimeError(f"Unexpected official NSE CSV columns: {list(raw.columns)}")
+    raw["date"] = pd.to_datetime(raw["date"], dayfirst=True, errors="coerce")
+    raw = raw.dropna(subset=["date"]).set_index("date").sort_index()
     d = raw.dropna(subset=["open","high","low","close"]).copy()
     d.index = pd.to_datetime(d.index).tz_localize(None)
     for c in ["open","high","low","close","volume"]:
@@ -260,7 +269,7 @@ def main():
     payload = {
         "instrument":"NIFTY 50","symbol":SYMBOL,"timeframe":"1D","style":"Swing",
         "as_of":asof,"generated_at":datetime.now(timezone.utc).isoformat(),
-        "source":"Yahoo Finance via yfinance (^NSEI); verify against NSE before trading.",
+        "source":"NSE Indices official Historical Data CSV; user-downloaded public EOD export.",
         "data":{"observations":len(d),"history_start":d.index[0].date().isoformat(),
                 "close":last,"previous_close":prev,"change_pct":(last/prev-1)*100,
                 "atr14":atr_last,"sma20":sma20,"sma50":sma50,"sma200":sma200},
@@ -278,7 +287,7 @@ def main():
                 "kelly_status":"pending out-of-sample strategy validation",
                 "futures_lot_size":"Confirm current NSE contract specification before sizing.",
                 "options":"Premium-based risk only; Greeks and chain data are not connected."},
-        "limitations":["Daily EOD data only; no live feed or broker integration.",
+        "limitations":["Daily EOD data only; source is official NSE Indices CSV export; no live feed or broker integration.",
                        "VWAP, option Greeks, dealer gamma and PCR/OI remain pending until a verified feed is connected.",
                        "HMM, GARCH and Monte Carlo are estimates and require walk-forward validation.",
                        "No trade-win probability is claimed; historical frequency and simulation outputs are explicitly labelled."]
