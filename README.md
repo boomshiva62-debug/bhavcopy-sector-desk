@@ -109,3 +109,8 @@ Classification rules:
 - **Lagging**: composite <45.
 
 Industry scores use the INDUSTRY field in the reviewed security classification map. Constituent count and data availability are displayed so narrow or incomplete groups can be interpreted cautiously. CMF is not actual institutional cash-flow data; these are descriptive EOD breadth measures, not investment recommendations.
+
+
+## NIFTY Quant — official NSE EOD refresh
+
+The NIFTY Quant builder reads the official NSE Indices Historical Data CSV at `data/raw/nifty50_historical.csv`. To refresh: download Historical Index Data for NIFTY 50 from https://www.niftyindices.com/reports/historical-data, select the desired date range through the latest completed session, export CSV, commit the file to that path, then run **Actions → NIFTY Quant · Daily Update → Run workflow**. This is intentionally a manual download/import: the public portal's terms do not authorise automated scraping, and this project does not call undocumented endpoints. The workflow processes only the supplied CSV and commits the generated snapshot. Options Greeks, dealer gamma and option-chain OI remain pending unless supported by an authorised source.
