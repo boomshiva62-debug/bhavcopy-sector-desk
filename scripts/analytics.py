@@ -44,6 +44,16 @@ def enrich(history: pd.DataFrame) -> pd.DataFrame:
     df["above_sma50"] = (df["close"] > df["sma50"]).where(df["sma50"].notna())
     df["above_sma200"] = (df["close"] > df["sma200"]).where(df["sma200"].notna())
     df["near_52w_high_pct"] = (df["close"] / df["high_252"] - 1) * 100
+    # Accumulation/distribution proxy: 20-session Chaikin Money Flow (CMF).
+    daily_range = (df["high"] - df["low"]).replace(0, np.nan)
+    money_flow_multiplier = ((df["close"] - df["low"]) - (df["high"] - df["close"])) / daily_range
+    df["money_flow_volume"] = money_flow_multiplier.fillna(0) * df["volume"]
+    mfv20 = df.groupby("symbol")["money_flow_volume"].transform(lambda s: s.rolling(20, min_periods=15).sum())
+    vol20 = g["volume"].transform(lambda s: s.rolling(20, min_periods=15).sum())
+    df["cmf20"] = mfv20 / vol20.replace(0, np.nan)
+    # A thrust day is a positive session with at least 1.5x normal volume.
+    df["thrust_day"] = ((df["ret_1d"] > 0) & (df["rel_volume"] >= 1.5)).astype(float)
+    df["thrust_days_5"] = df.groupby("symbol")["thrust_day"].transform(lambda s: s.rolling(5, min_periods=3).sum())
     df["breakout_signal"] = (df["close"] > df["prior_high20"]) & df["above_sma50"] & (df["rel_volume"] >= 1.5)
     if MAP_FILE.exists():
         mapping = pd.read_csv(MAP_FILE)
@@ -398,4 +408,146 @@ def build_setup_radar(history: pd.DataFrame, snapshot: pd.DataFrame, min_adr_pct
         },
         "counts": counts,
         "stocks": stocks,
+    }
+
+
+def build_industry_leadership(enriched: pd.DataFrame, snapshot: pd.DataFrame, comparison_sessions: int = 21) -> dict:
+    """
+    Market Intelligence industry leadership model (0-100).
+    P: % with positive 5-session return and above SMA20.
+    H: % within 10% of the rolling 252-session high.
+    T: % with at least two positive 1.5x-relative-volume sessions in the last 5.
+    M: % with positive 20-session Chaikin Money Flow (accumulation/distribution proxy).
+    Composite = 30% P + 20% H + 25% T + 25% M.
+    """
+    if enriched.empty or snapshot.empty or "INDUSTRY" not in snapshot:
+        return {"as_of": None, "method": "Insufficient classified EOD history.", "industries": [], "counts": {}}
+
+    x = enriched.copy()
+    x["date"] = pd.to_datetime(x["date"], errors="coerce")
+    x["INDUSTRY"] = x["INDUSTRY"].fillna("Unclassified").astype(str).str.strip()
+    x = x[x["INDUSTRY"].ne("") & x["INDUSTRY"].ne("Unclassified")].copy()
+    if x.empty:
+        return {"as_of": None, "method": "No industry-classified constituents are available.", "industries": [], "counts": {}}
+
+    # Use only the most recent 22 observed sessions for current-vs-21-session comparison.
+    sessions = sorted(x["date"].dropna().unique())[-(comparison_sessions + 1):]
+    x = x[x["date"].isin(sessions)].copy()
+    x["p_signal"] = ((x["ret_5d"] > 0) & x["above_sma20"].fillna(False)).where(x["ret_5d"].notna() & x["above_sma20"].notna())
+    x["h_signal"] = (x["near_52w_high_pct"] >= -10.0).where(x["near_52w_high_pct"].notna())
+    x["t_signal"] = (x["thrust_days_5"] >= 2).where(x["thrust_days_5"].notna())
+    x["m_signal"] = (x["cmf20"] > 0).where(x["cmf20"].notna())
+
+    metrics = []
+    for (day, industry), group in x.groupby(["date", "INDUSTRY"], sort=True):
+        row = {"date": day, "industry": industry, "stocks": int(group["symbol"].nunique())}
+        for key in ("p", "h", "t", "m"):
+            values = group[key + "_signal"].dropna()
+            row[key.upper()] = float(values.mean() * 100) if len(values) else None
+            row[key.lower() + "_eligible"] = int(len(values))
+        available = [(row[k], w) for k, w in (("P", .30), ("H", .20), ("T", .25), ("M", .25)) if row[k] is not None]
+        weight = sum(w for _, w in available)
+        row["score"] = sum(v * w for v, w in available) / weight if weight else None
+        metrics.append(row)
+
+    history = pd.DataFrame(metrics)
+    if history.empty:
+        return {"as_of": None, "method": "Industry metrics are not yet available.", "industries": [], "counts": {}}
+    latest_day = history["date"].max()
+    latest_metrics = history[history["date"].eq(latest_day)].copy()
+    baseline_day = sessions[-(comparison_sessions + 1)] if len(sessions) > comparison_sessions else None
+    baseline = history[history["date"].eq(baseline_day)].set_index("industry") if baseline_day is not None else pd.DataFrame()
+
+    # Stock-level leaders use the existing relative-strength and trend fields plus
+    # proximity, volume confirmation and positive CMF; this is a ranking aid, not a trade signal.
+    stock_frame = snapshot.copy()
+    stock_frame["INDUSTRY"] = stock_frame["INDUSTRY"].fillna("Unclassified").astype(str).str.strip()
+    stock_frame = stock_frame[stock_frame["INDUSTRY"].ne("") & stock_frame["INDUSTRY"].ne("Unclassified")].copy()
+    for col in ("rs_rating", "ret_20d", "near_52w_high_pct", "rel_volume", "cmf20", "close"):
+        if col not in stock_frame:
+            stock_frame[col] = np.nan
+        stock_frame[col] = pd.to_numeric(stock_frame[col], errors="coerce")
+    rs = ((stock_frame["rs_rating"] - 1) / 98 * 100).clip(0, 100)
+    momentum = (50 + stock_frame["ret_20d"] / 20 * 50).clip(0, 100)
+    proximity = (100 + stock_frame["near_52w_high_pct"] * 10).clip(0, 100)
+    trend = stock_frame["above_sma50"].fillna(False).astype(float) * 100
+    volume = (stock_frame["rel_volume"] / 3 * 100).clip(0, 100)
+    flow = (stock_frame["cmf20"] > 0).where(stock_frame["cmf20"].notna(), 50) * 100
+    stock_frame["leadership_score"] = (
+        rs.fillna(50) * .30 + momentum.fillna(50) * .20 +
+        proximity.fillna(50) * .15 + trend * .15 +
+        volume.fillna(50) * .10 + flow.fillna(50) * .10
+    ).round(1)
+
+    industries = []
+    for _, row in latest_metrics.iterrows():
+        name = row["industry"]
+        old = baseline.loc[name] if not baseline.empty and name in baseline.index else None
+        score_change = float(row["score"] - old["score"]) if old is not None and pd.notna(old["score"]) and pd.notna(row["score"]) else None
+        p_change = float(row["P"] - old["P"]) if old is not None and pd.notna(old["P"]) and pd.notna(row["P"]) else None
+        score = float(row["score"]) if pd.notna(row["score"]) else None
+        p = float(row["P"]) if pd.notna(row["P"]) else None
+        h = float(row["H"]) if pd.notna(row["H"]) else None
+        t = float(row["T"]) if pd.notna(row["T"]) else None
+        m = float(row["M"]) if pd.notna(row["M"]) else None
+        if score is None:
+            status = "Insufficient Data"
+        elif score >= 75 and p is not None and p >= 60 and (score_change is None or score_change > -5):
+            status = "Leader"
+        elif score >= 60 and ((score_change is not None and score_change >= 3) or (p_change is not None and p_change >= 5)):
+            status = "Emerging"
+        elif (score_change is not None and score_change <= -7) or (p_change is not None and p_change <= -10):
+            status = "Fading"
+        elif score >= 45:
+            status = "Neutral"
+        else:
+            status = "Lagging"
+
+        members = stock_frame[stock_frame["INDUSTRY"].eq(name)].sort_values(
+            ["leadership_score", "rs_rating"], ascending=False
+        ).head(5)
+        leaders = []
+        for _, stock in members.iterrows():
+            leaders.append({
+                "symbol": str(stock.get("symbol", "")),
+                "company": str(stock.get("COMPANY", "")),
+                "score": float(stock["leadership_score"]) if pd.notna(stock["leadership_score"]) else None,
+                "close": float(stock["close"]) if pd.notna(stock["close"]) else None,
+                "rs_rating": float(stock["rs_rating"]) if pd.notna(stock["rs_rating"]) else None,
+                "ret_20d": float(stock["ret_20d"]) if pd.notna(stock["ret_20d"]) else None,
+            })
+        industries.append({
+            "industry": name, "status": status, "score": round(score, 1) if score is not None else None,
+            "P": round(p, 1) if p is not None else None,
+            "H": round(h, 1) if h is not None else None,
+            "T": round(t, 1) if t is not None else None,
+            "M": round(m, 1) if m is not None else None,
+            "stocks": int(row["stocks"]), "score_change_21d": round(score_change, 1) if score_change is not None else None,
+            "participation_change_21d": round(p_change, 1) if p_change is not None else None,
+            "participation_trend": "rising" if p_change is not None and p_change > 0 else "falling" if p_change is not None and p_change < 0 else "steady",
+            "leaders": leaders,
+        })
+    order = {"Leader": 0, "Emerging": 1, "Fading": 2, "Neutral": 3, "Lagging": 4, "Insufficient Data": 5}
+    industries.sort(key=lambda r: (order.get(r["status"], 9), -(r["score"] or 0), r["industry"]))
+    counts = {label: sum(r["status"] == label for r in industries) for label in order}
+    return {
+        "as_of": pd.Timestamp(latest_day).strftime("%Y-%m-%d"),
+        "comparison_sessions": int(comparison_sessions),
+        "industry_count": len(industries),
+        "counts": counts,
+        "industries": industries,
+        "method": "P=30% positive 5-session return and above SMA20; H=20% within 10% of rolling 252-session high; T=25% at least two positive sessions with relative volume >=1.5 in the last five sessions; M=25% positive 20-session Chaikin Money Flow. Composite weights: P 30%, H 20%, T 25%, M 25%.",
+        "classification_rules": {
+            "Leader": "Score >=75, P >=60, and 21-session score change > -5 (or comparison unavailable).",
+            "Emerging": "Score >=60 and 21-session score change >=3 or P improvement >=5 points.",
+            "Fading": "21-session score deterioration <=-7 or P deterioration <=-10 points.",
+            "Neutral": "Score >=45 and not otherwise classified.",
+            "Lagging": "Score <45.",
+        },
+        "limitations": [
+            "Money flow is a price-volume accumulation/distribution proxy (CMF), not verified institutional or investor cash flow.",
+            "H uses the rolling 252-session high; incomplete history can make the available high shorter than one full trading year.",
+            "Industries with fewer than three mapped constituents may be less statistically stable; constituent mapping quality limits coverage.",
+            "Scores describe historical EOD participation and are not investment recommendations."
+        ]
     }
