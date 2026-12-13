@@ -7,6 +7,20 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 MAP_FILE = ROOT / "data/sector_map.csv"
 
+# Canonical aliases apply only to radar aggregation; raw labels remain auditable.
+RADAR_SECTOR_ALIASES = {
+    "I.T": "Information Technology",
+    "Auto": "Automobile and Auto Components",
+    "FMCG": "Fast Moving Consumer Goods",
+    "Financials": "Financial Services",
+    "Telecom": "Telecommunication",
+    "Telecom-Service": "Telecommunication",
+    "Metals, Mining & Minerals": "Metals & Mining",
+}
+
+def radar_sector(series: pd.Series) -> pd.Series:
+    return series.fillna("Unclassified").astype(str).str.strip().replace(RADAR_SECTOR_ALIASES)
+
 
 def _round(value, digits: int = 2):
     """Round finite numeric values for JSON output; preserve missing values as null."""
@@ -81,6 +95,7 @@ def latest_snapshot(df: pd.DataFrame) -> pd.DataFrame:
 def sector_table(snapshot: pd.DataFrame) -> pd.DataFrame:
     x = snapshot[snapshot["SECTOR"].ne("Unclassified")].copy()
     if x.empty: return pd.DataFrame()
+    x["SECTOR"] = radar_sector(x["SECTOR"])
     result = x.groupby("SECTOR").agg(
         stocks=("symbol","nunique"),
         avg_1d=("ret_1d","mean"),
@@ -137,7 +152,7 @@ THEME_SYMBOL_MAP = {
 
 THEME_SECTOR_MAP = {
     "Power & Grid Capex": ["Power", "Utilities", "Capital Goods", "Construction", "Construction Materials"],
-    "Financials & Credit": ["Financial Services", "Financials"],
+    "Financials & Credit": ["Financial Services"],
     "Consumer Demand": ["Fast Moving Consumer Goods", "Consumer Staples", "Consumer Discretionary", "Consumer Durables", "Consumer Services"],
     "Digital & Connectivity": ["Information Technology", "Telecommunication", "Media, Entertainment & Publication"],
     "Healthcare": ["Healthcare"],
@@ -193,8 +208,9 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
     if snapshot.empty:
         return {"sectors": [], "themes": [], "stocks": [], "history": [], "method": "Insufficient data"}
     classified = snapshot[snapshot["SECTOR"].notna() & snapshot["SECTOR"].ne("Unclassified")].copy()
+    classified["RADAR_SECTOR"] = radar_sector(classified["SECTOR"])
     sector_rows = []
-    for name, group in classified.groupby("SECTOR"):
+    for name, group in classified.groupby("RADAR_SECTOR"):
         row = _radar_group(group, name, "sector")
         if row: sector_rows.append(row)
     sector_rows.sort(key=lambda r: r["score"], reverse=True)
@@ -202,7 +218,7 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
 
     theme_rows = []
     for theme, members in THEME_SECTOR_MAP.items():
-        group = classified[classified["SECTOR"].isin(members)]
+        group = classified[classified["RADAR_SECTOR"].isin([RADAR_SECTOR_ALIASES.get(v, v) for v in members])]
         row = _radar_group(group, theme, "theme")
         if row:
             row["member_sectors"] = members
@@ -262,15 +278,16 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
     history = []
     for day in dates:
         frame = hist[hist["date"].eq(day)]
-        c = frame[frame["SECTOR"].notna() & frame["SECTOR"].ne("Unclassified")]
+        c = frame[frame["SECTOR"].notna() & frame["SECTOR"].ne("Unclassified")].copy()
+        c["RADAR_SECTOR"] = radar_sector(c["SECTOR"])
         sr = []
-        for name, group in c.groupby("SECTOR"):
+        for name, group in c.groupby("RADAR_SECTOR"):
             row = _radar_group(group, name, "sector")
             if row: sr.append(row)
         sr.sort(key=lambda r:r["score"], reverse=True)
         tr = []
         for theme, members in THEME_SECTOR_MAP.items():
-            group = c[c["SECTOR"].isin(members)]
+            group = c[c["RADAR_SECTOR"].isin([RADAR_SECTOR_ALIASES.get(v, v) for v in members])]
             row = _radar_group(group, theme, "theme")
             if row: tr.append(row)
         for theme, symbols in THEME_SYMBOL_MAP.items():
@@ -524,8 +541,13 @@ def build_industry_leadership(enriched: pd.DataFrame, snapshot: pd.DataFrame, co
                 "rs_rating": float(stock["rs_rating"]) if pd.notna(stock["rs_rating"]) else None,
                 "ret_20d": float(stock["ret_20d"]) if pd.notna(stock["ret_20d"]) else None,
             })
+        source_counts = stock_frame[stock_frame["INDUSTRY"].eq(name)].get("CLASSIFICATION_SOURCE", pd.Series(dtype=str)).fillna("MISSING").replace("", "MISSING").value_counts().to_dict()
+        eligible_counts = {k.upper(): int(row.get(k + "_eligible", 0)) for k in ("p", "h", "t", "m")}
+        sample_quality = "Very small sample" if int(row["stocks"]) < 3 else "Limited sample" if int(row["stocks"]) < 10 else "Broader sample"
         industries.append({
             "industry": name, "status": status, "score": round(score, 1) if score is not None else None,
+            "sample_quality": sample_quality, "eligible_counts": eligible_counts,
+            "classification_sources": {str(k): int(v) for k, v in source_counts.items()},
             "P": round(p, 1) if p is not None else None,
             "H": round(h, 1) if h is not None else None,
             "T": round(t, 1) if t is not None else None,
@@ -544,6 +566,7 @@ def build_industry_leadership(enriched: pd.DataFrame, snapshot: pd.DataFrame, co
         "industry_count": len(industries),
         "counts": counts,
         "industries": industries,
+        "classification_note": "The board groups available INDUSTRY labels across NSE partial index labels, third-party broad categories and dated user-source labels. These are not all official NSE Indices industry classifications. Check classification_sources and sample_quality for each row.",
         "method": "P=30% positive 5-session return and above SMA20; H=20% within 10% of rolling 252-session high; T=25% at least two positive sessions with relative volume >=1.5 in the last five sessions; M=25% positive 20-session Chaikin Money Flow. Composite weights: P 30%, H 20%, T 25%, M 25%.",
         "classification_rules": {
             "Leader": "Score >=75, P >=60, and 21-session score change > -5 (or comparison unavailable).",
