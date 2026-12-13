@@ -154,7 +154,7 @@ def main():
         raise RuntimeError("Yahoo Finance returned no NIFTY history.")
     if isinstance(raw.columns, pd.MultiIndex):
         raw.columns = raw.columns.get_level_values(0)
-    raw = raw.rename(columns={str(c).lower(): str(c).lower() for c in raw.columns})
+    raw.columns = [str(c).lower() for c in raw.columns]
     required = {"open", "high", "low", "close"}
     if not required.issubset(raw.columns):
         raise RuntimeError(f"Unexpected NIFTY data columns: {list(raw.columns)}")
