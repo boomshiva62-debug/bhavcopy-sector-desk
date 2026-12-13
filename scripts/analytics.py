@@ -472,7 +472,7 @@ def build_industry_leadership(enriched: pd.DataFrame, snapshot: pd.DataFrame, co
     proximity = (100 + stock_frame["near_52w_high_pct"] * 10).clip(0, 100)
     trend = stock_frame["above_sma50"].fillna(False).astype(float) * 100
     volume = (stock_frame["rel_volume"] / 3 * 100).clip(0, 100)
-    flow = (stock_frame["cmf20"] > 0).where(stock_frame["cmf20"].notna(), 50) * 100
+    flow = pd.Series(np.where(stock_frame["cmf20"].notna(), (stock_frame["cmf20"] > 0).astype(float) * 100, 50), index=stock_frame.index)
     stock_frame["leadership_score"] = (
         rs.fillna(50) * .30 + momentum.fillna(50) * .20 +
         proximity.fillna(50) * .15 + trend * .15 +
