@@ -8,3 +8,13 @@ html,body{background:var(--paper);color:var(--ink)}body{font-size:14px;backgroun
 
 /* Full-universe stock directory */
 .universe-controls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.universe-controls input{flex:2 1 230px}.universe-controls select{flex:1 1 150px}.universe-controls input,.universe-controls select{min-height:38px;padding:8px 10px;background:#0e1925;border:1px solid var(--rule2);border-radius:5px;color:var(--ink);font-size:12px}.universe-pages{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px}.universe-pages button:disabled{opacity:.35;cursor:not-allowed}.universe-table-wrap{overflow:auto}.universe-table{width:100%;min-width:1150px;border-collapse:collapse;font-variant-numeric:tabular-nums}.universe-table th{position:sticky;top:0;z-index:1;text-align:left}.universe-table td,.universe-table th{white-space:nowrap}.universe-table .company{max-width:230px;overflow:hidden;text-overflow:ellipsis}.verification-tag{display:inline-block;padding:3px 6px;border-radius:3px;background:#1b2a39;color:#b8c7d7;font-size:10px}.verification-tag.verified{background:#12382f;color:#43d6a7}.verification-tag.partial{background:#392d19;color:#e9bd69}.verification-tag.missing{background:#3b211f;color:#ff887e}
+
+/* Data coverage and provenance panels */
+.quality-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}
+.quality-tile{padding:13px;border:1px solid var(--rule2);border-radius:8px;background:var(--panel,transparent);display:flex;flex-direction:column;gap:5px}
+.quality-tile span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.quality-tile b{font-size:22px;font-variant-numeric:tabular-nums}
+.quality-tile small,.sample-note{font-size:10px;color:var(--muted);line-height:1.45}
+.sample-note{display:block;margin-top:3px}
+.leadership-table small{font-size:10px;color:var(--muted);line-height:1.4;white-space:normal}
+.leadership-table td{max-width:240px}
