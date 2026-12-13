@@ -40,7 +40,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dashboard/nifty_quant.json
-          git diff --cached --quiet || git commit -m "Update NIFTY Quant EOD model snapshot"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          if [ -f data/dashboard/nifty_quant.json ]; then
+            git add data/dashboard/nifty_quant.json
+            git diff --cached --quiet || git commit -m "Update NIFTY Quant EOD model snapshot"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          else
+            echo "No snapshot generated; add the official NSE CSV and rerun."
+          fi
