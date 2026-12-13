@@ -87,3 +87,21 @@ python scripts/update.py --mode backfill --days 420 --max-days 20
 - GitHub repositories have storage / bandwidth limits. For longer histories or large universes, consider Git LFS or object storage instead of committing every raw file.
 - The workflow only commits normalized data and dashboard JSON; raw archives are temporary.
 - The dashboard is static. It does not provide real-time prices or broker integration.
+
+## Market Intelligence industry leadership methodology
+The **Industry Leadership Board** is an additional, transparent 0–100 model calculated from the NSE EOD history. It does not replace the existing sector radar, stock radar, or backtest.
+
+- **P — Participation (30%)**: percentage of industry constituents with a positive 5-session return and a close above SMA20.
+- **H — Near highs (20%)**: percentage of constituents within 10% of their rolling 252-session high.
+- **T — Thrust (25%)**: percentage with at least two positive sessions accompanied by relative volume of at least 1.5× the 20-session average during the last five sessions.
+- **M — Money flow (25%)**: percentage with positive 20-session Chaikin Money Flow (CMF), a price/volume accumulation-distribution proxy.
+- **Composite**: weighted average of available P/H/T/M components, with weights renormalized when a component lacks sufficient history.
+
+Classification rules:
+- **Leader**: composite >=75, P >=60, and 21-session composite change > -5 points (or no comparison yet).
+- **Emerging**: composite >=60 and 21-session composite improvement >=3 points or P improvement >=5 points.
+- **Fading**: 21-session composite deterioration >=7 points or P deterioration >=10 points.
+- **Neutral**: composite >=45 when no earlier rule applies.
+- **Lagging**: composite <45.
+
+Industry scores use the INDUSTRY field in the reviewed security classification map. Constituent count and data availability are displayed so narrow or incomplete groups can be interpreted cautiously. CMF is not actual institutional cash-flow data; these are descriptive EOD breadth measures, not investment recommendations.
