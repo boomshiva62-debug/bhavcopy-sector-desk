@@ -217,7 +217,8 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
     for _, r in snapshot.iterrows():
         sector = str(r.get("SECTOR") or "Unclassified")
         price, traded, rs = (pd.to_numeric(pd.Series([r.get(k)]), errors="coerce").iloc[0] for k in ("close", "traded_value", "rs_rating"))
-        if pd.isna(price) or price <= 0 or pd.isna(traded) or traded < 10_000_000 or pd.isna(rs): continue
+        # Bhavcopy traded_value is expressed in ₹ lakh; ₹1 crore = 100 lakh.
+        if pd.isna(price) or price <= 0 or pd.isna(traded) or traded < 100 or pd.isna(rs): continue
         def val(key, default=0.0):
             value = pd.to_numeric(pd.Series([r.get(key)]), errors="coerce").iloc[0]
             return float(value) if pd.notna(value) and np.isfinite(value) else default
@@ -286,7 +287,7 @@ def build_radar_payload(enriched: pd.DataFrame, snapshot: pd.DataFrame, history_
             "unclassified": int(snapshot["symbol"].nunique()-classified["symbol"].nunique()),
             "coverage_pct": round(classified["symbol"].nunique()/max(1,snapshot["symbol"].nunique())*100,1)
         },
-        "method": "Sector scores combine 5/20/60-session momentum, 20/50-DMA breadth, advance participation and relative volume. Themes are overlapping, explicitly defined baskets of mapped sectors. Stock scores combine 60-session relative strength, 20/60-session momentum, trend, relative volume and 52-week proximity. Liquidity gate: ₹1 crore traded value."
+        "method": "Sector scores combine 5/20/60-session momentum, 20/50-DMA breadth, advance participation and relative volume. Themes are overlapping, explicitly defined baskets of mapped sectors. Stock scores combine 60-session relative strength, 20/60-session momentum, trend, relative volume and 52-week proximity. Liquidity gate: ₹1 crore traded value (100 lakh; Bhavcopy traded_value is in ₹ lakh)."
     }
 
 def make_backtest(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
