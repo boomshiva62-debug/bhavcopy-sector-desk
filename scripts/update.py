@@ -47,7 +47,7 @@ def main():
         if frame.empty: return []
         y = frame if cols is None else frame[cols]
         return json.loads(y.replace({float("nan"):None}).to_json(orient="records", date_format="iso"))
-    stock_cols = ["date","symbol","series","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY","VERIFICATION_STATUS","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","rs_rating","traded_value","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal"]
+    stock_cols = ["date","symbol","series","COMPANY","MACRO_SECTOR","SECTOR","INDUSTRY","BASIC_INDUSTRY","CLASSIFICATION_SOURCE","VERIFICATION_STATUS","LAST_VERIFIED","close","open","high","low","volume","delivery_qty","delivery_pct","ret_1d","ret_5d","ret_20d","ret_60d","rs_rating","traded_value","sma20","sma50","sma200","rel_volume","above_sma20","above_sma50","above_sma200","near_52w_high_pct","breakout_signal"]
     stock = snap.copy()
     stock = stock.replace({float("nan"):None})
     (OUT/"stocks.json").write_text(json.dumps(records(stock,stock_cols), allow_nan=False))
@@ -243,6 +243,9 @@ def main():
         "classification_conflicts": conflict_symbols,
         "sector_classified_latest": classified_symbols,
         "industry_classified_latest": industry_symbols,
+        "classification_status_counts": {str(k): int(v) for k, v in sector_map["VERIFICATION_STATUS"].replace("", "MISSING").value_counts().items()},
+        "classification_source_counts": {str(k): int(v) for k, v in sector_map["CLASSIFICATION_SOURCE"].replace("", "MISSING").value_counts().items()} if "CLASSIFICATION_SOURCE" in sector_map else {},
+        "industry_unlabelled_symbols": max(0, total_symbols-industry_symbols),
         "history_start": dates[0] if dates else None,
         "history_end": dates[-1] if dates else None,
         "rows_added": int(rows),
