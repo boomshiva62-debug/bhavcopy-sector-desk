@@ -1,24 +1,4 @@
 SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,SOURCE,MATCH_METHOD,STATUS,LAST_VERIFIED
-ACSTECH,ACS Technologies Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-AKI,AKI India Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-ARIES,Aries Agro Limited,Commodities,Chemicals,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,23-09-2026
-BIRLAPREC,Birla Precision Technologies Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-BLUECHIP,Blue Chip India Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-CYBERMEDIA,Cyber Media (India) Limited,Consumer Discretionary,Consumer Services,Consumer services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-DIGJAMLMTD,Digjam Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-GICL,Globe International Carriers Limited,Services,Transportation & Logistics,Transportation,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-ICDSLTD,ICDS Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-KANORICHEM,Kanoria Chemicals & Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-LANCORHOL,Lancor Holdings Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-MANAKSTEEL,Manaksia Steels Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-MENNPIS,Menon Pistons Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-MODISONLTD,MODISON LIMITED,Industrials,Industrials,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,05-11-2026
-RBZJEWEL,RBZ Jewellers Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,06-10-2026
-SREEL,Sreeleathers Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,10-09-2026
-SRIKPRIND,Sri KPR Industries Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-TANFACIND,Tanfac Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-TOTAL,Total Transport Systems Limited,Services,Transportation & Logistics,Transportation,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-15
-VALIANTLAB,Valiant Laboratories Limited,Healthcare,Healthcare,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-09-2026
 AASTHA,Aastha Spintex Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ABCIND,ABC Industries India Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ACEVECTOR,AceVector Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
@@ -90,6 +70,7 @@ HEXAGON,Hexagon Nutrition Limited,,,,,No supported match in available classifica
 HORIZONIND,Horizon Industrial Parks Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 HTEL,Hy-Tech Engineers Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 IGLSPIRITS,IGL Spirits Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
+INCRDFIN,InCred Holdings Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 INDOMIM,INDO-MIM Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 INDPRUD,Industrial & Prudential Investment Company Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 INNOVISION,Innovision Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
@@ -181,6 +162,7 @@ TURTLEMINT,Turtlemint Fintech Solutions Limited,,,,,No supported match in availa
 UNIINFO,Uniinfo Telecom Services Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 VARMORA,Varmora Granito Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 VEEGALAND,Veegaland Developers Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
+VERITASFIN,Veritas Finance Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 VIDYAWIRES,Vidya Wires Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 VISACHROME,VISA Chrome Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 VMSTMT,VMS TMT Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,

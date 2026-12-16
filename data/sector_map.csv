@@ -349,7 +349,6 @@ BLKASHYAP,B. L. Kashyap and Sons Limited,Consumer Discretionary,Realty,,,User-pr
 BLS,BLS International Services Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 BLSE,BLS E-Services Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,01-10-2026
 BLSPOLY,BLS Polymers Limited,,,,,,UNCLASSIFIED,
-BLUECHIP,Blue Chip India Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-15
 BLUECLOUDS,Blue Cloud Softech Solutions Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BLUECOAST,Blue Coast Hotels Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 BLUEDART,Blue Dart Express Limited,Services,Transportation & Logistics,Transportation,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -964,6 +963,7 @@ IMAGICAA,Imagicaaworld Entertainment Limited,Consumer Discretionary,Media,,,User
 IMFA,Indian Metals & Ferro Alloys Limited,Commodities,Metals & Mining,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 IMPAL,India Motor Parts and Accessories Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 INA,Insolation Energy Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+INCRDFIN,InCred Holdings Limited,,,,,,UNCLASSIFIED,
 INCREDIBLE,INCREDIBLE INDUSTRIES LIMITED,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 INDBANK,Indbank Merchant Banking Services Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 INDGN,Indegene Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -2310,7 +2310,6 @@ VASCONEQ,Vascon Engineers Limited,Industrials,Industrial Services & Infrastructu
 VASUPRADA,Shri Vasuprada Plantations Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VASWANI,Vaswani Industries Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VBL,Varun Beverages Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
-VCL,Vaxtex Cotfab Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VEDAVAAG,VEDAVAAG Systems Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VEDL,Vedanta Limited,Commodities,Metals & Mining,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 VEDPOWER,Vedanta Power Limited,Utilities,Power,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -2322,6 +2321,7 @@ VENKEYS,Venky's (India) Limited,Fast Moving Consumer Goods,FMCG,,,User-provided 
 VENTIVE,Ventive Hospitality Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VENUSPIPES,Venus Pipes & Tubes Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,08-10-2026
 VENUSREM,Venus Remedies Limited,Healthcare,Healthcare,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,31-08-2026
+VERITASFIN,Veritas Finance Limited,,,,,,UNCLASSIFIED,
 VERTOZ,Vertoz Limited,Services,Commercial Services,Commercial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VESUVIUS,Vesuvius India Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 VETO,Veto Switchgears And Cables Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,25-06-2026
