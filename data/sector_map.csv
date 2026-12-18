@@ -218,6 +218,7 @@ ATHERENERG,Ather Energy Limited,Consumer Discretionary,Automobile and Auto Compo
 ATL,Allcargo Terminals Limited,Services,Transportation & Logistics,Transportation,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ATLANTAELE,Atlanta Electricals Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 ATLASCYCLE,Atlas Cycles (Haryana) Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+ATOMBERG,Atomberg Technologies Limited,,,,,,UNCLASSIFIED,
 ATUL,Atul Limited,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 ATULAUTO,Atul Auto Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,07-08-2026
 AUBANK,AU Small Finance Bank Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1691,6 +1692,7 @@ PRICOLLTD,Pricol Limited,Consumer Discretionary,Automobile and Auto Components,,
 PRIMESECU,Prime Securities Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PRIMO,Primo Chemicals Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PRINCEPIPE,Prince Pipes And Fittings Limited,Commodities,Plastic products,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,13-11-2026
+PRISMOYO,Oravel Stays Limited,,,,,,UNCLASSIFIED,
 PRITI,Priti International Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PRITIKAUTO,Pritika Auto Industries Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 PRIVISCL,Privi Speciality Chemicals Limited,Commodities,Chemicals,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
