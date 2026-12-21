@@ -1,4 +1,16 @@
 SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,SOURCE,MATCH_METHOD,STATUS,LAST_VERIFIED
+ABMINTLLTD,ABM International Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+AMDIND,AMD Industries Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+ANMOL,Anmol India Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+CFEL,Confidence Futuristic Energetech Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+DEEP,Deep Polymers Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+GRAVISSHO,Graviss Hospitality Limited,Consumer Discretionary,Consumer Services,Consumer services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+LADDERUP,Ladderup Finance Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+MEDICAMEQ,Medicamen Biotech Limited,Healthcare,Healthcare,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,01-10-2026
+MUKKA,Mukka Proteins Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-09-2026
+RADHIKAJWE,Radhika Jeweltech Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-09-2026
+SHEKHAWATI,Shekhawati Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
+SIKKO,Sikko Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
 AASTHA,Aastha Spintex Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ABCIND,ABC Industries India Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ACEVECTOR,AceVector Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
@@ -59,6 +71,7 @@ GERMAN,German Green Steel and Power Limited,,,,,No supported match in available 
 GKENERGY,GK Energy Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 GLASSWALL,Glass Wall Systems (India) Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 GLOTTIS,Glottis Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
+GRADIENTE,Gradiente Infotainment Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 GRANDOAK,Grand Oak Canyons Distillery Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 GSPCROP,GSP Crop Science Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 GSPLTRANS,GSPL Transmission Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
@@ -94,6 +107,7 @@ KNACK,Knack Packaging Limited,,,,,No supported match in available classification
 KOTIC,Kothari Industrial Corporation Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 KRISHNAGVK,KRISHNA GVK LUXURY HOTELS LIMITED,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 KSHINTL,KSH International Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
+KSR,KSR Footwear Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 KUSUMGAR,Kusumgar Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 LAKSHMIMIL,Lakshmi Mills Company Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 LALBABA,Lalbaba Engineering Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
@@ -107,6 +121,7 @@ LUMINO,Lumino Industries Limited,,,,,No supported match in available classificat
 MAHACOAL,Mahanadi Coalfields Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 MANIKA,Manika Plastech Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 MANIPALHOS,Manipal Health Enterprises Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
+MATANGI,Matangi Rubber Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 MILEGEARS,Milestone Gears Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 MILKYMIST,Milky Mist Dairy Food Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 MKJEWELS,M. K. Sons Fine Jewels Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
