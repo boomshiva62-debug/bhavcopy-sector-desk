@@ -1,16 +1,4 @@
 SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,SOURCE,MATCH_METHOD,STATUS,LAST_VERIFIED
-ABMINTLLTD,ABM International Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-AMDIND,AMD Industries Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-ANMOL,Anmol India Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-CFEL,Confidence Futuristic Energetech Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-DEEP,Deep Polymers Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-GRAVISSHO,Graviss Hospitality Limited,Consumer Discretionary,Consumer Services,Consumer services,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-LADDERUP,Ladderup Finance Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,company-name match across NSE/BSE reference,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-MEDICAMEQ,Medicamen Biotech Limited,Healthcare,Healthcare,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,01-10-2026
-MUKKA,Mukka Proteins Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-09-2026
-RADHIKAJWE,Radhika Jeweltech Limited,Consumer Discretionary,Consumer Discretionary,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-09-2026
-SHEKHAWATI,Shekhawati Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
-SIKKO,Sikko Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-21
 AASTHA,Aastha Spintex Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ABCIND,ABC Industries India Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ACEVECTOR,AceVector Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,

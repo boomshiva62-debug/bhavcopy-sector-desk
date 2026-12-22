@@ -1,10 +1,10 @@
 {
-  "as_of": "2026-12-21",
-  "symbols": 2821,
+  "as_of": "2026-12-22",
+  "symbols": 2819,
   "classified_symbols": 2273,
-  "unclassified_symbols": 548,
-  "classification_coverage_pct": 80.57,
-  "industry_coverage_pct": 35.77,
+  "unclassified_symbols": 546,
+  "classification_coverage_pct": 80.63,
+  "industry_coverage_pct": 35.79,
   "industry_labelled_symbols": 1009,
   "partial_nse_index_symbols": 0,
   "classification_conflicts": 0,
@@ -14,12 +14,12 @@
     "THIRD_PARTY_COARSE_REVIEW": 968,
     "NSE_INDEX_SECTOR_MATCH": 703,
     "USER_SOURCE_SECTOR_LABEL": 561,
-    "MISSING": 412,
+    "MISSING": 410,
     "UNCLASSIFIED": 177
   },
   "classification_source_counts": {
     "broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy)": 968,
-    "MISSING": 589,
+    "MISSING": 587,
     "User-provided dated backtest database; latest row per symbol": 561,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market": 248,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market": 247,
@@ -28,80 +28,80 @@
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market": 43,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market": 16
   },
-  "industry_unlabelled_symbols": 1812,
+  "industry_unlabelled_symbols": 1810,
   "data_quality": {
-    "latest_symbols": 2821,
+    "latest_symbols": 2819,
     "field_coverage": {
       "close": {
-        "available": 2821,
+        "available": 2819,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "volume": {
-        "available": 2821,
+        "available": 2819,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "delivery_qty": {
-        "available": 2821,
+        "available": 2819,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "delivery_pct": {
-        "available": 2821,
+        "available": 2819,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "ret_1d": {
-        "available": 2821,
-        "missing": 0,
-        "coverage_pct": 100.0
+        "available": 2818,
+        "missing": 1,
+        "coverage_pct": 99.96
       },
       "ret_5d": {
-        "available": 2809,
-        "missing": 12,
-        "coverage_pct": 99.57
+        "available": 2808,
+        "missing": 11,
+        "coverage_pct": 99.61
       },
       "ret_20d": {
-        "available": 2784,
-        "missing": 37,
-        "coverage_pct": 98.69
+        "available": 2781,
+        "missing": 38,
+        "coverage_pct": 98.65
       },
       "ret_60d": {
-        "available": 2684,
-        "missing": 137,
-        "coverage_pct": 95.14
+        "available": 2685,
+        "missing": 134,
+        "coverage_pct": 95.25
       },
       "rs_rating": {
-        "available": 2684,
-        "missing": 137,
-        "coverage_pct": 95.14
+        "available": 2685,
+        "missing": 134,
+        "coverage_pct": 95.25
       },
       "sma20": {
-        "available": 2784,
-        "missing": 37,
-        "coverage_pct": 98.69
+        "available": 2783,
+        "missing": 36,
+        "coverage_pct": 98.72
       },
       "sma50": {
-        "available": 2709,
-        "missing": 112,
-        "coverage_pct": 96.03
+        "available": 2705,
+        "missing": 114,
+        "coverage_pct": 95.96
       },
       "sma200": {
-        "available": 2419,
-        "missing": 402,
-        "coverage_pct": 85.75
+        "available": 2418,
+        "missing": 401,
+        "coverage_pct": 85.78
       }
     },
-    "above_sma20_eligible": 2784,
-    "above_sma50_eligible": 2709,
-    "above_sma200_eligible": 2419,
-    "history_sessions": 295,
-    "history_rows": 733859
+    "above_sma20_eligible": 2783,
+    "above_sma50_eligible": 2705,
+    "above_sma200_eligible": 2418,
+    "history_sessions": 296,
+    "history_rows": 736678
   },
   "history_start": "2025-10-09",
-  "history_end": "2026-12-21",
-  "rows_added": 2821,
+  "history_end": "2026-12-22",
+  "rows_added": 2819,
   "download_errors": [],
-  "last_updated_utc": "2026-12-21T21:41:49.690259+00:00"
+  "last_updated_utc": "2026-12-22T19:56:40.616606+00:00"
 }
