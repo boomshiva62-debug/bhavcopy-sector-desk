@@ -166,6 +166,7 @@ ARCHIDPLY,Archidply Industries Limited,Industrials,Capital Goods & Manufacturing
 ARCHIES,Archies Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 ARCIL,Asset Reconstruction Company (India) Limited,,,,,,UNCLASSIFIED,
 ARCL,ARCL Organics Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+ARCOTECH,Arcotech Limited,,,,,,UNCLASSIFIED,
 ARDEE,Ardee Industries Limited,,,,,,UNCLASSIFIED,
 ARE&M,Amara Raja Energy & Mobility Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 ARFIN,Arfin India Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,04-12-2026
@@ -571,7 +572,6 @@ DIFFNKG,Diffusion Engineers Limited,Industrials,Industrials,,,User-provided date
 DIGIDRIVE,Digidrive Distributors Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DIGISPICE,DiGiSPICE Technologies Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DIGITIDE,Digitide Solutions Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,06-07-2026
-DIGJAMLMTD,Digjam Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-15
 DISAQ,Disa India Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 DISHTV,Dish TV India Limited,,,,,,UNCLASSIFIED,
 DIVGIITTS,Divgi Torqtransfer Systems Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,30-09-2026
@@ -1317,7 +1317,6 @@ MALUPAPER,Malu Paper Mills Limited,Industrials,Manufacturing & Process Industrie
 MAMATA,Mamata Machinery Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,07-05-2026
 MANAKALUCO,Manaksia Aluminium Company Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MANAKCOAT,Manaksia Coated Metals & Industries Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,03-12-2026
-MANAKSIA,Manaksia Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MANAKSTEEL,Manaksia Steels Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-15
 MANALIPETC,Manali Petrochemicals Limited,Energy,Energy,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,16-10-2026
 MANAPPURAM,Manappuram Finance Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1420,6 +1419,7 @@ MOMSBELIEF,Rays of Belief Limited,,,,,,UNCLASSIFIED,
 MONARCH,Monarch Networth Capital Limited,Financial Services,Financials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,17-08-2026
 MONEYBOXX,Moneyboxx Finance Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MONEYVIEW,Moneyview Limited,,,,,,UNCLASSIFIED,
+MONOMARK,Monomark Engineering (India) Limited,,,,,,UNCLASSIFIED,
 MONTECARLO,Monte Carlo Fashions Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MOSCHIP,Moschip Technologies Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,21-07-2026
 MOTHERSON,Samvardhana Motherson International Limited,Consumer Discretionary,Automobile and Auto Components,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -1992,6 +1992,7 @@ SIKKO,Sikko Industries Limited,Industrials,Manufacturing & Process Industries,Pr
 SIL,Standard Industries Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SILGO,Silgo Retail Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SILINV,SIL Investments Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+SILLVERTON,Sillverton Industries Limited,,,,,,UNCLASSIFIED,
 SILVERTUC,Silver Touch Technologies Limited,Information Technology,I.T,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,20-08-2026
 SIMPLEXINF,Simplex Infrastructures Limited,Consumer Discretionary,Realty,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,13-11-2026
 SIMPLXREA,Simplex Realty Limited,Consumer Discretionary,Consumer Durables,Consumer durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2129,6 +2130,7 @@ SUVEN,Suven Life Sciences Limited,Healthcare,Healthcare,,,NSE index constituent 
 SUVIDHAA,Suvidhaa Infoserve Limited,Services,Commercial Services,Commercial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SUYOG,Suyog Telematics Limited,Telecommunication,Telecom,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-07-2026
 SUZLON,Suzlon Energy Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
+SVATANTRA,Svatantra Microfin Limited,,,,,,UNCLASSIFIED,
 SVGLOBAL,S V Global Mill Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SVLL,Shree Vasu Logistics Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,05-08-2026
 SVPGLOB,SVP GLOBAL TEXTILES LIMITED,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
