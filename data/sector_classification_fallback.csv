@@ -1,5 +1,4 @@
 SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,SOURCE,MATCH_METHOD,STATUS,LAST_VERIFIED
-BILVYAPAR,BIL VYAPAR LIMITED,Consumer Discretionary,Consumer Durables,Consumer durables,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-24
 AASTHA,Aastha Spintex Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ABCIND,ABC Industries India Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ACEVECTOR,AceVector Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,

@@ -101,7 +101,9 @@
   },
   "history_start": "2025-10-09",
   "history_end": "2026-12-24",
-  "rows_added": 2814,
-  "download_errors": [],
-  "last_updated_utc": "2026-12-24T19:32:03.172828+00:00"
+  "rows_added": 0,
+  "download_errors": [
+    "2026-12-25: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261225_F_0000.csv.zip"
+  ],
+  "last_updated_utc": "2026-12-25T19:20:51.458406+00:00"
 }
