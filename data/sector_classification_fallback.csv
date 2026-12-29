@@ -1,14 +1,4 @@
 SYMBOL,COMPANY,MACRO_SECTOR,SECTOR,INDUSTRY,BASIC_INDUSTRY,SOURCE,MATCH_METHOD,STATUS,LAST_VERIFIED
-ALKALI,Alkali Metals Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-ALMONDZ,Almondz Global Securities Limited,Financial Services,Financial Services,Finance,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-BODALCHEM,Bodal Chemicals Limited,Commodities,Chemicals,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,03-12-2026
-CORDSCABLE,Cords Cable Industries Limited,Industrials,Industrials,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,15-10-2026
-ISFT,Intrasoft Technologies Limited,Consumer Discretionary,Retail,Retail trade,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-MANUGRAPH,Manugraph India Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-MITTAL,Mittal Life Style Limited,Industrials,Manufacturing & Process Industries,Process industries,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-TIJARIA,Tijaria Polypipes Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-UCAL,UCAL LIMITED,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,Hugging Face CC0: kjhq/India-Stock-Symbols-and-Metadata,NSE ticker match,THIRD_PARTY_COARSE_REVIEW,2026-12-28
-VISAKAIND,Visaka Industries Limited,Commodities,Building Materials,,,User-provided dated backtest database,Exact NSE ticker,USER_SOURCE_SECTOR_LABEL,04-09-2026
 AASTHA,Aastha Spintex Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ABCIND,ABC Industries India Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
 ACEVECTOR,AceVector Limited,,,,,No supported match in available classification sources,unmatched,UNCLASSIFIED_REQUIRES_REVIEW,
