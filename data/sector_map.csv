@@ -1377,6 +1377,7 @@ MEDICO,Medico Remedies Limited,Healthcare,Healthcare,Health technology,,broad se
 MEDPLUS,Medplus Health Services Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 MEESHO,Meesho Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 MEGASTAR,Megastar Foods Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,09-07-2026
+MEHTAHITEC,Mehta Hitech Industries Limited,,,,,,UNCLASSIFIED,
 MEIL,Mangal Electrical Industries Limited,Industrials,Electronics & Electricals,Electronic technology,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 MENNPIS,Menon Pistons Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-15
 MENONBE,Menon Bearings Limited,Consumer Discretionary,Auto,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,02-12-2026
@@ -1855,7 +1856,6 @@ SAGCEM,Sagar Cements Limited,Commodities,"Metals, Mining & Minerals",Non-energy 
 SAGILITY,SAGILITY LIMITED,Information Technology,Information Technology,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SAHLIBHFI,Shalibhadra Finance Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SAHYADRI,Sahyadri Industries Limited,Commodities,"Metals, Mining & Minerals",Non-energy minerals,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-SAICAPI,Sai Capital Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SAIL,Steel Authority of India Limited,Commodities,Metals & Mining,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SAILIFE,Sai Life Sciences Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SAIPARENT,Sai Parenterals Limited,,,,,,UNCLASSIFIED,
@@ -1911,6 +1911,7 @@ SCILAL,Shipping Corporation of India Land and Assets Limited,Services,Services,,
 SCODATUBES,Scoda Tubes Limited,Commodities,Metals & Mining,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,15-07-2026
 SCPL,Sheetal Cool Products Limited,Fast Moving Consumer Goods,FMCG,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,09-09-2026
 SDBL,Som Distilleries & Breweries Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+SDE,Sagar Defence Engineering Limited,,,,,,UNCLASSIFIED,
 SEAMECLTD,Seamec Limited,Diversified,Miscellaneous,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,03-09-2026
 SECMARK,SecMark Consultancy Limited,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SECURKLOUD,SECUREKLOUD TECHNOLOGIES LIMITED,Information Technology,Information Technology,Technology services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2118,6 +2119,7 @@ SUNTV,Sun TV Network Limited,Consumer Discretionary,"Media, Entertainment & Publ
 SUPERHOUSE,Superhouse Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SUPERSPIN,Super Spinning Mills Limited,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SUPRAJIT,Suprajit Engineering Limited,Industrials,Capital Goods & Manufacturing,Producer manufacturing,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+SUPREET,Supreet Chemicals Limited,,,,,,UNCLASSIFIED,
 SUPREME,Supreme Holdings & Hospitality (India) Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 SUPREMEIND,Supreme Industries Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 SUPREMEINF,Supreme Infrastructure India Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
@@ -2182,7 +2184,7 @@ TATVA,Tatva Chintan Pharma Chem Limited,Commodities,Chemicals,,,User-provided da
 TBOTEK,TBO Tek Limited,Consumer Discretionary,Consumer Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TCC,TCC Concept Limited,Consumer Discretionary,Consumer Services & Distribution,Distribution services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TCI,Transport Corporation of India Limited,Services,Transportation & Logistics,Transportation,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
-TCIEXP,TCI Express Limited,Services,Transportation,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,24-06-2026
+TCIEXG,TCI Express Limited,Services,Transportation & Logistics,Transportation,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-30
 TCIFINANCE,TCI Finance Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 TCPLPACK,TCPL Packaging Limited,Industrials,Industrials,,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,13-11-2026
 TCS,Tata Consultancy Services Limited,,Information Technology,IT Services,,,,
@@ -2232,6 +2234,7 @@ TIRUMALCHM,Thirumalai Chemicals Limited,Industrials,Manufacturing & Process Indu
 TIRUPATIFL,Tirupati Forge Limited,Industrials,"Castings, Forgings & Fasteners",,,User-provided dated backtest database; latest row per symbol,USER_SOURCE_SECTOR_LABEL,18-08-2026
 TITAGARH,TITAGARH RAIL SYSTEMS LIMITED,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TITAN,Titan Company Limited,,Consumer Discretionary,Consumer Durables,,,,
+TITANSEC,Titan Securities Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-30
 TMB,Tamilnad Mercantile Bank Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 TMCINDIA,TMC Transformers (India) Limited,,,,,,UNCLASSIFIED,
 TMCV,Tata Motors Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03

@@ -1,26 +1,26 @@
 {
-  "as_of": "2026-12-29",
-  "symbols": 2833,
-  "classified_symbols": 2274,
-  "unclassified_symbols": 559,
-  "classification_coverage_pct": 80.27,
-  "industry_coverage_pct": 35.62,
+  "as_of": "2026-12-30",
+  "symbols": 2834,
+  "classified_symbols": 2273,
+  "unclassified_symbols": 561,
+  "classification_coverage_pct": 80.2,
+  "industry_coverage_pct": 35.6,
   "industry_labelled_symbols": 1009,
   "partial_nse_index_symbols": 0,
   "classification_conflicts": 0,
-  "sector_classified_latest": 2274,
+  "sector_classified_latest": 2273,
   "industry_classified_latest": 1009,
   "classification_status_counts": {
     "THIRD_PARTY_COARSE_REVIEW": 968,
     "NSE_INDEX_SECTOR_MATCH": 703,
-    "USER_SOURCE_SECTOR_LABEL": 562,
+    "USER_SOURCE_SECTOR_LABEL": 561,
     "MISSING": 413,
-    "UNCLASSIFIED": 187
+    "UNCLASSIFIED": 189
   },
   "classification_source_counts": {
     "broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy)": 968,
-    "MISSING": 600,
-    "User-provided dated backtest database; latest row per symbol": 562,
+    "MISSING": 602,
+    "User-provided dated backtest database; latest row per symbol": 561,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market": 248,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market": 247,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market": 100,
@@ -28,82 +28,82 @@
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market": 43,
     "NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market": 16
   },
-  "industry_unlabelled_symbols": 1824,
+  "industry_unlabelled_symbols": 1825,
   "data_quality": {
-    "latest_symbols": 2833,
+    "latest_symbols": 2834,
     "field_coverage": {
       "close": {
-        "available": 2833,
+        "available": 2834,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "volume": {
-        "available": 2833,
+        "available": 2834,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "delivery_qty": {
-        "available": 2833,
+        "available": 2834,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "delivery_pct": {
-        "available": 2833,
+        "available": 2834,
         "missing": 0,
         "coverage_pct": 100.0
       },
       "ret_1d": {
-        "available": 2833,
-        "missing": 0,
-        "coverage_pct": 100.0
+        "available": 2830,
+        "missing": 4,
+        "coverage_pct": 99.86
       },
       "ret_5d": {
-        "available": 2818,
-        "missing": 15,
-        "coverage_pct": 99.47
+        "available": 2816,
+        "missing": 18,
+        "coverage_pct": 99.36
       },
       "ret_20d": {
-        "available": 2792,
-        "missing": 41,
-        "coverage_pct": 98.55
+        "available": 2790,
+        "missing": 44,
+        "coverage_pct": 98.45
       },
       "ret_60d": {
         "available": 2690,
-        "missing": 143,
-        "coverage_pct": 94.95
+        "missing": 144,
+        "coverage_pct": 94.92
       },
       "rs_rating": {
         "available": 2690,
-        "missing": 143,
-        "coverage_pct": 94.95
+        "missing": 144,
+        "coverage_pct": 94.92
       },
       "sma20": {
-        "available": 2794,
-        "missing": 39,
-        "coverage_pct": 98.62
+        "available": 2790,
+        "missing": 44,
+        "coverage_pct": 98.45
       },
       "sma50": {
-        "available": 2716,
-        "missing": 117,
-        "coverage_pct": 95.87
+        "available": 2714,
+        "missing": 120,
+        "coverage_pct": 95.77
       },
       "sma200": {
-        "available": 2422,
-        "missing": 411,
-        "coverage_pct": 85.49
+        "available": 2425,
+        "missing": 409,
+        "coverage_pct": 85.57
       }
     },
-    "above_sma20_eligible": 2794,
-    "above_sma50_eligible": 2716,
-    "above_sma200_eligible": 2422,
-    "history_sessions": 300,
-    "history_rows": 747976
+    "above_sma20_eligible": 2790,
+    "above_sma50_eligible": 2714,
+    "above_sma200_eligible": 2425,
+    "history_sessions": 301,
+    "history_rows": 750810
   },
   "history_start": "2025-10-09",
-  "history_end": "2026-12-29",
-  "rows_added": 2833,
+  "history_end": "2026-12-30",
+  "rows_added": 2834,
   "download_errors": [
     "2026-12-25: Download failed: https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261225_F_0000.csv.zip"
   ],
-  "last_updated_utc": "2026-12-29T20:48:31.672877+00:00"
+  "last_updated_utc": "2026-12-30T23:49:30.385566+00:00"
 }
