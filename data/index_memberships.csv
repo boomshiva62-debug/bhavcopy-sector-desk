@@ -325,6 +325,7 @@ DEEPAKFERT,Small cap,ind_niftysmallcap250list.csv
 DEEPAKNTR,Small cap,ind_niftysmallcap250list.csv
 DELHIVERY,Small cap,ind_niftysmallcap250list.csv
 DEVYANI,Small cap,ind_niftysmallcap250list.csv
+DHOOTTRANS,Small cap,ind_niftysmallcap250list.csv
 LALPATHLAB,Small cap,ind_niftysmallcap250list.csv
 EIDPARRY,Small cap,ind_niftysmallcap250list.csv
 EIHOTEL,Small cap,ind_niftysmallcap250list.csv
@@ -351,7 +352,6 @@ GRAVITA,Small cap,ind_niftysmallcap250list.csv
 GESHIP,Small cap,ind_niftysmallcap250list.csv
 GMDCLTD,Small cap,ind_niftysmallcap250list.csv
 HBLENGINE,Small cap,ind_niftysmallcap250list.csv
-HEGAM,Small cap,ind_niftysmallcap250list.csv
 HFCL,Small cap,ind_niftysmallcap250list.csv
 HSCL,Small cap,ind_niftysmallcap250list.csv
 HOMEFIRST,Small cap,ind_niftysmallcap250list.csv
@@ -582,7 +582,6 @@ HCC,Micro cap,ind_niftymicrocap250_list.csv
 IFBIND,Micro cap,ind_niftymicrocap250_list.csv
 IIFLCAPS,Micro cap,ind_niftymicrocap250_list.csv
 INDGN,Micro cap,ind_niftymicrocap250_list.csv
-INDIAGLYCO,Micro cap,ind_niftymicrocap250_list.csv
 IMFA,Micro cap,ind_niftymicrocap250_list.csv
 INDIGOPNTS,Micro cap,ind_niftymicrocap250_list.csv
 ICIL,Micro cap,ind_niftymicrocap250_list.csv
@@ -623,6 +622,7 @@ MARKSANS,Micro cap,ind_niftymicrocap250_list.csv
 MASTEK,Micro cap,ind_niftymicrocap250_list.csv
 MEDPLUS,Micro cap,ind_niftymicrocap250_list.csv
 METROPOLIS,Micro cap,ind_niftymicrocap250_list.csv
+MILKYMIST,Micro cap,ind_niftymicrocap250_list.csv
 MIDHANI,Micro cap,ind_niftymicrocap250_list.csv
 BECTORFOOD,Micro cap,ind_niftymicrocap250_list.csv
 NEOGEN,Micro cap,ind_niftymicrocap250_list.csv

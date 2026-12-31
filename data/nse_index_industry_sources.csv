@@ -181,6 +181,7 @@ DEEPAKFERT,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 DEEPAKNTR,Chemicals,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 DELHIVERY,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 DEVYANI,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
+DHOOTTRANS,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 DIACABS,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
 DIVISLAB,Healthcare,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
 DIXON,Consumer Durables,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
@@ -279,7 +280,6 @@ HDBFS,Financial Services,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 HDFCAMC,Financial Services,Nifty 100; Nifty 200; Nifty 500; Nifty Next 50; Nifty Total Market,False
 HDFCBANK,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
 HDFCLIFE,Financial Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
-HEGAM,Capital Goods,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 HERITGFOOD,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
 HEROMOTOCO,Automobile and Auto Components,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 HEXT,Information Technology,Nifty 500; Nifty Midcap 150; Nifty Total Market,False
@@ -316,7 +316,6 @@ IMFA,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
 INDGN,Healthcare,Nifty Microcap 250; Nifty Total Market,False
 INDHOTEL,Consumer Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 INDIACEM,Construction Materials,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
-INDIAGLYCO,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
 INDIAMART,Consumer Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 INDIANB,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 INDIGO,Services,Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,False
@@ -441,6 +440,7 @@ METROPOLIS,Healthcare,Nifty Microcap 250; Nifty Total Market,False
 MFSL,Financial Services,Nifty 200; Nifty 500; Nifty Midcap 150; Nifty Total Market,False
 MGL,Oil Gas & Consumable Fuels,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 MIDHANI,Capital Goods,Nifty Microcap 250; Nifty Total Market,False
+MILKYMIST,Fast Moving Consumer Goods,Nifty Microcap 250; Nifty Total Market,False
 MINDACORP,Automobile and Auto Components,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 MMTC,Services,Nifty 500; Nifty Smallcap 250; Nifty Total Market,False
 MOIL,Metals & Mining,Nifty Microcap 250; Nifty Total Market,False
