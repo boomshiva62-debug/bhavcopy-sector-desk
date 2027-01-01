@@ -885,7 +885,6 @@ HDFCAMC,HDFC Asset Management Company Limited,Financial Services,Financial Servi
 HDFCBANK,HDFC Bank Limited,,Financials,Banks,,,,
 HDFCLIFE,HDFC Life Insurance Company Limited,Financial Services,Financial Services,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 100; Nifty 200; Nifty 50; Nifty 500; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 HDFIRE,HD Fire Protect Limited,,,,,,UNCLASSIFIED,
-HEADSUP,Heads UP Ventures Limited,Consumer Discretionary,Retail,Retail trade,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HEALTHX,Health X Platform Limited,,,,,,UNCLASSIFIED,
 HECPROJECT,HEC Infra Projects Limited,Industrials,Industrial Services & Infrastructure,Industrial services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 HEGAM,HEG Advanced Materials Limited,Industrials,Capital Goods,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
@@ -2358,6 +2357,7 @@ VGCL,Vibrant Global Capital Limited,Financial Services,Financial Services,Financ
 VGL,VARVEE GLOBAL LIMITED,Industrials,Manufacturing & Process Industries,Process industries,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VGUARD,V-Guard Industries Limited,Consumer Discretionary,Consumer Durables,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty Microcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
 VHL,Vardhman Holdings Limited,Financial Services,Financial Services,Finance,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
+VHLTD,Viceroy Hotels Limited,Consumer Discretionary,Consumer Services,Consumer services,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2027-01-01
 VIDHIING,Vidhi Specialty Food Ingredients Limited,Fast Moving Consumer Goods,Fast Moving Consumer Goods,Consumer non-durables,,broad sector crosswalk from CC0 Hugging Face kjhq/India-Stock-Symbols-and-Metadata (not official NSE four-level taxonomy),THIRD_PARTY_COARSE_REVIEW,2026-12-04
 VIDYAWIRES,Vidya Wires Limited,,,,,,UNCLASSIFIED,
 VIJAYA,Vijaya Diagnostic Centre Limited,Healthcare,Healthcare,,,NSE index constituent label matched to NSE Indices Sector taxonomy: Nifty 500; Nifty Smallcap 250; Nifty Total Market,NSE_INDEX_SECTOR_MATCH,2026-12-03
